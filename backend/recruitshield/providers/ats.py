@@ -14,6 +14,7 @@ from ..core.schemas import Dimension, Evidence, ProviderStatus, SourceType, Stan
 from ..core.text import normalize_text, stable_id
 from .base import InvestigationContext, ProviderOutput, finish
 from .official import title_similarity
+from .safety import sanitize_untrusted
 
 MATCH_THRESHOLD = 0.5
 
@@ -104,12 +105,12 @@ class GreenhouseProvider(_ATSBase):
     def list_postings(self, ctx, token):  # type: ignore[no-untyped-def]
         base = f"https://boards-api.greenhouse.io/v1/boards/{token}"
         board = ctx.fetch(base, respect_robots=False, expect_json=True)  # documented public API
-        board_name = board.json.get("name") if board.status == ProviderStatus.SUCCESS and isinstance(board.json, dict) else None
+        board_name = sanitize_untrusted(str(board.json.get("name")), 120)[0] if board.status == ProviderStatus.SUCCESS and isinstance(board.json, dict) else None
         res = ctx.fetch(base + "/jobs", respect_robots=False, expect_json=True)
         if res.status != ProviderStatus.SUCCESS:
             return res.status, res.detail, [], board_name, [base, base + "/jobs"]
         jobs = res.json.get("jobs", []) if isinstance(res.json, dict) else []
-        postings = [{"id": str(j.get("id")), "title": j.get("title", ""), "location": (j.get("location") or {}).get("name"),
+        postings = [{"id": str(j.get("id")), "title": sanitize_untrusted(str(j.get("title", "")), 200)[0], "location": (j.get("location") or {}).get("name"),
                      "url": j.get("absolute_url")} for j in jobs if isinstance(j, dict)]
         return ProviderStatus.SUCCESS, f"{len(postings)} postings", postings, board_name, [base, base + "/jobs"]
 
@@ -128,6 +129,6 @@ class LeverProvider(_ATSBase):
         if res.status != ProviderStatus.SUCCESS:
             return res.status, res.detail, [], None, [url]
         items = res.json if isinstance(res.json, list) else []
-        postings = [{"id": str(p.get("id")), "title": p.get("text", ""), "location": (p.get("categories") or {}).get("location"),
+        postings = [{"id": str(p.get("id")), "title": sanitize_untrusted(str(p.get("text", "")), 200)[0], "location": (p.get("categories") or {}).get("location"),
                      "url": p.get("hostedUrl")} for p in items if isinstance(p, dict)]
         return ProviderStatus.SUCCESS, f"{len(postings)} postings", postings, None, [url]

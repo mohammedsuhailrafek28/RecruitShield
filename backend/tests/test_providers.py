@@ -18,14 +18,26 @@ from recruitshield.providers.registry import DnsProvider, RdapProvider
 DOM = "northwind-analytica.example"
 
 
-def ctx(handler, **kw) -> InvestigationContext:
+PUBLIC_IP = "93.184.215.14"  # documentation-style public address; DNS is faked in tests
+
+
+def fake_resolver(host: str) -> list[str]:
+    return [PUBLIC_IP]
+
+
+def ctx(handler, pin: bool = True, resolver=fake_resolver, **kw) -> InvestigationContext:
     req = InvestigationRequest(company_name="Northwind Analytica", company_domain=DOM, vacancy_title="Data Analyst", live_providers=True, **kw)
-    return InvestigationContext(request=req, claims=extract_claims(req), client=httpx.Client(transport=httpx.MockTransport(handler)))
+    return InvestigationContext(request=req, claims=extract_claims(req), client=httpx.Client(transport=httpx.MockTransport(handler)),
+                                resolver=resolver, pin_connections=pin)
+
+
+def host_of(request: httpx.Request) -> str:
+    return request.headers.get("host") or request.url.host
 
 
 def site(routes: dict[str, tuple[int, str]]):
     def handler(request: httpx.Request) -> httpx.Response:
-        key = f"{request.url.host}{request.url.path}"
+        key = f"{host_of(request)}{request.url.path}"
         code, body = routes.get(key, (404, "not found"))
         ctype = "application/json" if body.startswith(("{", "[")) else "text/html"
         return httpx.Response(code, text=body, headers={"content-type": ctype})

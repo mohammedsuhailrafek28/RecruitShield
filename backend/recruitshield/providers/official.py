@@ -9,6 +9,9 @@ from typing import Any
 from ..core.schemas import Dimension, Evidence, ProviderStatus, SourceType, Stance, VerificationStatus
 from ..core.text import normalize_text, registrable_domain, stable_id
 from .base import InvestigationContext, ProviderOutput, finish, html_description, html_text, html_title
+from .safety import sanitize_untrusted
+
+OFFICIAL_NAME_MATCH = 0.65  # below this the site does not clearly identify as the named company
 
 CAREER_PATHS = ("/careers", "/jobs", "/career", "/careers/jobs", "/join-us", "/work-with-us")
 ATS_HOSTS = {
@@ -49,24 +52,30 @@ class OfficialWebsiteProvider:
         res = ctx.fetch(url)
         if res.status != ProviderStatus.SUCCESS:
             return finish(self.name, res.status, res.detail, t0, requests=[url])
-        title, desc = html_title(res.text), html_description(res.text)
+        title, t_flag = sanitize_untrusted(html_title(res.text), 200)
+        desc, d_flag = sanitize_untrusted(html_description(res.text), 300)
         match = _name_match(ctx.claim("company_name"), title + " " + desc + " " + html_text(res.text)[:5000])
         for host, pat in ATS_HOSTS.items():
             for m in pat.finditer(res.text):
                 ctx.discovered.setdefault(host, set()).add(m.group(1).lower())
+        consistent = match is not None and match >= OFFICIAL_NAME_MATCH
+        ctx.discovered.setdefault("domain_name_match", set()).add(str(match))
+        officialness = "name_consistent_but_unverified" if consistent else "unverified_user_supplied"
         ev = Evidence(
             evidence_id=stable_id("ev", self.name, res.final_url or url),
             dimension=Dimension.COMPANY,
-            stance=Stance.SUPPORTS,
+            stance=Stance.SUPPORTS if consistent else Stance.NEUTRAL,
             source_url=res.final_url or url,
             source_type=SourceType.OFFICIAL_WEBSITE,
             provider=self.name,
             upstream_source_id=f"site:{domain}",
-            supporting_text=(title + " — " + desc).strip(" —")[:400] or "Website responded (no title).",
+            supporting_text=((title + " — " + desc).strip(" —") or "Website responded (no title).")
+            + ("" if consistent else f" [The site does not clearly identify itself as '{ctx.claim('company_name') or 'the named company'}'.]"),
             verification_status=VerificationStatus.RETRIEVED,
             entity_match_confidence=match,
-            attributes={"http_status": res.http_status, "domain": domain,
-                        "note": "Domain was supplied by the user; RecruitShield does not independently establish that it is the company's official domain."},
+            attributes={"http_status": res.http_status, "domain": domain, "domain_officialness": officialness,
+                        "untrusted_instruction_like_text": t_flag or d_flag,
+                        "note": "Domain was supplied by the user. RecruitShield checks that the site names the company, but does not establish that it is the company's official domain."},
         )
         return finish(self.name, ProviderStatus.SUCCESS, f"Fetched {res.final_url or url}", t0, [ev], [url])
 
@@ -95,10 +104,12 @@ class CareersPageProvider:
                 for m in pat.finditer(res.text):
                     ctx.discovered.setdefault(host, set()).add(m.group(1).lower())
             text = html_text(res.text)
+            site_match = _name_match(ctx.claim("company_name"), html_title(res.text) + " " + text[:5000])
             ev_common: dict[str, Any] = dict(
                 source_url=res.final_url or url,
                 provider=self.name,
                 verification_status=VerificationStatus.RETRIEVED,
+                entity_match_confidence=site_match,
             )
             if final_dom and final_dom != domain and not any(p.search(res.final_url or "") for p in ATS_HOSTS.values()):
                 return finish(self.name, ProviderStatus.NO_EVIDENCE, f"{url} redirected off the official domain to {res.final_url}; not treated as official.", t0, requests=tried)
@@ -121,7 +132,7 @@ class CareersPageProvider:
             evidence.append(Evidence(
                 evidence_id=stable_id("ev", self.name, url, "exists"),
                 dimension=Dimension.COMPANY, stance=Stance.SUPPORTS, source_type=SourceType.OFFICIAL_CAREERS,
-                upstream_source_id=f"site:{domain}", supporting_text=f"Careers page exists on {domain}: {html_title(res.text)}",
+                upstream_source_id=f"site:{domain}", supporting_text=f"Careers page exists on {domain}: {sanitize_untrusted(html_title(res.text), 150)[0]}",
                 **ev_common))
             return finish(self.name, ProviderStatus.SUCCESS, f"Careers page found at {res.final_url or url}", t0, evidence, tried)
         if ProviderStatus.ACCESS_RESTRICTED in statuses:
@@ -159,7 +170,7 @@ class JobUrlProvider:
         if res.status != ProviderStatus.SUCCESS:
             return finish(self.name, res.status, res.detail, t0, requests=[url])
         title = ctx.claim("vacancy_title")
-        page_title = html_title(res.text)
+        page_title, _ = sanitize_untrusted(html_title(res.text), 200)
         sim = title_similarity(title, page_title) if title else None
         ev = Evidence(
             evidence_id=stable_id("ev", self.name, res.final_url or url),

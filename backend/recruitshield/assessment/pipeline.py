@@ -27,6 +27,7 @@ from ..identity.derived import conduct_evidence, recruiter_domain_evidence
 from ..ml import baseline
 from ..providers.base import InvestigationContext, ProviderOutput, finish
 from ..providers.external import default_providers
+from ..providers.safety import Resolver
 from ..salary.normalize import compare_salary
 from .selective import assess_risk, recommended_steps
 
@@ -54,6 +55,7 @@ def run_investigation(
     client: httpx.Client | None = None,
     providers: list | None = None,  # type: ignore[type-arg]
     progress: ProgressFn | None = None,
+    resolver: Resolver | None = None,
 ) -> Investigation:
     inv = Investigation(investigation_id=investigation_id or uuid.uuid4().hex[:16], status="running")
 
@@ -71,6 +73,8 @@ def run_investigation(
         step("claims", "done", f"{len(inv.claims)} claims, {len(inv.signals)} content signals")
 
         ctx = InvestigationContext(request=req, claims=inv.claims, client=client)
+        if resolver is not None:
+            ctx.resolver = resolver
         for p in providers if providers is not None else default_providers():
             step(f"provider:{p.name}", "running")
             if getattr(p, "live", False) and not req.live_providers:
@@ -80,6 +84,9 @@ def run_investigation(
                     out = p.run(ctx)
                 except Exception as exc:  # noqa: BLE001 - a provider failure must never abort the investigation
                     out = ProviderOutput(finish(p.name, ProviderStatus.ERROR, f"{type(exc).__name__}: {exc}", time.perf_counter()).run)
+            if ctx.blocked_log:
+                out.run.detail += " | blocked: " + "; ".join(ctx.blocked_log)
+                ctx.blocked_log.clear()
             inv.provider_runs.append(out.run)
             inv.evidence.extend(out.evidence)
             step(f"provider:{p.name}", out.run.status.value, out.run.detail)
