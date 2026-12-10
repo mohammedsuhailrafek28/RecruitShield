@@ -60,6 +60,7 @@ def run_investigation(
     progress: ProgressFn | None = None,
     resolver: Resolver | None = None,
     advisor: Advisor | None = None,
+    use_model: bool = True,
 ) -> Investigation:
     inv = Investigation(investigation_id=investigation_id or uuid.uuid4().hex[:16], status="running")
 
@@ -106,7 +107,7 @@ def run_investigation(
         step("fusion", "done")
 
         inv.models = [_rules_output(len(inv.signals)), baseline.predict(req.job_text)]
-        advisor = advisor if advisor is not None else _default_advisor()
+        advisor = (advisor if advisor is not None else _default_advisor()) if use_model else None
         advice = None
         if advisor is not None:
             step("model", "running", advisor.source)

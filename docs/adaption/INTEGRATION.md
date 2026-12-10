@@ -87,3 +87,13 @@ The model's output changes the final category under the evidence constraints in 
 3. After the owner's explicit approval: `autoscientist.create(dataset_id=…, model=<≤4B base>, augmentation_*=…)`
    with `i_authorize_credit_spend=True` and `RECRUITSHIELD_ALLOW_PAID_ADAPTION_JOBS=1`.
 4. Download the checkpoint, inspect it, run RECRUIT-BENCH v1 as `rules+adaption_trained` and compare with `rules-v0.1`.
+
+## Phase 2B additions
+- Shared inference contract: `backend/recruitshield/adaption/contract.py` (`rs-contract-1.0`). Training rows built by
+  `transform.py` and evaluation prompts use the same template, decoding and schema.
+- Evaluate identically:
+  `python -m recruitshield_ml.model_eval.evaluate --suite synthetic --system base-<model> --runner hf --base <hf id>`
+  `python -m recruitshield_ml.model_eval.evaluate --suite synthetic --system trained-<run> --runner hf --base <hf id> --adapter <ckpt>`
+  (also `--suite dev`, `--suite emscad [--limit N]`).
+- Before training, run `audit` and `transform` on the export; upload `data/adaption/inference_aligned/adaption_upload.csv`
+  only after reviewing `transform_report.json`.

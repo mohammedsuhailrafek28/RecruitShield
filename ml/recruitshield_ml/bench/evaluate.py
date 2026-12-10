@@ -36,7 +36,7 @@ def run_engine(req: dict[str, Any]) -> Any:
     from recruitshield.assessment.pipeline import run_investigation
     from recruitshield.core.schemas import InvestigationRequest
 
-    return run_investigation(InvestigationRequest.model_validate(req))
+    return run_investigation(InvestigationRequest.model_validate(req), use_model=False)  # rules-only system
 
 
 def grounding(inv: Any, req: dict[str, Any]) -> tuple[bool, list[str]]:
