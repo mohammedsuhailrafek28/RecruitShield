@@ -144,3 +144,47 @@ def _write_md(r: dict, path: Path) -> None:
                          f"{x['roc_auc']} | {x['false_positive_rate']} | {cm['tn']} | {cm['fp']} | {cm['fn']} | {cm['tp']} |")
     lines.append(f"\nDeployed to backend: **{r['deployed_model']}** (highest validation PR-AUC).")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def leakage_diagnostic(df: pd.DataFrame, assign: pd.DataFrame, out_dir: Path = REPORTS_DIR / "emscad") -> dict:
+    """Grouped vs ordinary random split, same procedure (model A, C chosen on each scheme's own validation,
+    threshold max-F1 on validation, test scored once). A large gap indicates the random split leaks
+    near-duplicate / same-employer postings across partitions and inflates scores."""
+    from sklearn.model_selection import train_test_split
+
+    X = _text_frame(df)
+    y = df[LABEL].to_numpy()
+    idx = np.arange(len(df))
+    tr_r, rest = train_test_split(idx, test_size=0.30, stratify=y, random_state=SEED)
+    va_r, te_r = train_test_split(rest, test_size=0.50, stratify=y[rest], random_state=SEED)
+    groups = assign["group_id"].to_numpy()
+    train_groups = set(groups[tr_r])
+    leaked_test = int(sum(groups[i] in train_groups for i in te_r))
+
+    def fit_eval(tr: np.ndarray, va: np.ndarray, te: np.ndarray) -> dict:
+        best = None
+        for C in GRID_A:
+            m = model_a(C).fit(X.iloc[tr], y[tr])
+            pv = m.predict_proba(X.iloc[va])[:, 1]
+            ap = average_precision_score(y[va], pv)
+            if best is None or ap > best[0]:
+                best = (ap, C, m, pv)
+        assert best is not None
+        _, C, m, pv = best
+        thr = best_f1_threshold(y[va], pv)
+        return {"selected_C": C, "validation": metrics(y[va], pv, thr), "test": metrics(y[te], m.predict_proba(X.iloc[te])[:, 1], thr)}
+
+    sp = assign["split"].to_numpy()
+    grouped = fit_eval(np.where(sp == "train")[0], np.where(sp == "validation")[0], np.where(sp == "test")[0])
+    random_ = fit_eval(tr_r, va_r, te_r)
+    res = {
+        "model": "A_tfidf_logreg", "seed": SEED,
+        "grouped": grouped, "random": random_,
+        "random_test_rows_with_group_mate_in_train": leaked_test, "random_test_rows": int(len(te_r)),
+        "delta_test_pr_auc_random_minus_grouped": round(random_["test"]["pr_auc_average_precision"] - grouped["test"]["pr_auc_average_precision"], 4),
+        "delta_test_f1_random_minus_grouped": round(random_["test"]["fraud_f1"] - grouped["test"]["fraud_f1"], 4),
+        "note": "Each scheme's test split is scored once after selection on that scheme's validation split.",
+    }
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "leakage_diagnostic.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
+    return res

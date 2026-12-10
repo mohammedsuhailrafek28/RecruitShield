@@ -28,6 +28,9 @@ def main() -> int:
         print("Leakage checks failed; refusing to train.", json.dumps(srep["leakage_checks"]), file=sys.stderr)
         return 3
     res = baselines.run(df, assign, manifest["sha256"])
+    diag = baselines.leakage_diagnostic(df, assign)
+    print("leakage diagnostic:", json.dumps({k: diag[k] for k in ("delta_test_pr_auc_random_minus_grouped", "delta_test_f1_random_minus_grouped",
+                                                                  "random_test_rows_with_group_mate_in_train", "random_test_rows")}))
     print(json.dumps({k: {s: v[s] for s in ("validation", "test")} for k, v in res["models"].items()}, indent=2))
     return 0
 

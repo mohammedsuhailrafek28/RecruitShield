@@ -116,3 +116,11 @@ def test_backend_serves_trained_artifact_with_labelled_channel(tmp_path, monkeyp
     served._load.cache_clear()
     assert out.available and out.inference_mode == "baseline_ml" and 0.0 <= out.score <= 1.0
     assert any("not used to decide" in w for w in out.warnings)
+
+
+def test_leakage_diagnostic_runs(tmp_path):
+    df = load(fixture_csv(tmp_path))
+    assign, _ = splits.make_splits(df)
+    d = baselines.leakage_diagnostic(df, assign, out_dir=tmp_path)
+    assert {"grouped", "random", "delta_test_pr_auc_random_minus_grouped"} <= set(d)
+    assert d["random_test_rows_with_group_mate_in_train"] >= 0
