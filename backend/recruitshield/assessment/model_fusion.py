@@ -122,8 +122,8 @@ def integrate(risk: RiskAssessment, identity: list[DimensionAssessment], advice:
             target = "review_required"
         else:
             notes.append(f"{tag}: review judgement without a grounded, mechanism-bearing span — not applied (E1/E6).")
-    elif label == "unresolved":
-        notes.append(f"{tag}: model is unresolved; no change.")
+    elif label in ("unresolved", "no_major_indicators"):
+        notes.append(f"{tag}: model reports {label}; it can never lower an evidence-based category (E3), no change.")
 
     if target is not None:
         if RANK[target] > RANK.get(out.category, 0):

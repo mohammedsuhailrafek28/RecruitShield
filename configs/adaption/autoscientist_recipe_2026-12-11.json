@@ -1,0 +1,67 @@
+{
+  "_purpose": "Reproducibility record of the AutoScientist recipe Hail configured in the Adaption UI on 2026-12-11. NOT launched. No credits spent.",
+  "_status": "configured_in_ui_not_launched",
+  "dataset_used_in_ui": {
+    "dataset_id": "f799cb80-38bf-480b-abd9-31074cdad92f",
+    "export_file": "recruitment_fraud_assessment.jsonl",
+    "export_sha256": "23fd8fc7571e3bf8d0cd003e4f2c69c8d7b922707039dcaa1e502f72e2cd6a5d",
+    "phase2c_verdict": "NO-GO for training on this dataset (see docs/status/PHASE2C_STATUS.md)"
+  },
+  "ui_recipe": {
+    "base_model": "google/gemma-3-4b-pt",
+    "method": "SFT",
+    "training_type": "LoRA",
+    "epochs": 4,
+    "batch_size": "max",
+    "learning_rate": 0.00005,
+    "lora_rank": 32,
+    "lora_alpha": 64,
+    "lora_dropout": 0,
+    "target_modules": ["k_proj", "up_proj", "o_proj", "q_proj", "down_proj", "v_proj", "gate_proj"],
+    "lr_scheduler": "cosine",
+    "min_lr_ratio": 0.1,
+    "scheduler_cycles": 0.5,
+    "warmup_ratio": 0.03,
+    "max_grad_norm": 1,
+    "weight_decay": 0.01,
+    "evaluations": 5,
+    "train_on_inputs": false,
+    "same_domain_augmentation_rows": 0,
+    "other_domain_augmentation_rows": 0
+  },
+  "sdk_mapping_adaption_0_21_0": {
+    "_verified_against": "adaption 0.21.0 types autoscientist_create_params.Hyperparams (installed package source, read 2026-12-11)",
+    "call": "client.autoscientist.create(dataset_id=<ID>, model=<MODEL_ID>, hyperparams=HYPERPARAMS)  # do not call without explicit authorization",
+    "hyperparams": {
+      "training_type": "lora",
+      "n_epochs": 4,
+      "batch_size": "max",
+      "learning_rate": 5e-05,
+      "lora_r": 32,
+      "lora_alpha": 64,
+      "lora_dropout": 0.0,
+      "lora_trainable_modules": "k_proj,up_proj,o_proj,q_proj,down_proj,v_proj,gate_proj",
+      "lr_scheduler_type": "cosine",
+      "min_lr_ratio": 0.1,
+      "scheduler_num_cycles": 0.5,
+      "warmup_ratio": 0.03,
+      "max_grad_norm": 1.0,
+      "weight_decay": 0.01,
+      "train_on_inputs": false
+    },
+    "augmentation": "omit augmentation_domain_rows / augmentation_general_rows (UI value 0)",
+    "verification_notes": [
+      "All fields except 'evaluations' have a direct SDK Hyperparams field.",
+      "lora_alpha=64 satisfies the SDK constraint (must equal 1x or 2x lora_r).",
+      "'evaluations: 5' has no field in the SDK Hyperparams type; it appears to be a UI-only setting. Unverified how it maps; record a screenshot of the UI if exact reproduction matters.",
+      "Model id: the UI shows 'google/gemma-3-4b-pt'; Adaption's supported-models page lists 'Gemma 3 (4B Instruct)'. Confirm the exact id with client.autoscientist.list_models() (needs ADAPTION_API_KEY) before any run. PT has no chat template; the RecruitShield contract prompt is plain text so it works with either, but the served model must match the trained one.",
+      "Batch size 'max' is resolved by the platform; the effective batch size is not known until a run's metadata is read."
+    ]
+  },
+  "reuse_with_corrected_dataset": {
+    "supported_by_docs_and_sdk": "Upload a new JSONL with client.datasets.upload_file(path, name=..., processing_mode='raw', column_mapping={'prompt': 'instruction', 'completion': 'response'}) and pass the new dataset_id to autoscientist.create with the same hyperparams. JSONL ingestion is listed in Adaption's FAQ.",
+    "not_verified": "Whether the UI lets you attach an existing saved recipe to a different dataset (recipe cloning) was not checked; re-entering the values above in the UI is the safe path.",
+    "minimum_rows": "SFT needs >= 1,000 effective rows per Adaption docs; augmented rows count toward it."
+  },
+  "inference_settings_must_match": "backend/recruitshield/adaption/contract.py (rs-contract-1.1): plain prompt via render(), greedy decoding, max_new_tokens 384"
+}

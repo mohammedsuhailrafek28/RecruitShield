@@ -89,7 +89,7 @@ The model's output changes the final category under the evidence constraints in 
 4. Download the checkpoint, inspect it, run RECRUIT-BENCH v1 as `rules+adaption_trained` and compare with `rules-v0.1`.
 
 ## Phase 2B additions
-- Shared inference contract: `backend/recruitshield/adaption/contract.py` (`rs-contract-1.0`). Training rows built by
+- Shared inference contract: `backend/recruitshield/adaption/contract.py` (`rs-contract-1.1`; 1.1 adds the `no_major_indicators` risk class, see ADR 0011). Training rows built by
   `transform.py` and evaluation prompts use the same template, decoding and schema.
 - Evaluate identically:
   `python -m recruitshield_ml.model_eval.evaluate --suite synthetic --system base-<model> --runner hf --base <hf id>`

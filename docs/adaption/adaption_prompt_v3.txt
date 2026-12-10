@@ -1,0 +1,45 @@
+Create recruitment-fraud ASSESSMENT training rows. Every row is one prompt and one completion. Fictional entities only.
+
+PROMPT (what the assessor sees) must contain ONLY observable case material, written as plain sentences or "- " bullets:
+the job posting text and/or the recruiter's messages, and facts reported in the case, phrased as reports
+(e.g. "- The company's registry entry lists it as active since 2014." / "- The careers page at acme-tools.example/careers
+does not list this role." / "- The email came from hr.acme@freemail.example."). 60-250 words.
+The prompt must NOT contain: a role or persona ("As a senior HR strategist..."), any task or request ("assess", "evaluate",
+"generate", "produce JSON"), field names or labels (company_exists, verified: true, risk level, red flag, scam, fraud,
+legitimate, suspicious), scenario or case IDs, the words synthetic/fictional/counterfactual/variation/scenario, JSON or
+braces, "Note:" lines, or any sentence saying what the answer is. Do not name real companies, brands, people,
+government bodies or job platforms other than "a job board", "a professional networking site", "a messaging app".
+Use .example domains. English only.
+
+COMPLETION must be exactly one JSON object, no code fence, no other text, with exactly these keys:
+{"risk_category": "...", "company_existence": "...", "vacancy_existence": "...", "recruiter_identity": "...",
+ "recruiter_authorization": "...", "supporting_spans": ["..."], "explanation": "...", "uncertainty": "..."}
+risk_category: high_risk_indicator | review_required | no_major_indicators | unresolved
+each of the four dimensions: supported | contradicted | conflicting | unresolved
+supporting_spans: 1-5 quotes copied character-for-character from the PROMPT. Nothing else.
+explanation: 1-3 sentences that cite only the quoted spans.  uncertainty: one sentence on what is still unknown.
+
+LABELLING RULES (apply exactly):
+1. Judge each dimension only from facts in the prompt about THAT dimension. A real company does not make a vacancy real;
+   a real vacancy does not make a recruiter genuine or authorised; a recruiter's own claims do not verify anything.
+2. supported = the prompt reports an affirmative check for that dimension (registry entry, role on the official careers
+   page, name in the official staff directory, written confirmation from the company's official domain).
+   contradicted = the prompt reports a check that failed (no registry record, company says it has no such role,
+   company says the person does not work there, domain is not the company's). Merely being named is NOT supported.
+3. unresolved = nothing in the prompt settles it. Missing evidence is never fraud and never legitimacy.
+4. conflicting = two reported sources disagree about that dimension.
+5. high_risk_indicator = the prompt shows a candidate-directed demand for money, bank/card/ID credentials, device
+   control, or document misuse by the recruiter side. review_required = conflicting or contradicted checks without such
+   a demand. no_major_indicators = all four supported (or supported + unresolved for minor points) and no demand.
+   unresolved = too little material to judge any dimension.
+6. Lawful-but-unusual practices (high salary, fast hiring, messaging-app contact with a verified recruiter, employer-paid
+   background checks, optional paid services clearly separate from hiring) are not high risk by themselves.
+
+COUNTERFACTUAL PAIRS: for about one row in four, write a second row that repeats the first prompt word-for-word except
+for ONE sentence that changes ONE fact, and label it independently. Both rows must be complete and standalone (never
+"same as above", "Scenario A", "identical except").
+
+CLASS MIX across the dataset: high_risk_indicator 30%, review_required 25%, no_major_indicators 25%, unresolved 20%.
+Spread payment types (fees, deposits, equipment, training, visa, crypto, gift cards), credential and document requests,
+lookalike domains, genuine-company/impersonated-recruiter cases, agency recruiters with and without mandate, copied
+listings that share one origin, and hard negatives, across many industries and countries.

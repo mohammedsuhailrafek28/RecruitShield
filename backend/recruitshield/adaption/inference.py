@@ -30,7 +30,8 @@ from . import contract
 
 _FENCE = re.compile(r"```(?:json)?\s*(\{.*?\})\s*```", re.S)
 RISK_ALIASES = {"high_risk_indicator": "high_risk_indicator", "high_risk_indicators": "high_risk_indicator", "high": "high_risk_indicator",
-                "review_required": "review_required", "review": "review_required", "unresolved": "unresolved", "insufficient_evidence": "unresolved"}
+                "review_required": "review_required", "review": "review_required", "unresolved": "unresolved", "insufficient_evidence": "unresolved",
+                "no_major_indicators": "no_major_indicators", "no_major_indicators_observed": "no_major_indicators"}
 DIM_KEYS = {"company_existence": ("company_existence", "company"), "vacancy_existence": ("vacancy_existence", "vacancy"),
             "recruiter_identity": ("recruiter_identity", "recruiter"), "recruiter_authorization": ("recruiter_authorization", "authorization")}
 
@@ -151,10 +152,10 @@ class LocalPeftAdvisor:
         if self.load_in_4bit:
             from transformers import BitsAndBytesConfig
 
-            kwargs["quantization_config"] = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.bfloat16)
+            kwargs["quantization_config"] = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16)
         tok_src = adir if (adir and (adir / "tokenizer.json").exists()) else base
         self._tok = AutoTokenizer.from_pretrained(tok_src)
-        model = AutoModelForCausalLM.from_pretrained(base, **kwargs)
+        model = _load_base(base, kwargs, AutoModelForCausalLM)
         self._model = PeftModel.from_pretrained(model, str(adir), is_trainable=False) if adir else model
         self._model.eval()
 
@@ -175,6 +176,20 @@ class LocalPeftAdvisor:
 
     def complete(self, prompt: str) -> str:
         return self.generate(prompt)
+
+
+def _load_base(base: str, kwargs: dict[str, Any], auto_causal: Any) -> Any:
+    """Gemma 3 4B/12B/27B are multimodal (Gemma3ForConditionalGeneration, transformers >= 4.50 per the model card);
+    the text-only causal class does not cover them. The adapter must be applied to the same class used in training,
+    which Adaption does not document — verify against adapter_config.json target module paths."""
+    from transformers import AutoConfig
+
+    cfg = AutoConfig.from_pretrained(base)
+    if getattr(cfg, "model_type", "") == "gemma3" and hasattr(cfg, "vision_config"):
+        from transformers import Gemma3ForConditionalGeneration
+
+        return Gemma3ForConditionalGeneration.from_pretrained(base, **kwargs)
+    return auto_causal.from_pretrained(base, **kwargs)
 
 
 @lru_cache(maxsize=1)

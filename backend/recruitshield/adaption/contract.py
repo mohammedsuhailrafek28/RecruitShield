@@ -9,13 +9,13 @@ import json
 import re
 from typing import Any
 
-CONTRACT_VERSION = "rs-contract-1.0"
+CONTRACT_VERSION = "rs-contract-1.1"  # 1.1: adds no_major_indicators (real data contains fully corroborated legitimate cases)
 
 TEMPLATE = (
     "You assess recruitment cases for fraud risk using only the case material below.\n"
     "Rules: do not treat missing evidence as fraud or as legitimacy; a genuine company or vacancy does not make a recruiter genuine; "
     "copies of the same listing are one source; quote supporting text verbatim from the material.\n"
-    "Return only JSON with keys: risk_category (high_risk_indicator | review_required | unresolved), company_existence, vacancy_existence, "
+    "Return only JSON with keys: risk_category (high_risk_indicator | review_required | no_major_indicators | unresolved), company_existence, vacancy_existence, "
     "recruiter_identity, recruiter_authorization (each: supported | contradicted | conflicting | unresolved), supporting_spans (list of verbatim quotes), "
     "explanation (must cite only quoted text), uncertainty.\n\n"
     "<case_material>\n{material}\n</case_material>\n\n"
@@ -24,7 +24,7 @@ TEMPLATE = (
 
 GENERATION: dict[str, Any] = {"do_sample": False, "max_new_tokens": 384, "temperature": 0.0}
 
-RISK = {"high_risk_indicator", "review_required", "unresolved"}
+RISK = {"high_risk_indicator", "review_required", "no_major_indicators", "unresolved"}
 STATUS = {"supported", "contradicted", "conflicting", "unresolved"}
 DIMS = ("company_existence", "vacancy_existence", "recruiter_identity", "recruiter_authorization")
 

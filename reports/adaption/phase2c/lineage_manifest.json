@@ -1,0 +1,3889 @@
+{
+ "source": {
+  "file": "recruitment_fraud_assessment.jsonl",
+  "sha256_before": "23fd8fc7571e3bf8d0cd003e4f2c69c8d7b922707039dcaa1e502f72e2cd6a5d",
+  "sha256_after": "23fd8fc7571e3bf8d0cd003e4f2c69c8d7b922707039dcaa1e502f72e2cd6a5d",
+  "unmodified": true,
+  "expected_sha256": "23fd8fc7571e3bf8d0cd003e4f2c69c8d7b922707039dcaa1e502f72e2cd6a5d"
+ },
+ "outputs_sha256": {
+  "audit_report.json": "8807c34dcd4e20cf0c0274cb6d3f3c3d9fb5dac7f73555a9c6a17d67ae643ef9",
+  "canonical_train.jsonl": "912e7c7d766a934b7260d4ba758ba77afcc769437988031ad88a60d2e4c889ca",
+  "lineage.jsonl": "8021d3f66209956ac991ab73f1a9eb67b0b28f35220a8b7368709a21aa3dd6c0",
+  "rejected.jsonl": "cc5a3e2420aef0b4dfd2489af47b5656ba40a8214a837705ed617dd2bec6853a"
+ },
+ "transform": "ml/recruitshield_ml/adaption_data/real_export.py",
+ "contract": "rs-contract-1.1 (backend/recruitshield/adaption/contract.py)",
+ "examples": [
+  {
+   "example_id": "rfa-0008",
+   "source_row": 8,
+   "record_sha256": "f51ee3bc28ba91b58f41f2ba1643bcd241c2acf3acf1074e0cecc48378aa59ea",
+   "scenario_family": "SCEN-2026-003",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 5
+   },
+   "removed_segments": 4
+  },
+  {
+   "example_id": "rfa-0009",
+   "source_row": 9,
+   "record_sha256": "00c345a183a71f7e6337764f7fff0832642501475d4c78884132e493c559863e",
+   "scenario_family": "SCN-8821",
+   "variation": null,
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"status\": true, \"evidence\": \"Company name 'NebulaStream Dyn -> supported (boolean_true)",
+    "vacancy_existence": "{\"status\": false, \"evidence_span\": \"Role appears only on thi -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "{\"status\": \"unverified\", \"evidence_span\": \"Recruiter uses lo -> unresolved (exact)",
+    "recruiter_authorization": "{\"status\": false, \"evidence_span\": \"Interview process conduc -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 5
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0013",
+   "source_row": 13,
+   "record_sha256": "70d08f0bb0f477cd32e6f171b5f71347415e8aca8e0c73b8fe63a6df44e9b35d",
+   "scenario_family": "SCEN-5567",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"Verified\", \"supporting_evidence_span\": \"Company R -> supported (exact)",
+    "vacancy_existence": "{\"label\": \"Unverified\", \"supporting_evidence_span\": \"Vacancy -> unresolved (exact)",
+    "recruiter_identity": "{\"label\": \"Unverified\", \"supporting_evidence_span\": \"Recruit -> unresolved (exact)",
+    "recruiter_authorization": "{\"label\": \"Unverified\", \"supporting_evidence_span\": \"Immedia -> unresolved (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 5,
+    "not_in_input": 2
+   },
+   "removed_segments": 8
+  },
+  {
+   "example_id": "rfa-0018-A",
+   "source_row": 18,
+   "record_sha256": "d335b56f89780a85e23a404eb7e81d721f97eb7b5a61d0cf6f2db1fef0d0bd2c",
+   "scenario_family": "VH-2024-089",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"unverified\", \"confidence\": 0.3, \"evidence_span\":  -> unresolved (exact)",
+    "vacancy_existence": "{\"label\": \"suspicious\", \"confidence\": 0.4, \"evidence_span\":  -> unresolved (hedged_negative_to_unresolved)",
+    "recruiter_identity": "{\"label\": \"impersonation_detected\", \"confidence\": 0.9, \"evid -> contradicted (exact)",
+    "recruiter_authorization": "{\"label\": \"unauthorized\", \"confidence\": 0.95, \"evidence_span -> contradicted (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 4,
+    "not_in_input": 2
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0021-B",
+   "source_row": 21,
+   "record_sha256": "1cf859ac7650247ef98c5d829a82668f12bca1321f1c36fe83f5b60695884cbb",
+   "scenario_family": "ENV-776",
+   "variation": "B",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"verified\" -> supported (exact)",
+    "vacancy_existence": "\"false\" -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "\"unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"false\" -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 3,
+    "not_in_input": 5
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0025-A",
+   "source_row": 25,
+   "record_sha256": "fa77534bb535057a3247b17e9a295503d4e776a1b382cc5545a8d26735a8a48e",
+   "scenario_family": "EXEC_SEARCH_001_FRAUD",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"unverified\" -> unresolved (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 4,
+    "not_in_input": 3
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0026-A",
+   "source_row": 26,
+   "record_sha256": "e6dd85149acf5128854680dfbfb36581c73028d5c6d82f951ba5499d1f18dbca",
+   "scenario_family": "SCENARIO-DWC-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"Unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"Suspect\" -> unresolved (hedged_negative_to_unresolved)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 3
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0032-A",
+   "source_row": 32,
+   "record_sha256": "8028229d517e944282b9c24e9c9ebcbb0c523466a8ce672067543492ed530699",
+   "scenario_family": "row-32",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"Unverified\", \"reasoning\": \"Company name provided  -> unresolved (exact)",
+    "vacancy_existence": "{\"label\": \"Contradicted\", \"reasoning\": \"Department head conf -> contradicted (exact)",
+    "recruiter_identity": "{\"label\": \"Suspicious\", \"reasoning\": \"Email domain does not  -> unresolved (hedged_negative_to_unresolved)",
+    "recruiter_authorization": "{\"label\": \"Invalid\", \"reasoning\": \"Request for a training fe -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "not_in_input": 9,
+    "exact": 3
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0035",
+   "source_row": 35,
+   "record_sha256": "29e39612b0bb1b72f9c0fb7d22b15779ce02eefd295ae9fa4b9779c1850dee1a",
+   "scenario_family": "SC-2025-001",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 3,
+    "not_in_input": 11
+   },
+   "removed_segments": 8
+  },
+  {
+   "example_id": "rfa-0036",
+   "source_row": 36,
+   "record_sha256": "2878ce5c35e2f9261fb72a18f5007628193c3efcb82c6b38153c0b13f3848a22",
+   "scenario_family": "2121",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "\"Verified\" -> supported (exact)",
+    "vacancy_existence": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unverified\" -> unresolved (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "not_in_input": 7,
+    "exact": 4,
+    "reanchored": 1
+   },
+   "removed_segments": 8
+  },
+  {
+   "example_id": "rfa-0042-A",
+   "source_row": 42,
+   "record_sha256": "baa0c31948fbd8a77583990c97a6457698a641ef15ec8246288ac23ced32a3a3",
+   "scenario_family": "row-42",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 3
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0045-SGC-006",
+   "source_row": 45,
+   "record_sha256": "0da7a8ef3df18246ea12280b86cfd178d078c67196f5ffd40042fdf7dccf5ce9",
+   "scenario_family": "row-45",
+   "variation": "SGC-006",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"Unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "not_in_input": 14,
+    "exact": 5
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0052",
+   "source_row": 52,
+   "record_sha256": "14f99c0bb822d1497bb847e8dc93bdf5d2cec593b8db3a5d769473448afb7fb6",
+   "scenario_family": "fraud_assess_001",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "\"unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"false\" -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 3
+   },
+   "removed_segments": 3
+  },
+  {
+   "example_id": "rfa-0054",
+   "source_row": 54,
+   "record_sha256": "b11663def4a9369225c5d0801790c476e619af7ea7cb017cb615796a42906773",
+   "scenario_family": "SCEN-1122",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "{\"status\": \"Verified\", \"evidence_span\": \"'Titan Steel' is a  -> supported (exact)",
+    "vacancy_existence": "{\"status\": \"Unverified\", \"evidence_span\": \"Vacancy: Safety I -> unresolved (exact)",
+    "recruiter_identity": "{\"status\": \"Unverified\", \"evidence_span\": \"Recruiter: 'Kevin -> unresolved (exact)",
+    "recruiter_authorization": "{\"status\": \"Unverified\", \"evidence_span\": \"The recruiter sta -> unresolved (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 4,
+    "reanchored": 1
+   },
+   "removed_segments": 8
+  },
+  {
+   "example_id": "rfa-0056-A",
+   "source_row": 56,
+   "record_sha256": "4e8ba5896ed7d354e14c8865f2de827a4dc3397d0e9737dde422a1cf387cac9c",
+   "scenario_family": "TN-CA-001-FRAUD",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"unverified\", \"reasoning\": \"No corporate registrat -> unresolved (exact)",
+    "vacancy_existence": "{\"label\": \"unverified\", \"reasoning\": \"Job posting not found  -> unresolved (exact)",
+    "recruiter_identity": "{\"label\": \"unverified\", \"reasoning\": \"Recruiter uses a pseud -> unresolved (exact)",
+    "recruiter_authorization": "{\"label\": \"unauthorized\", \"reasoning\": \"Request for direct p -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 3
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0058-B",
+   "source_row": 58,
+   "record_sha256": "e5a5a3c2ca541cbbd5cf1fe182a3cd1398e6eecc747795f44f0b9e8e6d363103",
+   "scenario_family": "REMOTE-608",
+   "variation": "B",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"exists\", \"method\": \"domain_registration_check\", \" -> supported (exact)",
+    "vacancy_existence": "{\"label\": \"unknown\", \"method\": \"cross_reference_audit\", \"con -> unresolved (exact)",
+    "recruiter_identity": "{\"label\": \"unconfirmed\", \"method\": \"email_header_analysis\",  -> unresolved (exact)",
+    "recruiter_authorization": "{\"label\": \"unauthorized\", \"method\": \"deviation_from_payment_ -> contradicted (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 6
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0059",
+   "source_row": 59,
+   "record_sha256": "22f35c7fa2c0e8867343e1bff5d828c073a27eb7eadd389ea1a9c96914b7dfbc",
+   "scenario_family": "SC-2024-003",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 5
+   },
+   "removed_segments": 3
+  },
+  {
+   "example_id": "rfa-0067-modified",
+   "source_row": 67,
+   "record_sha256": "6f51f68cbfaf1fd74b5b1acf7b4ab445c045084d710e4330bc77062836d1828a",
+   "scenario_family": "STEM-SEAS-111",
+   "variation": "modified",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"status\": \"verified\", \"evidence_span\": \"StarGaze Education  -> supported (exact)",
+    "vacancy_existence": "{\"status\": \"unverified\", \"evidence_span\": \"Request for upfro -> unresolved (exact)",
+    "recruiter_identity": "{\"status\": \"unverified\", \"evidence_span\": \"Nova Star\", \"sour -> unresolved (exact)",
+    "recruiter_authorization": "{\"status\": \"unauthorized\", \"evidence_span\": \"Please remit th -> contradicted (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 3,
+    "not_in_input": 1
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0084-A",
+   "source_row": 84,
+   "record_sha256": "9087e427c2d8d24f75922aefd7266c48f33f1932d07c9f5459b4dfad00bff5b7",
+   "scenario_family": "CASE-2023-NS-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"status\": \"Unverified\", \"risk_level\": \"High\", \"rationale\":  -> unresolved (exact)",
+    "vacancy_existence": "{\"status\": \"Inconsistent\", \"risk_level\": \"Medium\", \"rational -> conflicting (exact)",
+    "recruiter_identity": "{\"status\": \"Unverified\", \"risk_level\": \"Medium\", \"rationale\" -> unresolved (exact)",
+    "recruiter_authorization": "{\"status\": \"High Risk\", \"risk_level\": \"Critical\", \"rationale -> unresolved (hedged_negative_to_unresolved)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 3
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0086-reported_incident",
+   "source_row": 86,
+   "record_sha256": "ed1627a01b61b9c50dba4a0ab1bed56f3ab2193f4228180640c52f9d334de73b",
+   "scenario_family": "ALPG-00",
+   "variation": "reported_incident",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"Unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 4,
+    "not_in_input": 8
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0095-original_report",
+   "source_row": 95,
+   "record_sha256": "7cfcbadff2a80b893329e68cb5a2c7633874c38f7a00e24c24a98ee1261bfe83",
+   "scenario_family": "row-95",
+   "variation": "original_report",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"UNVERIFIED\" -> unresolved (exact)",
+    "vacancy_existence": "\"SUSPECT\" -> unresolved (hedged_negative_to_unresolved)",
+    "recruiter_identity": "\"GENERIC_UNVERIFIED\" -> unresolved (exact)",
+    "recruiter_authorization": "\"UNAUTHORIZED_REQUEST\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 3,
+    "not_in_input": 9
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0097",
+   "source_row": 97,
+   "record_sha256": "cda6b15fdaeac3fbb3486522058504ae95fe2d3b91aa5caf01b13b196e0df9ab",
+   "scenario_family": "SCEN-9910",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "{\"status\": \"Verified\", \"supporting_evidence_spans\": [\"'OmniH -> supported (exact)",
+    "vacancy_existence": "{\"status\": \"Verified\", \"supporting_evidence_spans\": [\"Vacanc -> supported (exact)",
+    "recruiter_identity": "{\"status\": \"Unverified\", \"supporting_evidence_spans\": [\"Recr -> unresolved (exact)",
+    "recruiter_authorization": "{\"status\": \"Unverified\", \"supporting_evidence_spans\": [\"The  -> unresolved (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 5
+   },
+   "removed_segments": 8
+  },
+  {
+   "example_id": "rfa-0104-original_high_risk",
+   "source_row": 104,
+   "record_sha256": "88b2153cf9d6eeaffa82d9095b011c798721f310ca248776c4744dfbc0ecc6f2",
+   "scenario_family": "HC-RESTART-00",
+   "variation": "original_high_risk",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"unverified\", \"reasoning\": \"Entity described as a  -> unresolved (exact)",
+    "vacancy_existence": "{\"label\": \"unverified\", \"reasoning\": \"Promise of employment  -> unresolved (exact)",
+    "recruiter_identity": "{\"label\": \"unverified\", \"reasoning\": \"Recruiter uses an alia -> unresolved (exact)",
+    "recruiter_authorization": "{\"label\": \"unverified\", \"reasoning\": \"No evidence of authori -> unresolved (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 5,
+    "not_in_input": 4
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0104-counterfactual_low_risk",
+   "source_row": 104,
+   "record_sha256": "88b2153cf9d6eeaffa82d9095b011c798721f310ca248776c4744dfbc0ecc6f2",
+   "scenario_family": "HC-RESTART-00",
+   "variation": "counterfactual_low_risk",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"unverified\", \"reasoning\": \"Entity described as a  -> unresolved (exact)",
+    "vacancy_existence": "{\"label\": \"unverified\", \"reasoning\": \"Application process is -> unresolved (exact)",
+    "recruiter_identity": "{\"label\": \"unverified\", \"reasoning\": \"Recruiter uses an alia -> unresolved (exact)",
+    "recruiter_authorization": "{\"label\": \"unverified\", \"reasoning\": \"Fees are separated fro -> unresolved (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 5,
+    "not_in_input": 3
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0108-A",
+   "source_row": 108,
+   "record_sha256": "91f0faed17eb097f8317940a1716090647a100a34c11e2a22070c348f1aa7000",
+   "scenario_family": "RF-114",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "true -> supported (boolean_true)",
+    "vacancy_existence": "true -> supported (boolean_true)",
+    "recruiter_identity": "true -> supported (boolean_true)",
+    "recruiter_authorization": "true -> supported (boolean_true)"
+   },
+   "overall_risk_source": "derived:no_tags_all_dimensions_supported",
+   "span_grounding": {
+    "exact": 4
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0116-B",
+   "source_row": 116,
+   "record_sha256": "e1024628c75ae0ea282c97efbc9bd81e4e5c75338f27273e2aff15143da3325d",
+   "scenario_family": "row-116",
+   "variation": "B",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"Verified\" -> supported (exact)",
+    "vacancy_existence": "\"Verified\" -> supported (exact)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 4,
+    "not_in_input": 4
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0118",
+   "source_row": 118,
+   "record_sha256": "d40f0c444809ec8619808137dd959537ce0bc5e35fa3d83dca96c90905893cd7",
+   "scenario_family": "SCEN-2001",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"Verified\", \"evidence_span\": \"'MotorCity Auto' is  -> supported (exact)",
+    "vacancy_existence": "{\"label\": \"Unverified\", \"evidence_span\": \"Vacancy: Sales Man -> unresolved (exact)",
+    "recruiter_identity": "{\"label\": \"Unverified\", \"evidence_span\": \"Email from h.ford@ -> unresolved (exact)",
+    "recruiter_authorization": "{\"label\": \"Unverified\", \"evidence_span\": \"The recruiter's em -> unresolved (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 4
+   },
+   "removed_segments": 8
+  },
+  {
+   "example_id": "rfa-0121-A",
+   "source_row": 121,
+   "record_sha256": "4484e113303402c3c812a1193698141fd4e6c99173700b5462d6bc260e8a62cc",
+   "scenario_family": "PBH-007",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"status\": \"Unverified\", \"reasoning\": \"Broken compliance lin -> unresolved (exact)",
+    "vacancy_existence": "{\"status\": \"Compromised\", \"reasoning\": \"Duplicate listing id -> contradicted (exact)",
+    "recruiter_identity": "{\"status\": \"Unverified\", \"reasoning\": \"Contact via Skype and -> unresolved (exact)",
+    "recruiter_authorization": "{\"status\": \"Unauthorized\", \"reasoning\": \"Demand for upfront  -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 4,
+    "not_in_input": 1
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0130-A",
+   "source_row": 130,
+   "record_sha256": "c48eef806f2c50e010ca7a1beb30bcb12a9b0d205cb8e020990a057225426ba9",
+   "scenario_family": "SCEN-WS-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"Unverified\", \"reasoning\": \"Organization not recog -> unresolved (exact)",
+    "vacancy_existence": "{\"label\": \"Unverified\", \"reasoning\": \"Role claimed but not l -> unresolved (exact)",
+    "recruiter_identity": "{\"label\": \"Anonymous\", \"reasoning\": \"Recruiter identified on -> unresolved (exact)",
+    "recruiter_authorization": "{\"label\": \"Unauthorized\", \"reasoning\": \"Request for payment  -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 4,
+    "not_in_input": 10
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0137-original",
+   "source_row": 137,
+   "record_sha256": "b72ab2aa0e7d0ddf001b5599177a472ee88eb6965e116bb930d7b0992bc890c2",
+   "scenario_family": "TPE-COACH-00",
+   "variation": "original",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"Unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 4
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0144-A",
+   "source_row": 144,
+   "record_sha256": "55735bbb5913a6bd3c96abbf2f331af0d413898819ada42207e905c626040e02",
+   "scenario_family": "row-144",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"False\" -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "\"False\" -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "\"Anonymous\" -> unresolved (exact)",
+    "recruiter_authorization": "\"None\" -> unresolved (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 3,
+    "not_in_input": 6
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0147-A",
+   "source_row": 147,
+   "record_sha256": "2df2fb18f750bcc7d6b9cb0da2d77d4e4f0d7d9d5a2bd3078326eb52dcf05f1e",
+   "scenario_family": "row-147",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"Unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"Suspect\" -> unresolved (hedged_negative_to_unresolved)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 4,
+    "not_in_input": 8,
+    "reanchored": 1
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0149",
+   "source_row": 149,
+   "record_sha256": "9d9ea15dab669a3d16ec97df2ec4c0f3b9e62cd54bd8e7a3bfc8e85fefc40359",
+   "scenario_family": "SC-2026-004",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "\"unverified_fraudulent_actor\" -> unresolved (exact)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 6
+   },
+   "removed_segments": 2
+  },
+  {
+   "example_id": "rfa-0150",
+   "source_row": 150,
+   "record_sha256": "78b65e40e3eb059e04ccd981b9f724c4d809600df500b35fcfa2d093036aa306",
+   "scenario_family": "SC-2025-004",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 5,
+    "not_in_input": 8
+   },
+   "removed_segments": 3
+  },
+  {
+   "example_id": "rfa-0153-original_fraudulent",
+   "source_row": 153,
+   "record_sha256": "82cd5758faa7eee97b465658aa07ec19806e283c55c5972efc50839f22bb2026",
+   "scenario_family": "row-153",
+   "variation": "original_fraudulent",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"false\" -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "\"unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"unverified\" -> unresolved (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 3,
+    "not_in_input": 4
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0174-A",
+   "source_row": 174,
+   "record_sha256": "b1bd53a2d39081ce2e7ba3085a7603f3d9e73a0a005b6eebd308bc5882518720",
+   "scenario_family": "SUM-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"Fraudulent\" -> contradicted (exact)",
+    "vacancy_existence": "\"Fraudulent\" -> contradicted (exact)",
+    "recruiter_identity": "\"Fraudulent\" -> contradicted (exact)",
+    "recruiter_authorization": "\"Fraudulent\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 5,
+    "not_in_input": 7
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0175",
+   "source_row": 175,
+   "record_sha256": "38704eb1e5eac3e7c1d13e4feb8089f2270512250673489406967b3ce3c5c135",
+   "scenario_family": "SC-2024-004",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 4
+   },
+   "removed_segments": 2
+  },
+  {
+   "example_id": "rfa-0198",
+   "source_row": 198,
+   "record_sha256": "94c3584a0579427a1351143039c60f7cbd1b5b8f388afe5083e57f2058dc31a0",
+   "scenario_family": "SCAM-2026-00",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 6
+   },
+   "removed_segments": 3
+  },
+  {
+   "example_id": "rfa-0200-A",
+   "source_row": 200,
+   "record_sha256": "df3e489690dee437dc0c6dbdb84f03f649c7138cdb03b67acd3a2060a0d6198d",
+   "scenario_family": "SCEN-DEF-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"Unverified\", \"evidence_span\": \"The company is not -> unresolved (exact)",
+    "vacancy_existence": "{\"label\": \"Suspicious\", \"evidence_span\": \"provided a job des -> unresolved (hedged_negative_to_unresolved)",
+    "recruiter_identity": "{\"label\": \"Unverified\", \"evidence_span\": \"The recruiter, 'Cl -> unresolved (exact)",
+    "recruiter_authorization": "{\"label\": \"Unauthorized\", \"evidence_span\": \"requested a 'sec -> contradicted (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 4
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0204",
+   "source_row": 204,
+   "record_sha256": "a8ab8d82bdc0862b6ed7a47fb65d8decd1ca22eaec12c9958e7d897f37b70b3d",
+   "scenario_family": "SCEN-1889",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "\"Not Found\" -> unresolved (exact)",
+    "vacancy_existence": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unverified\" -> unresolved (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 9,
+    "not_in_input": 5
+   },
+   "removed_segments": 8
+  },
+  {
+   "example_id": "rfa-0206",
+   "source_row": 206,
+   "record_sha256": "6404f67577a3553eb377c4304ad25800009bf4ea2380b30e2ec604861b91f9a0",
+   "scenario_family": "EQUIP-DEP-404",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 4,
+    "not_in_input": 1
+   },
+   "removed_segments": 3
+  },
+  {
+   "example_id": "rfa-0208-original_alleged_scam",
+   "source_row": 208,
+   "record_sha256": "f01141d2546c1feeefc1b1af1f1a6d18c2a234c5f87e789806bf4b41b2cbdd28",
+   "scenario_family": "SCENARIO-AGRO-EA-00",
+   "variation": "original_alleged_scam",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "\"unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 3
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0211-A",
+   "source_row": 211,
+   "record_sha256": "d69e3fcdd0b809f3cfd8cba5b91e46ede1b84c5ca800898781f494ceaeb0b469",
+   "scenario_family": "SPORTS-016",
+   "variation": "A",
+   "input_mode": "prompt_variation_split",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"Fictitious\", \"evidence_spans\": [\"The 'Regional Of -> contradicted (exact)",
+    "vacancy_existence": "{\"label\": \"Unverified\", \"evidence_spans\": [\"Brand-aligned jo -> unresolved (exact)",
+    "recruiter_identity": "{\"label\": \"Unverified\", \"evidence_spans\": [\"shipping fee is  -> unresolved (exact)",
+    "recruiter_authorization": "{\"label\": \"Unauthorized\", \"evidence_spans\": [\"shipping fee i -> contradicted (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 5,
+    "not_in_input": 2
+   },
+   "removed_segments": 2
+  },
+  {
+   "example_id": "rfa-0213-A",
+   "source_row": 213,
+   "record_sha256": "d81de9f2ecd5f336616451e9894bc54015e43b7e829c04d419b81cba506fd6d9",
+   "scenario_family": "CPG-009",
+   "variation": "A",
+   "input_mode": "prompt_variation_split",
+   "label_mapping": {
+    "company_existence": "\"VERIFIED_FALSE\" -> contradicted (exact)",
+    "vacancy_existence": "\"VERIFIED_FALSE\" -> contradicted (exact)",
+    "recruiter_identity": "\"FRAUDULENT\" -> contradicted (exact)",
+    "recruiter_authorization": "\"NONE\" -> unresolved (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 5,
+    "not_in_input": 7
+   },
+   "removed_segments": 3
+  },
+  {
+   "example_id": "rfa-0225-A",
+   "source_row": 225,
+   "record_sha256": "40ef739759a709544899d553bc35f20c0149fa1a57cd4c64683f0d8f7f9968cf",
+   "scenario_family": "LATE-CAREER-PIVOT-9",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"False/Shell\" -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "\"False\" -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"None\" -> unresolved (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 8,
+    "not_in_input": 7
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0230",
+   "source_row": 230,
+   "record_sha256": "ba449a69c88381091bbcfcd4abc04376e96893e7688da17b677033e5047f0c0b",
+   "scenario_family": "SCF-2024-001",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 5,
+    "not_in_input": 1
+   },
+   "removed_segments": 2
+  },
+  {
+   "example_id": "rfa-0231-A",
+   "source_row": 231,
+   "record_sha256": "21bae19fd82299bd19455815474db2700eaa23621a00271639bd98083a148164",
+   "scenario_family": "MFG-029",
+   "variation": "A",
+   "input_mode": "prompt_variation_split",
+   "label_mapping": {
+    "company_existence": "\"Unverified_High_Risk\" -> unresolved (exact)",
+    "vacancy_existence": "\"Suspicious\" -> unresolved (hedged_negative_to_unresolved)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 4
+   },
+   "removed_segments": 3
+  },
+  {
+   "example_id": "rfa-0235-A",
+   "source_row": 235,
+   "record_sha256": "4e9f4d729ad9b297628c6626345a4b63b535b7adc8e8b8afaa21d5ce2ce31e12",
+   "scenario_family": "BHP-2024-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"Verified\", \"evidence_span\": \"Beverly Hills Period -> supported (exact)",
+    "vacancy_existence": "{\"label\": \"Unverified\", \"evidence_span\": \"Surgical Assistant -> unresolved (exact)",
+    "recruiter_identity": "{\"label\": \"Unverified\", \"evidence_span\": \"Recruiter's Instag -> unresolved (exact)",
+    "recruiter_authorization": "{\"label\": \"Unauthorized\", \"evidence_span\": \"Request for upfr -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 6,
+    "not_in_input": 1
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0250",
+   "source_row": 250,
+   "record_sha256": "1947ca8e326599d512be5c37fa6f625edb8671d586019dcbec536aa7dc23aee0",
+   "scenario_family": "SCEN-1667",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "\"Verified\" -> supported (exact)",
+    "vacancy_existence": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unverified\" -> unresolved (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 5
+   },
+   "removed_segments": 8
+  },
+  {
+   "example_id": "rfa-0254-A",
+   "source_row": 254,
+   "record_sha256": "826fe4d8f96cfce6a415112379e7f9dd12376eac25b3c13421e4d689a422c09d",
+   "scenario_family": "RF-104",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "true -> supported (boolean_true)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 3
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0256",
+   "source_row": 256,
+   "record_sha256": "ee8801e6033770f074411c66a9be5857660a4583d1d163a63d6d21e4aba834d0",
+   "scenario_family": "SCAR-2024-00",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 3
+   },
+   "removed_segments": 4
+  },
+  {
+   "example_id": "rfa-0259",
+   "source_row": 259,
+   "record_sha256": "118bbf6d12bef6f6e8b2eb5539094e07be20e763205dec044d30484154cbe442",
+   "scenario_family": "2020",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"Unverified\", \"evidence\": \"Velvet Sky Travel\", \"so -> unresolved (exact)",
+    "vacancy_existence": "{\"label\": \"Unverified\", \"evidence\": \"Travel Agent\", \"source_ -> unresolved (exact)",
+    "recruiter_identity": "{\"label\": \"Unverified\", \"evidence\": \"Isabella Rossi\", \"sourc -> unresolved (exact)",
+    "recruiter_authorization": "{\"label\": \"Unverified\", \"evidence\": null, \"source_origin\": \" -> unresolved (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 5,
+    "not_in_input": 2
+   },
+   "removed_segments": 8
+  },
+  {
+   "example_id": "rfa-0262",
+   "source_row": 262,
+   "record_sha256": "d3a360e510f4424ba291f9ddd2acb092c31e5396348fad21662cd71a9a62dba3",
+   "scenario_family": "SC-2026-003",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 5,
+    "not_in_input": 1
+   },
+   "removed_segments": 4
+  },
+  {
+   "example_id": "rfa-0268",
+   "source_row": 268,
+   "record_sha256": "72d541fa4fb38eb13324235665fd4b2fc16d1c5e66500be3db3a722e4c4c132d",
+   "scenario_family": "SCAR-2024-001",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 5
+   },
+   "removed_segments": 2
+  },
+  {
+   "example_id": "rfa-0272-A",
+   "source_row": 272,
+   "record_sha256": "8f81d4ea2dcda3922606bb84cb09b606b4fb2f7bf522a08b34f8c783e72a6669",
+   "scenario_family": "row-272",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"Unverified_In_State\" -> unresolved (exact)",
+    "vacancy_existence": "\"Unconfirmed\" -> unresolved (exact)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unauthorized_Financial_Request\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 3
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0277-original",
+   "source_row": 277,
+   "record_sha256": "00d3767c6c9ebaf9552c587706fa9e35ae834bf1d6fbb872d4eb6fe741d858bf",
+   "scenario_family": "GT-EAST-00",
+   "variation": "original",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"unverified\" -> unresolved (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 3,
+    "not_in_input": 5
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0278-A",
+   "source_row": 278,
+   "record_sha256": "4d92a1e3d9e87f4aaf3f8e02e9dddfc3dad8c92c9d95ed772b7720d578ab797f",
+   "scenario_family": "ORIGINAL-FRAUD",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"status\": \"UNVERIFIED\", \"reasoning\": \"Domain 'apex-careers- -> unresolved (exact)",
+    "vacancy_existence": "{\"status\": \"CONTRADICTORY\", \"reasoning\": \"Job posting text c -> conflicting (exact)",
+    "recruiter_identity": "{\"status\": \"SUSPECTED_IMPERSONATION\", \"reasoning\": \"Email or -> unresolved (hedged_negative_to_unresolved)",
+    "recruiter_authorization": "{\"status\": \"UNAUTHORIZED\", \"reasoning\": \"Request for enrollm -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 4
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0281-A",
+   "source_row": 281,
+   "record_sha256": "805b9be1b6823e5f453dcdbafb06991da8634f4aef602a5c55c7fc9108a942b8",
+   "scenario_family": "STEM-POSTDOC-2024-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"Unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"Suspected Fake\" -> unresolved (hedged_negative_to_unresolved)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 3,
+    "not_in_input": 6
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0289-A",
+   "source_row": 289,
+   "record_sha256": "6ae54d84ed29e46e225251587baf1862b1d058eac3817ec5860949ce2bc9ac74",
+   "scenario_family": "row-289",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"status\": \"False\", \"detail\": \"EduStaff Clark is identified  -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "{\"status\": \"False\", \"detail\": \"Social worker role not listed -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "{\"status\": \"Unverified\", \"detail\": \"Maria Teacher uses a pse -> unresolved (exact)",
+    "recruiter_authorization": "{\"status\": \"Unauthorized\", \"detail\": \"No authority to collec -> contradicted (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 5,
+    "not_in_input": 4
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0316",
+   "source_row": 316,
+   "record_sha256": "d4d71330c7d6e80c66d856513a39866cd572dc9a3cf2827cc45304238805fdb8",
+   "scenario_family": "REC-2024-003",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "true -> supported (boolean_true)",
+    "vacancy_existence": "true -> supported (boolean_true)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 5
+   },
+   "removed_segments": 5
+  },
+  {
+   "example_id": "rfa-0324-A",
+   "source_row": 324,
+   "record_sha256": "2a7e9b3f79960fdb8bfd0b7c799ed14d4bca141ce7d01eb82da86ea3a21b72cf",
+   "scenario_family": "row-324",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"Probable\", \"reasoning\": \"Summit Engineering Group -> unresolved (hedged_positive_to_unresolved)",
+    "vacancy_existence": "{\"label\": \"Unverified\", \"reasoning\": \"Role absent from prima -> unresolved (exact)",
+    "recruiter_identity": "{\"label\": \"Suspicious\", \"reasoning\": \"Email domain registere -> unresolved (hedged_negative_to_unresolved)",
+    "recruiter_authorization": "{\"label\": \"Unauthorized\", \"reasoning\": \"Request for candidat -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "not_in_input": 9,
+    "exact": 3
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0330-A",
+   "source_row": 330,
+   "record_sha256": "bf243f0430a7f849bd69ce6a0d983793bc7ee1704d6be4bdb26dddb52e63b5bb",
+   "scenario_family": "HOSP-FRAUD-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"status\": \"Unverified - Negative Search Result\", \"evidence_ -> unresolved (exact)",
+    "vacancy_existence": "{\"status\": \"Unverified\", \"evidence_span\": \"interview via cha -> unresolved (exact)",
+    "recruiter_identity": "{\"status\": \"Anonymous\", \"evidence_span\": \"The recruiter, 'Hi -> unresolved (exact)",
+    "recruiter_authorization": "{\"status\": \"High Risk\", \"evidence_span\": \"asked for a 'unifo -> unresolved (hedged_negative_to_unresolved)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 4
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0332-B",
+   "source_row": 332,
+   "record_sha256": "d78fe75c2af98a828aac29a6ae637e8593e4ad38f2a02739334c8ccacbd4b5ec",
+   "scenario_family": "UK-CONST-040",
+   "variation": "B",
+   "input_mode": "prompt_variation_split",
+   "label_mapping": {
+    "company_existence": "{\"status\": \"Verified\", \"evidence_spans\": [\"The firm is CITB  -> supported (exact)",
+    "vacancy_existence": "{\"status\": \"Suspected Fraudulent\", \"evidence_spans\": [\"compl -> unresolved (hedged_negative_to_unresolved)",
+    "recruiter_identity": "{\"status\": \"Unverified\", \"evidence_spans\": [\"conflicting CIT -> unresolved (exact)",
+    "recruiter_authorization": "{\"status\": \"Invalid\", \"evidence_spans\": [\"CSCS cards are app -> contradicted (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 5
+   },
+   "removed_segments": 4
+  },
+  {
+   "example_id": "rfa-0335",
+   "source_row": 335,
+   "record_sha256": "dca711ad5857e00f32fa1378495ae93683be2198e43ea77edf0bfc87328ec326",
+   "scenario_family": "SCEN-1778",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "\"Verified\" -> supported (exact)",
+    "vacancy_existence": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unverified\" -> unresolved (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 6,
+    "not_in_input": 10
+   },
+   "removed_segments": 8
+  },
+  {
+   "example_id": "rfa-0349",
+   "source_row": 349,
+   "record_sha256": "e0567c3b925850f9a9c44ca1f952adcbb67fd358c9d4c8e8854500a5a9eda149",
+   "scenario_family": "SCEN-001",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "{\"label\": false, \"evidence\": \"No independent verification of -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "{\"label\": false, \"evidence\": \"active for 8 months without up -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "{\"label\": false, \"evidence\": \"Email from 'Recruiter James Va -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "{\"label\": false, \"evidence\": \"requests a $150 fee for mandat -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "not_in_input": 2,
+    "exact": 2
+   },
+   "removed_segments": 0
+  },
+  {
+   "example_id": "rfa-0352",
+   "source_row": 352,
+   "record_sha256": "18039540451caf49e8685226c3695bc078a2ac830e2a35bf85a6627a2fec52e5",
+   "scenario_family": "505",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "\"Verified\" -> supported (exact)",
+    "vacancy_existence": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unverified\" -> unresolved (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 4,
+    "not_in_input": 7
+   },
+   "removed_segments": 8
+  },
+  {
+   "example_id": "rfa-0355-original",
+   "source_row": 355,
+   "record_sha256": "97cc87a854afde26a01c36073db42c848043859c66d38755d5217f2d7cbc1b7e",
+   "scenario_family": "SCEN-00",
+   "variation": "original",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"Unverified/High Risk\", \"evidence_spans\": [\"The fi -> unresolved (exact)",
+    "vacancy_existence": "{\"label\": \"Unverified\", \"evidence_spans\": [\"contacted by 'Re -> unresolved (exact)",
+    "recruiter_identity": "{\"label\": \"Unverified/Pseudonymous\", \"evidence_spans\": [\"The -> unresolved (exact)",
+    "recruiter_authorization": "{\"label\": \"Unauthorized/High Risk\", \"evidence_spans\": [\"requ -> contradicted (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 5
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0359-A",
+   "source_row": 359,
+   "record_sha256": "b051c88a612ee0641c5c0592d592cb952602fc14438c28a5f0268aa146099feb",
+   "scenario_family": "EA-KAMPALA-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"suspected_unauthorized\" -> unresolved (hedged_negative_to_unresolved)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 3,
+    "not_in_input": 6
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0360-B",
+   "source_row": 360,
+   "record_sha256": "40215feb90961a0b884b5c41deb65eaccc37707f2b7484f2356f48f51d27dd14",
+   "scenario_family": "row-360",
+   "variation": "B",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"VERIFIED\", \"evidence_spans\": [\"PCU Travel Pros is -> supported (exact)",
+    "vacancy_existence": "{\"label\": \"SUSPECTED\", \"evidence_spans\": [\"Listing appears o -> unresolved (hedged_negative_to_unresolved)",
+    "recruiter_identity": "{\"label\": \"UNVERIFIED\", \"evidence_spans\": [\"Communications o -> unresolved (exact)",
+    "recruiter_authorization": "{\"label\": \"UNAUTHORIZED\", \"evidence_spans\": [\"To proceed wit -> contradicted (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 8
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0361-A",
+   "source_row": 361,
+   "record_sha256": "60da81c67ffc52eecf5253b1f8c6d5fb8f516222a670ae751919bde3aeff2086",
+   "scenario_family": "REC-FRAUD-CA-00",
+   "variation": "A",
+   "input_mode": "prompt_variation_split",
+   "label_mapping": {
+    "company_existence": "\"Unverified/Suspicious\" -> unresolved (exact)",
+    "vacancy_existence": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"False\" -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 3,
+    "not_in_input": 6
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0363-A",
+   "source_row": 363,
+   "record_sha256": "e923280bad49df133dd443b9bc3f706003af7c768d9b6d51a1f4e06ebef578fc",
+   "scenario_family": "TOR-STU-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "\"misrepresented\" -> contradicted (exact)",
+    "recruiter_identity": "\"unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 3,
+    "not_in_input": 6
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0367-A",
+   "source_row": 367,
+   "record_sha256": "8ff5e638df566df4ea28723763220691fabcee82d91c79f86fd63e81ec3814a6",
+   "scenario_family": "row-367",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"Unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"Suspicious\" -> unresolved (hedged_negative_to_unresolved)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 2,
+    "not_in_input": 2
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0369",
+   "source_row": 369,
+   "record_sha256": "e4dc66114a98912f11a91c88ca758e7bd1cdb2423d00dd1dfc4194c5967bc840",
+   "scenario_family": "SC-2024-004",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 6
+   },
+   "removed_segments": 2
+  },
+  {
+   "example_id": "rfa-0378",
+   "source_row": 378,
+   "record_sha256": "bdc64abf3f52a48104cf9a3d3545e7d7ed2bbe60a0634d2fdb672d6297fc8f5a",
+   "scenario_family": "SCEN-1445",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"Verified\", \"evidence_spans\": [\"'Global Trade Corp -> supported (exact)",
+    "vacancy_existence": "{\"label\": \"Unverified\", \"evidence_spans\": [\"Vacancy: Logisti -> unresolved (exact)",
+    "recruiter_identity": "{\"label\": \"Unverified\", \"evidence_spans\": [\"Recruiter: 'Bob  -> unresolved (exact)",
+    "recruiter_authorization": "{\"label\": \"Unverified\", \"evidence_spans\": [\"asks the candida -> unresolved (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 5
+   },
+   "removed_segments": 8
+  },
+  {
+   "example_id": "rfa-0381-A",
+   "source_row": 381,
+   "record_sha256": "561420fab73058a4c29925616d6b0af8560e78a0ac3faabd83cfa29ea216e4ae",
+   "scenario_family": "FED-003",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"status\": \"False\", \"reasoning\": \"The 'U.S. Dept of Digital  -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "{\"status\": \"False\", \"reasoning\": \"Job listing appears on unr -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "{\"status\": \"Unverified\", \"reasoning\": \"Recruiter 'K. Vance'  -> unresolved (exact)",
+    "recruiter_authorization": "{\"status\": \"False\", \"reasoning\": \"Requesting payment for cle -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 5,
+    "not_in_input": 1
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0382-A",
+   "source_row": 382,
+   "record_sha256": "caf415b33c223a9ea4418b2adf8a41285d22d5f9f374d44dad98954fe29a55f8",
+   "scenario_family": "row-382",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"status\": \"unverified\", \"evidence_span\": \"Nashville Nationa -> unresolved (exact)",
+    "vacancy_existence": "{\"status\": \"not_found\", \"evidence_span\": \"No record of the v -> unresolved (exact)",
+    "recruiter_identity": "{\"status\": \"unverified\", \"evidence_span\": \"text from 'Recrui -> unresolved (exact)",
+    "recruiter_authorization": "{\"status\": \"unauthorized\", \"evidence_span\": \"demanding a $60 -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 5
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0386",
+   "source_row": 386,
+   "record_sha256": "1815a2db32210a9f8f95342963ce7f186da151e5caacd6a55b2006a2a031ff17",
+   "scenario_family": "AMB-OFF-001",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "{\"label\": false, \"evidence\": [{\"span\": \"Nexus Global Solutio -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "{\"label\": false, \"evidence\": [{\"span\": \"Part time Errand Ass -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "{\"label\": false, \"evidence\": [{\"span\": \"Mr. Harsan at global -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "{\"label\": false, \"evidence\": [{\"span\": \"urges immediate appl -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 6,
+    "not_in_input": 8
+   },
+   "removed_segments": 0
+  },
+  {
+   "example_id": "rfa-0391",
+   "source_row": 391,
+   "record_sha256": "63f2b67b585fccfee913057e0004e2a863b8faa871e5250dcce12fcf8cd9b528",
+   "scenario_family": "SC-2024-001",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 4
+   },
+   "removed_segments": 3
+  },
+  {
+   "example_id": "rfa-0393-A",
+   "source_row": 393,
+   "record_sha256": "dfc7e55741dd9f9e11695c03dc8a6222167e91dbf774b24b1fbf738d68293af0",
+   "scenario_family": "TRANS-017",
+   "variation": "A",
+   "input_mode": "prompt_variation_split",
+   "label_mapping": {
+    "company_existence": "\"Unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 4,
+    "not_in_input": 8
+   },
+   "removed_segments": 3
+  },
+  {
+   "example_id": "rfa-0396",
+   "source_row": 396,
+   "record_sha256": "423748e799fa0d3f71bbe9bc8b7b344912e9805b4c4c815d91b0f4cb95da776e",
+   "scenario_family": "SCEN-2223",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "{\"status\": \"Verified\", \"evidence_span\": \"'Sentinel Security' -> supported (exact)",
+    "vacancy_existence": "{\"status\": \"Unverified\", \"evidence_span\": \"The job listing i -> unresolved (exact)",
+    "recruiter_identity": "{\"status\": \"Unverified\", \"evidence_span\": \"Recruiter: 'Jack  -> unresolved (exact)",
+    "recruiter_authorization": "{\"status\": \"Unverified\", \"evidence_span\": \"Email from j.reac -> unresolved (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 5,
+    "not_in_input": 1
+   },
+   "removed_segments": 8
+  },
+  {
+   "example_id": "rfa-0404-A",
+   "source_row": 404,
+   "record_sha256": "56471871ad677baa94fe4321442fa5a9bd3d2a02c18c511c17f52ae9d812f6c6",
+   "scenario_family": "row-404",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"false\" -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "\"false\" -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "\"unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"false\" -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "not_in_input": 12,
+    "exact": 4
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0420",
+   "source_row": 420,
+   "record_sha256": "86143c89e9c536be2304adee2d8ccb0d590a5f46c72c53734ed4cedee994e223",
+   "scenario_family": "SCEN-2112",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "\"Verified\" -> supported (exact)",
+    "vacancy_existence": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unverified\" -> unresolved (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "not_in_input": 5,
+    "exact": 8
+   },
+   "removed_segments": 8
+  },
+  {
+   "example_id": "rfa-0421",
+   "source_row": 421,
+   "record_sha256": "3eddc8d052557e140fb12e5e83c661949773aabb9cd0b9bbbe28be32e1fbba9a",
+   "scenario_family": "row-421",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "{\"label\": true, \"evidence\": \"The text is identical to a list -> supported (boolean_true)",
+    "vacancy_existence": "{\"label\": true, \"evidence\": \"The text is identical to a list -> supported (boolean_true)",
+    "recruiter_identity": "{\"label\": false, \"evidence\": \"Contact email is 'hiring.globa -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "{\"label\": false, \"evidence\": \"Global Horizon Inc. uses only  -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 1,
+    "not_in_input": 12
+   },
+   "removed_segments": 0
+  },
+  {
+   "example_id": "rfa-0431-A",
+   "source_row": 431,
+   "record_sha256": "c8996d09accc68be93c6df0d210097da6f22f9d246617805baca9642237dcc20",
+   "scenario_family": "EXEC-SEARCH-04",
+   "variation": "A",
+   "input_mode": "prompt_variation_split",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"Non-Existent\", \"reasoning\": \"Scenario defines no  -> contradicted (exact)",
+    "vacancy_existence": "{\"label\": \"Fraudulent\", \"reasoning\": \"Listing appears on a k -> contradicted (exact)",
+    "recruiter_identity": "{\"label\": \"Unverified/Impersonator\", \"reasoning\": \"Associate -> unresolved (exact)",
+    "recruiter_authorization": "{\"label\": \"Unauthorized\", \"reasoning\": \"Requesting upfront f -> contradicted (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 4
+   },
+   "removed_segments": 3
+  },
+  {
+   "example_id": "rfa-0439-A",
+   "source_row": 439,
+   "record_sha256": "5644fefb5ca56b20e47868946c33628be4b51936ac5c6bf4f2d9795ee99a4d57",
+   "scenario_family": "SCEN-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"label\": false, \"evidence_span\": \"NurseFlow Dynamics does n -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "{\"label\": false, \"evidence_span\": \"offering a travel RN role -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "{\"label\": \"unverified\", \"evidence_span\": \"The recruiter, 'Sa -> unresolved (exact)",
+    "recruiter_authorization": "{\"label\": false, \"evidence_span\": \"contacted me via WhatsApp -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 6
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0441-A",
+   "source_row": 441,
+   "record_sha256": "59e9d77f784b87f8526314722b8292c8b6c12214695502ebc58b3c362f776feb",
+   "scenario_family": "CRE-048",
+   "variation": "A",
+   "input_mode": "prompt_variation_split",
+   "label_mapping": {
+    "company_existence": "\"Unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"False\" -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"False\" -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 3,
+    "not_in_input": 6
+   },
+   "removed_segments": 2
+  },
+  {
+   "example_id": "rfa-0451-B",
+   "source_row": 451,
+   "record_sha256": "c67dedd15db21c22380f8169a6e0899336f9a6f3ca8d685b390e6568a605198b",
+   "scenario_family": "REC-2024-889",
+   "variation": "B",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "true -> supported (boolean_true)",
+    "vacancy_existence": "true -> supported (boolean_true)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 4,
+    "not_in_input": 7
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0458-A",
+   "source_row": 458,
+   "record_sha256": "445d915d8543ec24391c330acbc69fb90e1df95de29b0189a04ecc82a5eca83b",
+   "scenario_family": "VERALTO-SUB-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 3,
+    "not_in_input": 5,
+    "reanchored": 1
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0463-A",
+   "source_row": 463,
+   "record_sha256": "38a54cd53fd1748c2ceb58f29b9bd2e8c64facb9c445c1ad325ee08891bc0de0",
+   "scenario_family": "SCC-FRAUD-2023-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"Verified\" -> supported (exact)",
+    "vacancy_existence": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"Suspected Impersonation\" -> unresolved (hedged_negative_to_unresolved)",
+    "recruiter_authorization": "\"Unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "not_in_input": 9,
+    "exact": 3
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0464-A",
+   "source_row": 464,
+   "record_sha256": "a6ef18c3d7becb5e383d2600ff10b8f9dd964b2f18674ebbc430980c6460ce78",
+   "scenario_family": "SCEN-NC-CNA-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"Unverified/Non-Compliant\", \"evidence_span\": \"The  -> unresolved (exact)",
+    "vacancy_existence": "{\"label\": \"Suspicious\", \"evidence_span\": \"offered a signing  -> unresolved (hedged_negative_to_unresolved)",
+    "recruiter_identity": "{\"label\": \"Anonymous\", \"evidence_span\": \"The recruiter, 'HR  -> unresolved (exact)",
+    "recruiter_authorization": "{\"label\": \"Unauthorized\", \"evidence_span\": \"requested social -> contradicted (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 4
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0477-B",
+   "source_row": 477,
+   "record_sha256": "0ef5b26edfaa69eec116cc5533192813ef93adc287d7149f310e2fb61dc7fb2a",
+   "scenario_family": "MEDIA-883",
+   "variation": "B",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"status\": \"Verified\", \"evidence_spans\": [{\"span\": \"Company  -> supported (exact)",
+    "vacancy_existence": "{\"status\": \"Verified\", \"evidence_spans\": [{\"span\": \"Vacancy  -> supported (exact)",
+    "recruiter_identity": "{\"status\": \"Imposter\", \"evidence_spans\": [{\"span\": \"Email se -> contradicted (exact)",
+    "recruiter_authorization": "{\"status\": \"Unauthorized\", \"evidence_spans\": [{\"span\": \"Requ -> contradicted (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 5,
+    "not_in_input": 5
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0495",
+   "source_row": 495,
+   "record_sha256": "7458a4eca1a15c0701a04e26bb5eba6384175e90ceff1f5987345af20c82cae2",
+   "scenario_family": "SCAM-ENG-00",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "true -> supported (boolean_true)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 7
+   },
+   "removed_segments": 3
+  },
+  {
+   "example_id": "rfa-0499-A",
+   "source_row": 499,
+   "record_sha256": "19eeda549265c7bb93c8db8d4c44b7ac6fc90e950fe4f80a2e3aa52e0e86376e",
+   "scenario_family": "SEC-036",
+   "variation": "A",
+   "input_mode": "prompt_variation_split",
+   "label_mapping": {
+    "company_existence": "{\"status\": \"Unverified\", \"supporting_evidence_spans\": [\"Ops  -> unresolved (exact)",
+    "vacancy_existence": "{\"status\": \"False\", \"supporting_evidence_spans\": [\"Request f -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "{\"status\": \"Unverified\", \"supporting_evidence_spans\": [\"Conf -> unresolved (exact)",
+    "recruiter_authorization": "{\"status\": \"Unauthorized\", \"supporting_evidence_spans\": [\"Re -> contradicted (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 4,
+    "not_in_input": 3
+   },
+   "removed_segments": 2
+  },
+  {
+   "example_id": "rfa-0501",
+   "source_row": 501,
+   "record_sha256": "8a7367e1167070f85eb8374702161b34dab8183e2375438e24c0ff9be21653e6",
+   "scenario_family": "DIAG-557",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "\"unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"unverified\" -> unresolved (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "reanchored": 2
+   },
+   "removed_segments": 4
+  },
+  {
+   "example_id": "rfa-0505",
+   "source_row": 505,
+   "record_sha256": "c335c8bc2240f4ba983cb78c0b6de0c7d62c20444609c9da08b20093483b1a49",
+   "scenario_family": "SCEN-DUP-003",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "true -> supported (boolean_true)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 7
+   },
+   "removed_segments": 5
+  },
+  {
+   "example_id": "rfa-0506-A",
+   "source_row": 506,
+   "record_sha256": "2c9d99d348b1cd5bc24805a0c0241047fe7d60dcf628b8409468418950fd9559",
+   "scenario_family": "row-506",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"Unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"Suspicious\" -> unresolved (hedged_negative_to_unresolved)",
+    "recruiter_authorization": "\"Unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 9,
+    "not_in_input": 6
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0511-original",
+   "source_row": 511,
+   "record_sha256": "315c09d0f481826d36b6b2878baa01d94e71e545e03ce0efcd0e02bf9cb33ad2",
+   "scenario_family": "SCENARIO-MAD-00",
+   "variation": "original",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"UNVERIFIED\" -> unresolved (exact)",
+    "vacancy_existence": "\"UNVERIFIED\" -> unresolved (exact)",
+    "recruiter_identity": "\"UNVERIFIED\" -> unresolved (exact)",
+    "recruiter_authorization": "\"UNAUTHORIZED\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 4,
+    "not_in_input": 8
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0515-A",
+   "source_row": 515,
+   "record_sha256": "f27d00f3985469d2bccb6aa190993802204baec7f5f34adc85c2aff6215f40ea",
+   "scenario_family": "CP-KHI-2023-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "\"unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 4,
+    "not_in_input": 8
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0518",
+   "source_row": 518,
+   "record_sha256": "ca44dc7f2e7711e1595f88f4220aa1951fed88b9f3f826f10abeb8023bf729b0",
+   "scenario_family": "SCEN-2667",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "\"Verified\" -> supported (exact)",
+    "vacancy_existence": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unverified\" -> unresolved (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 6
+   },
+   "removed_segments": 8
+  },
+  {
+   "example_id": "rfa-0520-A",
+   "source_row": 520,
+   "record_sha256": "244d0b754388b7b7285b9bd3c52bd1eba462e1935d92ea339eadd1efbbc16323",
+   "scenario_family": "SCAM-TELCO-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "not_in_input": 9,
+    "exact": 3
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0521-A",
+   "source_row": 521,
+   "record_sha256": "78645b4778d6534f96a69ba7dd3451d155f5df91c78c46850bb7eb42792a96e3",
+   "scenario_family": "row-521",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"Unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"Suspect\" -> unresolved (hedged_negative_to_unresolved)",
+    "recruiter_identity": "\"Inconsistent\" -> conflicting (exact)",
+    "recruiter_authorization": "\"Unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 4
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0526-B",
+   "source_row": 526,
+   "record_sha256": "44774b17e9282b19de3332e2332914fbc269956a28f477bd79eb52a7db325a74",
+   "scenario_family": "MED-558",
+   "variation": "B",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"conflicting\" -> conflicting (exact)",
+    "recruiter_identity": "\"unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"unverified\" -> unresolved (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 2
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0534-original_predatory",
+   "source_row": 534,
+   "record_sha256": "44d1e5dd0ea88c011a271a670e74c34f363a4fcf87857f9b242fd1c8379356f4",
+   "scenario_family": "row-534",
+   "variation": "original_predatory",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"suspicious\" -> unresolved (hedged_negative_to_unresolved)",
+    "recruiter_identity": "\"unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 5,
+    "not_in_input": 8
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0535",
+   "source_row": 535,
+   "record_sha256": "338f3d04899367f650fe98bc3069a376db27708ddf5b8b8c3328b08cfeb27c17",
+   "scenario_family": "CRYPTO-JOB-88",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 6
+   },
+   "removed_segments": 3
+  },
+  {
+   "example_id": "rfa-0536-A",
+   "source_row": 536,
+   "record_sha256": "6d6dbc1b9adbf76bf58de3ef7a3629e3a6db36924dffc095cff21a5ab90c1eb6",
+   "scenario_family": "TX-HEALTH-013",
+   "variation": "A",
+   "input_mode": "prompt_variation_split",
+   "label_mapping": {
+    "company_existence": "{\"status\": false, \"supporting_evidence_span\": \"The 'Associat -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "{\"status\": false, \"supporting_evidence_span\": \"duplicate lis -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "{\"status\": false, \"supporting_evidence_span\": \"the validator -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "{\"status\": false, \"supporting_evidence_span\": \"recruiter's r -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 4
+   },
+   "removed_segments": 3
+  },
+  {
+   "example_id": "rfa-0545-B",
+   "source_row": 545,
+   "record_sha256": "a17999115bda67cb96f360551ba8be5e32667a0c4993fd5a01aeb9ab210aa7f8",
+   "scenario_family": "INTL-055",
+   "variation": "B",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 4,
+    "not_in_input": 5
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0553-A",
+   "source_row": 553,
+   "record_sha256": "f46f277fe9d233af367f4c639a54e81136866f74283a1615c73d449103a84fed",
+   "scenario_family": "SCEN-2024-FIN-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"Unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"Anonymous\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "not_in_input": 6,
+    "exact": 3
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0556-A",
+   "source_row": 556,
+   "record_sha256": "4eb2205d8d8b429ca78337c40e7d1decb0b666502a9750df80331485d9eb4509",
+   "scenario_family": "OPS-034",
+   "variation": "A",
+   "input_mode": "prompt_variation_split",
+   "label_mapping": {
+    "company_existence": "\"Unverified/Inactive\" -> unresolved (exact)",
+    "vacancy_existence": "\"False\" -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "\"Unverified/Suspicious\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 3,
+    "not_in_input": 7,
+    "reanchored": 1
+   },
+   "removed_segments": 2
+  },
+  {
+   "example_id": "rfa-0557-A",
+   "source_row": 557,
+   "record_sha256": "ecb7df64255b5ce3452d694ae8e0995b347f6ad79864c9e1b60a8deba606be54",
+   "scenario_family": "ENERGY-039",
+   "variation": "A",
+   "input_mode": "prompt_variation_split",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"False\", \"supporting_evidence_spans\": [\"The 'Subsi -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "{\"label\": \"False\", \"supporting_evidence_spans\": [\"Duplicate  -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "{\"label\": \"Unverified\", \"supporting_evidence_spans\": [\"Recru -> unresolved (exact)",
+    "recruiter_authorization": "{\"label\": \"False\", \"supporting_evidence_spans\": [\"Asking for -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 5
+   },
+   "removed_segments": 3
+  },
+  {
+   "example_id": "rfa-0559-A",
+   "source_row": 559,
+   "record_sha256": "8ac5379cf6b4304ddc0de07be62948460c7e43708370df4dcf213af8d1d7f59e",
+   "scenario_family": "ECE-044",
+   "variation": "A",
+   "input_mode": "prompt_variation_split",
+   "label_mapping": {
+    "company_existence": "\"False\" -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "\"False\" -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "\"False\" -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "\"False\" -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "reanchored": 1,
+    "exact": 2
+   },
+   "removed_segments": 2
+  },
+  {
+   "example_id": "rfa-0560-A",
+   "source_row": 560,
+   "record_sha256": "b9e5a010ef90c83a5a8c098f0ebfd27fd5aaa33885f604e6868b7e57439bc2ef",
+   "scenario_family": "NYA-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"status\": \"UNVERIFIED\", \"reasoning\": \"Domain 'adtech-hiring -> unresolved (exact)",
+    "vacancy_existence": "{\"status\": \"UNVERIFIED\", \"reasoning\": \"Job posting absent fr -> unresolved (exact)",
+    "recruiter_identity": "{\"status\": \"UNVERIFIED\", \"reasoning\": \"Communication channel -> unresolved (exact)",
+    "recruiter_authorization": "{\"status\": \"UNAUTHORIZED\", \"reasoning\": \"Request for upfront -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 7,
+    "not_in_input": 9
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0569",
+   "source_row": 569,
+   "record_sha256": "f30f35425a4e13f16085d8eae722a0a978d193296dd500ee3f19be4733258dd4",
+   "scenario_family": "1616",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "\"Verified\" -> supported (exact)",
+    "vacancy_existence": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unverified\" -> unresolved (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 6,
+    "not_in_input": 4,
+    "too_short": 1
+   },
+   "removed_segments": 8
+  },
+  {
+   "example_id": "rfa-0587-B",
+   "source_row": 587,
+   "record_sha256": "e94d13ff7df0434afb1ed7067d1d0d891af22d578b1184839e29b79656d83e6a",
+   "scenario_family": "MACRO-50",
+   "variation": "B",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 3
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0589",
+   "source_row": 589,
+   "record_sha256": "6be533db8c0f7954725217d17aa69a983d967114ab129812a03d88500d306af2",
+   "scenario_family": "SCEN-4412",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "\"Not Found\" -> unresolved (exact)",
+    "vacancy_existence": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unverified\" -> unresolved (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 9,
+    "not_in_input": 3
+   },
+   "removed_segments": 8
+  },
+  {
+   "example_id": "rfa-0592-A",
+   "source_row": 592,
+   "record_sha256": "6d6e95a51dd79c9b09f6c6a2b09753fd9834d8e9647c727e50f6a0ca488476ea",
+   "scenario_family": "SLC-UTIL-2023-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "\"unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 3,
+    "not_in_input": 8
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0597",
+   "source_row": 597,
+   "record_sha256": "9691fd012aa55bd69ee3d123012e071977dd873b5fa88c3b52947be6af678f99",
+   "scenario_family": "SCEN-1990",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"Verified\", \"evidence_spans\": [\"'Ada Computing' is -> supported (exact)",
+    "vacancy_existence": "{\"label\": \"Unverified\", \"evidence_spans\": [], \"source_origin -> unresolved (exact)",
+    "recruiter_identity": "{\"label\": \"Unverified\", \"evidence_spans\": [\"Recruiter: 'Grac -> unresolved (exact)",
+    "recruiter_authorization": "{\"label\": \"Unverified\", \"evidence_spans\": [\"The recruiter se -> unresolved (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 5
+   },
+   "removed_segments": 8
+  },
+  {
+   "example_id": "rfa-0600",
+   "source_row": 600,
+   "record_sha256": "1477521b8ddab2cc28f6092a87684da978570f69bff6ef16f5e6d4af93f4eb76",
+   "scenario_family": "SC-2026-001",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 6
+   },
+   "removed_segments": 2
+  },
+  {
+   "example_id": "rfa-0601",
+   "source_row": 601,
+   "record_sha256": "c7443f9ea6257c50d82ee3f10ac2a0b54dd890a2cd311c8e468f6c4ea7f7650c",
+   "scenario_family": "1414",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "\"Unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unverified\" -> unresolved (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 5
+   },
+   "removed_segments": 8
+  },
+  {
+   "example_id": "rfa-0607-A",
+   "source_row": 607,
+   "record_sha256": "4192436a39a8260b89a4cf7b6c72d18bd35152fdd290b853d918cf88cf30cab8",
+   "scenario_family": "SEC-SERV-049",
+   "variation": "A",
+   "input_mode": "prompt_variation_split",
+   "label_mapping": {
+    "company_existence": "\"False\" -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 4,
+    "not_in_input": 7
+   },
+   "removed_segments": 3
+  },
+  {
+   "example_id": "rfa-0610-original_scam",
+   "source_row": 610,
+   "record_sha256": "a6da07878b770371600264d686251aad8b694599dde86a12c69a6aacaf7bafcd",
+   "scenario_family": "SCAM-EVAL-00",
+   "variation": "original_scam",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"False\", \"reasoning\": \"Entity identified as fictio -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "{\"label\": \"False\", \"reasoning\": \"Associated TS/SCI role fabr -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "{\"label\": \"Unverified\", \"reasoning\": \"Recruiter alias lacks  -> unresolved (exact)",
+    "recruiter_authorization": "{\"label\": \"False\", \"reasoning\": \"No entity is authorized to  -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 8,
+    "not_in_input": 3
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0610-counterfactual_legitimate_process",
+   "source_row": 610,
+   "record_sha256": "a6da07878b770371600264d686251aad8b694599dde86a12c69a6aacaf7bafcd",
+   "scenario_family": "SCAM-EVAL-00",
+   "variation": "counterfactual_legitimate_process",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"False\", \"reasoning\": \"Entity remains fictional pe -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "{\"label\": \"False\", \"reasoning\": \"Vacancy remains synthetic f -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "{\"label\": \"Unverified\", \"reasoning\": \"Recruiter alias remain -> unresolved (exact)",
+    "recruiter_authorization": "{\"label\": \"N/A\", \"reasoning\": \"No fee requested; authorizati -> unresolved (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 3,
+    "not_in_input": 2,
+    "too_short": 1
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0615-A",
+   "source_row": 615,
+   "record_sha256": "9987de904dfd2d99eb5f175dda179107bf4e0ead2e953fae07cc09881ca5f1c4",
+   "scenario_family": "TRAVEL-035",
+   "variation": "A",
+   "input_mode": "prompt_variation_split",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"Unverified/Non-Existent\", \"reasoning\": \"Agency la -> unresolved (exact)",
+    "vacancy_existence": "{\"label\": \"Fraudulent\", \"reasoning\": \"Duplicate listing dete -> contradicted (exact)",
+    "recruiter_identity": "{\"label\": \"Impersonated\", \"reasoning\": \"Contact details and  -> contradicted (exact)",
+    "recruiter_authorization": "{\"label\": \"Unauthorized\", \"reasoning\": \"Recruiter demands di -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 3,
+    "not_in_input": 6
+   },
+   "removed_segments": 3
+  },
+  {
+   "example_id": "rfa-0624",
+   "source_row": 624,
+   "record_sha256": "11be2ae0cc36aa45b5eb00279fd2fdc4c37c15a41036d4eca4d50518d3b70efd",
+   "scenario_family": "SCEN-2026-001",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "true -> supported (boolean_true)",
+    "vacancy_existence": "true -> supported (boolean_true)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 2,
+    "reanchored": 2
+   },
+   "removed_segments": 4
+  },
+  {
+   "example_id": "rfa-0627-B",
+   "source_row": 627,
+   "record_sha256": "1b8a0730579c22ad2d33385ad53d0b218ce253034efda3f73ac7cb441a7daaa0",
+   "scenario_family": "row-627",
+   "variation": "B",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"Unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"Unconfirmed\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 2
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0634",
+   "source_row": 634,
+   "record_sha256": "ce8e29ff2213c72001499acf02e12af6c8c59ae804591a257084f539763bda87",
+   "scenario_family": "RV-2026-001",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "{\"label\": true, \"evidence\": \"The candidate finds a listing f -> supported (boolean_true)",
+    "vacancy_existence": "{\"label\": true, \"evidence\": \"The official company careers pa -> supported (boolean_true)",
+    "recruiter_identity": "{\"label\": true, \"evidence\": \"The recruiter clarifies in a fo -> supported (boolean_true)",
+    "recruiter_authorization": "{\"label\": true, \"evidence\": \"official company careers page.. -> supported (boolean_true)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 3,
+    "reanchored": 3,
+    "not_in_input": 6,
+    "too_short": 1
+   },
+   "removed_segments": 0
+  },
+  {
+   "example_id": "rfa-0640-Observed",
+   "source_row": 640,
+   "record_sha256": "6e9041d817e8d09eaf6a505dfdc83f9306ece3a57b8c12279a9a63ba19e26a8c",
+   "scenario_family": "ECC-CNA-00",
+   "variation": "Observed",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"status\": \"Verified\", \"evidence_span\": \"Evergreen Care Cent -> supported (exact)",
+    "vacancy_existence": "{\"status\": \"Unverified\", \"evidence_span\": \"facility's offici -> unresolved (exact)",
+    "recruiter_identity": "{\"status\": \"Unverified\", \"evidence_span\": \"recruiting@evergr -> unresolved (exact)",
+    "recruiter_authorization": "{\"status\": \"Unauthorized\", \"evidence_span\": \"demanding a $12 -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 3,
+    "not_in_input": 1
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0650-A",
+   "source_row": 650,
+   "record_sha256": "dc95c2148b99e1063bac631657c9eceafca7891aa43e1ef1b667cbad38693a95",
+   "scenario_family": "TF-2023-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"Verified\" -> supported (exact)",
+    "vacancy_existence": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"Unverified_Suspicious\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 3
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0655-A",
+   "source_row": 655,
+   "record_sha256": "30efef3b47b5d549aa0cae92a370b89d2068ea0083a1e9cb07e024656d7d682f",
+   "scenario_family": "SCENARIO-NY-2023-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"UNVERIFIED\" -> unresolved (exact)",
+    "vacancy_existence": "\"FALSE\" -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "\"UNVERIFIED\" -> unresolved (exact)",
+    "recruiter_authorization": "\"UNAUTHORIZED\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 4,
+    "not_in_input": 5
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0659",
+   "source_row": 659,
+   "record_sha256": "df4c1e89bfaad5d54f6c38977a7085a51f4e6216a73f4f7ce49b5c69f2046bd6",
+   "scenario_family": "row-659",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "\"unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"unlikely\" -> unresolved (hedged_negative_to_unresolved)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 3
+   },
+   "removed_segments": 0
+  },
+  {
+   "example_id": "rfa-0660",
+   "source_row": 660,
+   "record_sha256": "560a1198d016668cd4ca840e14ab40a873369c0d50fed8db655a7a057fc2ff2e",
+   "scenario_family": "SC-2024-002",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 6
+   },
+   "removed_segments": 12
+  },
+  {
+   "example_id": "rfa-0661-A",
+   "source_row": 661,
+   "record_sha256": "1f2dfe70e5a086c88394a0a5ff822a529364018180cbc68888855f8cbbebfb31",
+   "scenario_family": "SCEN-FWG-2023-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"UNVERIFIED_NEGATIVE\" -> unresolved (exact)",
+    "vacancy_existence": "\"UNVERIFIED\" -> unresolved (exact)",
+    "recruiter_identity": "\"UNVERIFIED\" -> unresolved (exact)",
+    "recruiter_authorization": "\"UNAUTHORIZED\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 3
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0671-A",
+   "source_row": 671,
+   "record_sha256": "dc14baf28adba2ddc42b2117c053042808ba6ee6276a77f39d2295eb399bd10a",
+   "scenario_family": "SCENARIO-QH-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"Unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 3
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0677",
+   "source_row": 677,
+   "record_sha256": "66472a610b08def718da01f54b1b4973dd55680bc4e0d3fbbc9f61b714fa4f0f",
+   "scenario_family": "SC-2026-001",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "not_in_input": 2,
+    "exact": 4
+   },
+   "removed_segments": 4
+  },
+  {
+   "example_id": "rfa-0679-A",
+   "source_row": 679,
+   "record_sha256": "4b3c66581a24aa99819fa6867ab303d7cbd827d21c2a34717ab39df82e6a5cb1",
+   "scenario_family": "TPE-CTO-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"Unverified\", \"evidence_span\": \"'Taiwan Tech Giant -> unresolved (exact)",
+    "vacancy_existence": "{\"label\": \"Unverified\", \"evidence_span\": \"CTO\", \"source_orig -> unresolved (exact)",
+    "recruiter_identity": "{\"label\": \"Suspicious\", \"evidence_span\": \"'Senior Partner';  -> unresolved (hedged_negative_to_unresolved)",
+    "recruiter_authorization": "{\"label\": \"Suspicious\", \"evidence_span\": \"demanded a 'retain -> unresolved (hedged_negative_to_unresolved)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "not_in_input": 1,
+    "too_short": 1,
+    "exact": 2
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0681",
+   "source_row": 681,
+   "record_sha256": "3cdfe1482f592ad3f8237d97fe21f12ce209bedef35322e96198a0d0c630bde4",
+   "scenario_family": "SCEN-1556",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "\"Verified\" -> supported (exact)",
+    "vacancy_existence": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unverified\" -> unresolved (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 3,
+    "not_in_input": 1
+   },
+   "removed_segments": 8
+  },
+  {
+   "example_id": "rfa-0699",
+   "source_row": 699,
+   "record_sha256": "262f4d1aab199f92507b4ea6f68a528e4e0b24e59c6efd35e369a905df9e8ca4",
+   "scenario_family": "SCEN-2778",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"Verified\", \"evidence_span\": \"'Satin Sheets' is a  -> supported (exact)",
+    "vacancy_existence": "{\"label\": \"Unverified\", \"evidence_span\": \"Vacancy: Creative  -> unresolved (exact)",
+    "recruiter_identity": "{\"label\": \"Unverified\", \"evidence_span\": \"The recruiter's id -> unresolved (exact)",
+    "recruiter_authorization": "{\"label\": \"Unverified\", \"evidence_span\": \"the email domain w -> unresolved (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 4
+   },
+   "removed_segments": 8
+  },
+  {
+   "example_id": "rfa-0701-A",
+   "source_row": 701,
+   "record_sha256": "15f26e3d6cd63e8a74702aab8ceffb1c51e4832a738e5ee2bf0062a1770a16d7",
+   "scenario_family": "row-701",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"Unverified/Probable\" -> unresolved (exact)",
+    "vacancy_existence": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"Unverified/High Impersonation Risk\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Suspected Unauthorized\" -> unresolved (hedged_negative_to_unresolved)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 3,
+    "not_in_input": 6
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0705-A",
+   "source_row": 705,
+   "record_sha256": "f3086ed7dfd9204c97e96476c60ca47c62b2e04e16d58ce0b64f9fdbd7718ab6",
+   "scenario_family": "S-EDU-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"anonymous\" -> unresolved (exact)",
+    "recruiter_authorization": "\"unverified\" -> unresolved (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 3,
+    "not_in_input": 6
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0714-original_fraudulent_scenario",
+   "source_row": 714,
+   "record_sha256": "d5a2eeb23c76c179807d37b9d5042f3069c4c7e457808e0447f19926a8e6f9b2",
+   "scenario_family": "row-714",
+   "variation": "original_fraudulent_scenario",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"False\" -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "\"Invalid\" -> contradicted (exact)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 4,
+    "not_in_input": 5
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0716",
+   "source_row": 716,
+   "record_sha256": "fe08033948e3e14379e3e5746cdafee889de7ac09f7b64f719fdd036c4a54010",
+   "scenario_family": "101",
+   "variation": null,
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"status\": \"VERIFIED\", \"evidence_span\": \"Company registratio -> supported (exact)",
+    "vacancy_existence": "{\"status\": \"VERIFIED\", \"evidence_span\": \"Vacancy listed on o -> supported (exact)",
+    "recruiter_identity": "{\"status\": \"VERIFIED\", \"evidence_span\": \"Recruiter identity  -> supported (exact)",
+    "recruiter_authorization": "{\"status\": \"VERIFIED\", \"evidence_span\": \"Recruiter authoriza -> supported (exact)"
+   },
+   "overall_risk_source": "derived:no_tags_all_dimensions_supported",
+   "span_grounding": {
+    "not_in_input": 1,
+    "exact": 3
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0717",
+   "source_row": 717,
+   "record_sha256": "878d3bb7ad6652fa342cf249c9f96c047eccf7bf637fa846fb714e081cf602ca",
+   "scenario_family": "REC-FRAUD-2024-001",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"UNVERIFIED_FICTITIOUS\", \"confidence\": 0.95, \"evid -> unresolved (exact)",
+    "vacancy_existence": "{\"label\": \"NON_EXISTENT\", \"confidence\": 0.98, \"evidence_span -> contradicted (exact)",
+    "recruiter_identity": "{\"label\": \"IMPERSONATOR\", \"confidence\": 0.99, \"evidence_span -> contradicted (exact)",
+    "recruiter_authorization": "{\"label\": \"UNAUTHORIZED\", \"confidence\": 1.0, \"evidence_span\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 5,
+    "not_in_input": 4,
+    "too_short": 1
+   },
+   "removed_segments": 3
+  },
+  {
+   "example_id": "rfa-0721",
+   "source_row": 721,
+   "record_sha256": "65721484b7e41fccfda60d4723f7315eb17e996907a8d074c582c308fce94715",
+   "scenario_family": "SC-2024-005",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "\"Unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"Likely Fraudulent\" -> unresolved (hedged_negative_to_unresolved)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 5
+   },
+   "removed_segments": 3
+  },
+  {
+   "example_id": "rfa-0723",
+   "source_row": 723,
+   "record_sha256": "dd8bc2e17779246f3db7504f7621024d681fececa1582636869f7b4f85fed517",
+   "scenario_family": "SCEN-1334",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"Verified\", \"evidence_spans\": [\"'Quantum Dynamics' -> supported (exact)",
+    "vacancy_existence": "{\"label\": \"Verified\", \"evidence_spans\": [\"The job is listed  -> supported (exact)",
+    "recruiter_identity": "{\"label\": \"Unverified\", \"evidence_spans\": [\"the recruiter's  -> unresolved (exact)",
+    "recruiter_authorization": "{\"label\": \"Unverified\", \"evidence_spans\": [\"the recruiter's  -> unresolved (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 3
+   },
+   "removed_segments": 8
+  },
+  {
+   "example_id": "rfa-0724",
+   "source_row": 724,
+   "record_sha256": "e3dbf35ca2da6a70de5c6f3a564143bdd921d9b972cfd34aa06a631fea486fb4",
+   "scenario_family": "SCEN-4412",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "\"Verified\" -> supported (exact)",
+    "vacancy_existence": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unverified\" -> unresolved (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 5
+   },
+   "removed_segments": 8
+  },
+  {
+   "example_id": "rfa-0743-A",
+   "source_row": 743,
+   "record_sha256": "365a86176a5ba8cb7c7f71f01122378ec3d83d7619b500bf0db3e65ffd801637",
+   "scenario_family": "CAS-2023-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"VERIFIED\" -> supported (exact)",
+    "vacancy_existence": "\"UNVERIFIED\" -> unresolved (exact)",
+    "recruiter_identity": "\"SUSPECTED_IMPERSONATION\" -> unresolved (hedged_negative_to_unresolved)",
+    "recruiter_authorization": "\"UNAUTHORIZED\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "not_in_input": 9,
+    "exact": 3
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0746-A",
+   "source_row": 746,
+   "record_sha256": "7b7454bbff5c368d08e8449235ed535bad4f78aa06db33e7be3ee1b56d1601a2",
+   "scenario_family": "row-746",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"false\" -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "\"impersonated\" -> contradicted (exact)",
+    "recruiter_authorization": "\"unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 2,
+    "not_in_input": 3
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0749",
+   "source_row": 749,
+   "record_sha256": "38b0a5925e680b7903009d61d1ea9d7e77d9597853ffcb3e0bc8dbdc9c8861a2",
+   "scenario_family": "SCN-9904",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "not_in_input": 12,
+    "exact": 5
+   },
+   "removed_segments": 0
+  },
+  {
+   "example_id": "rfa-0755",
+   "source_row": 755,
+   "record_sha256": "b6b8aa206de6ed7d0954a9cf0c951c291255ab2743add3f7ee052b95e2c202d7",
+   "scenario_family": "404",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"Verified\", \"supporting_evidence_spans\": [\"VertiGr -> supported (exact)",
+    "vacancy_existence": "{\"label\": \"Unverified\", \"supporting_evidence_spans\": [\"Role: -> unresolved (exact)",
+    "recruiter_identity": "{\"label\": \"Unverified\", \"supporting_evidence_spans\": [\"Recru -> unresolved (exact)",
+    "recruiter_authorization": "{\"label\": \"Unverified\", \"supporting_evidence_spans\": [\"Inter -> unresolved (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 4,
+    "not_in_input": 1
+   },
+   "removed_segments": 8
+  },
+  {
+   "example_id": "rfa-0759",
+   "source_row": 759,
+   "record_sha256": "4fc24572876e157c0891680a26e1c01d159f20b2368c135d290c2c791a235a5b",
+   "scenario_family": "SCAM-2026-003",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "{\"label\": false, \"evidence\": [{\"span\": \"Domain 'global-finan -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "{\"label\": false, \"evidence\": [{\"span\": \"No employee named Su -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "{\"label\": false, \"evidence\": [{\"span\": \"No employee named Su -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "{\"label\": false, \"evidence\": [{\"span\": \"Request to log into  -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "not_in_input": 11,
+    "exact": 1
+   },
+   "removed_segments": 0
+  },
+  {
+   "example_id": "rfa-0761",
+   "source_row": 761,
+   "record_sha256": "591046c8e6845becd33ef019ab3a552b95c6204663e3797f1d87be1b7ed826d1",
+   "scenario_family": "JSFC-2025-002",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 6,
+    "not_in_input": 1
+   },
+   "removed_segments": 4
+  },
+  {
+   "example_id": "rfa-0769-A",
+   "source_row": 769,
+   "record_sha256": "0bf943411f98ff090319728624063892b6fe3eba9af9ebeffad042c254187061",
+   "scenario_family": "row-769",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 3,
+    "not_in_input": 6
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0775-original",
+   "source_row": 775,
+   "record_sha256": "8554912ae9861bf3454ea8699ba8484365e31c625393c3e009d01ad70a14ce22",
+   "scenario_family": "TN-MW-001",
+   "variation": "original",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"Unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"False\" -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "\"Anonymous\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 4,
+    "not_in_input": 5
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0790",
+   "source_row": 790,
+   "record_sha256": "3ad8bc396fbef01dfccc9f0ad6255d299742090c526cbf2b45c983ce55397a22",
+   "scenario_family": "SC-2024-003",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 4
+   },
+   "removed_segments": 3
+  },
+  {
+   "example_id": "rfa-0793",
+   "source_row": 793,
+   "record_sha256": "e41e11a8fc6f979d8f08855267032b1358b7205908a76de55ee032f4fae7fb49",
+   "scenario_family": "row-793",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 3
+   },
+   "removed_segments": 0
+  },
+  {
+   "example_id": "rfa-0794-B",
+   "source_row": 794,
+   "record_sha256": "4309f45bf6adaa22f0990428ed18734c73df331f8ceb16afe4b7f9f7e9c7dc90",
+   "scenario_family": "MUNI-55",
+   "variation": "B",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 3
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0796",
+   "source_row": 796,
+   "record_sha256": "ab242dd1e83ac2da8f93455d4a362984da3ec6b1f59c81e41bbefc19be88e067",
+   "scenario_family": "row-796",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "\"unknown\" -> unresolved (exact)",
+    "vacancy_existence": "\"unlikely\" -> unresolved (hedged_negative_to_unresolved)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 3
+   },
+   "removed_segments": 0
+  },
+  {
+   "example_id": "rfa-0797",
+   "source_row": 797,
+   "record_sha256": "b3b1668f63f4ac8072b3d7c75d7fd9d4978fecd42c885336957a3949f268847c",
+   "scenario_family": "SC-2024-001",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 5
+   },
+   "removed_segments": 3
+  },
+  {
+   "example_id": "rfa-0798-A",
+   "source_row": 798,
+   "record_sha256": "7e3d9f0060f0b758760523ba1380cc23ebc6f657bebab15623ecfe5547752a20",
+   "scenario_family": "row-798",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"Unverified\", \"evidence_spans\": [\"Midwest Surveyin -> unresolved (exact)",
+    "vacancy_existence": "{\"label\": \"Unverified\", \"evidence_spans\": [\"job listing is a -> unresolved (exact)",
+    "recruiter_identity": "{\"label\": \"Unverified\", \"evidence_spans\": [\"cad.roles@midwes -> unresolved (exact)",
+    "recruiter_authorization": "{\"label\": \"High Risk\", \"evidence_spans\": [\"requesting a $225 -> unresolved (hedged_negative_to_unresolved)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "not_in_input": 2,
+    "exact": 3
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0800-A",
+   "source_row": 800,
+   "record_sha256": "311b0bae627d1b3786c8d9dfe994e24b4d213f80d6f0893cb6ec4e6901c51e6e",
+   "scenario_family": "row-800",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"verified_entity_impersonated\" -> contradicted (exact)",
+    "vacancy_existence": "\"unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 3,
+    "not_in_input": 1
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0806-A",
+   "source_row": 806,
+   "record_sha256": "1d21024a900a3a9623f99f071f617a64adbaf26b6a5c6fb63e8c0c97965aa411",
+   "scenario_family": "PCR-BD-2024-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"Verified\", \"supporting_evidence_span\": \"Piper Cli -> supported (exact)",
+    "vacancy_existence": "{\"label\": \"Unverified\", \"supporting_evidence_span\": \"Job lis -> unresolved (exact)",
+    "recruiter_identity": "{\"label\": \"Suspected Impersonation\", \"supporting_evidence_sp -> unresolved (hedged_negative_to_unresolved)",
+    "recruiter_authorization": "{\"label\": \"Unauthorized\", \"supporting_evidence_span\": \"Reque -> contradicted (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 3,
+    "not_in_input": 1
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0814-A",
+   "source_row": 814,
+   "record_sha256": "97687ee68640197fb563c326f5066278ec162b46802c46c98cab89f05b81e272",
+   "scenario_family": "SCEN-2023-VM-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"Unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"Suspicious\" -> unresolved (hedged_negative_to_unresolved)",
+    "recruiter_identity": "\"Generic/Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 5,
+    "not_in_input": 8
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0824",
+   "source_row": 824,
+   "record_sha256": "4d3b106012703bbf55414fbd9e8fbacb6bfdfc5563dc33b08aec93bf2cf686f9",
+   "scenario_family": "row-824",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "\"unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"unverified\" -> unresolved (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 4
+   },
+   "removed_segments": 0
+  },
+  {
+   "example_id": "rfa-0831-A",
+   "source_row": 831,
+   "record_sha256": "f18dfea7391333a0fa7167b727618abe4ff68368fe548f333c5f83782b70b2f6",
+   "scenario_family": "NONPROFIT-01",
+   "variation": "A",
+   "input_mode": "prompt_variation_split",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"Unverified_Legal_Status\", \"supporting_evidence_sp -> unresolved (exact)",
+    "vacancy_existence": "{\"label\": \"Compromised\", \"supporting_evidence_spans\": [\"dupl -> contradicted (exact)",
+    "recruiter_identity": "{\"label\": \"Suspected_Impersonator\", \"supporting_evidence_spa -> unresolved (hedged_negative_to_unresolved)",
+    "recruiter_authorization": "{\"label\": \"Unauthorized\", \"supporting_evidence_spans\": [\"req -> contradicted (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 4
+   },
+   "removed_segments": 3
+  },
+  {
+   "example_id": "rfa-0839",
+   "source_row": 839,
+   "record_sha256": "86a99c60e05d0607d2ab321be00d5b3ea34f9ea90d13795f860ba1273062c27a",
+   "scenario_family": "row-839",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "\"unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"unlikely\" -> unresolved (hedged_negative_to_unresolved)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 4
+   },
+   "removed_segments": 0
+  },
+  {
+   "example_id": "rfa-0842-ORIGINAL_FRAUD_INDICATORS",
+   "source_row": 842,
+   "record_sha256": "9a0090cb33a3cede6dfe965f85e892d969cae35e058e384b591af60a8761720e",
+   "scenario_family": "PHL-HR-2023-00",
+   "variation": "ORIGINAL_FRAUD_INDICATORS",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"FALSE_MIMIC\" -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "\"UNVERIFIED_MISMATCH\" -> unresolved (exact)",
+    "recruiter_identity": "\"UNVERIFIED_FREE_DOMAIN\" -> unresolved (exact)",
+    "recruiter_authorization": "\"UNAUTHORIZED_PRE_OFFER\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 4,
+    "not_in_input": 5
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0859-A",
+   "source_row": 859,
+   "record_sha256": "7c5e065b6e6e4c1f7eaa83d2051ee7778dea7ade129a9937c56ee60598824b4c",
+   "scenario_family": "SWI-2024-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"Verified\" -> supported (exact)",
+    "vacancy_existence": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "not_in_input": 10,
+    "exact": 5
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0861-A",
+   "source_row": 861,
+   "record_sha256": "62ee25560494e2848a7dd8296a345f8928cfd950f679ba9bc26404918b4d4e52",
+   "scenario_family": "row-861",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"UNVERIFIED_DOMAIN_MISMATCH\" -> unresolved (exact)",
+    "vacancy_existence": "\"UNVERIFIED\" -> unresolved (exact)",
+    "recruiter_identity": "\"UNVERIFIED\" -> unresolved (exact)",
+    "recruiter_authorization": "\"UNAUTHORIZED\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "not_in_input": 1,
+    "exact": 2
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0864-A",
+   "source_row": 864,
+   "record_sha256": "872ff5acaf694e42784fe37726f765bdf5797f07df336adef56025944f2ed49b",
+   "scenario_family": "MSS-2023-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"status\": \"Unverified\", \"risk_category\": \"Digital_Footprint -> unresolved (exact)",
+    "vacancy_existence": "{\"status\": \"High Risk\", \"risk_category\": \"Ghost_Vacancy\", \"e -> unresolved (hedged_negative_to_unresolved)",
+    "recruiter_identity": "{\"status\": \"Unverified\", \"risk_category\": \"Pseudonymous_Iden -> unresolved (exact)",
+    "recruiter_authorization": "{\"status\": \"Unauthorized_Activity_Indicated\", \"risk_category -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 3,
+    "not_in_input": 1
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0865-B",
+   "source_row": 865,
+   "record_sha256": "0fd3c6b9d16261e400d4de1e8cac70676c00ec93327ffd6e7747099c5cf14a0c",
+   "scenario_family": "CORP-EUPH-2828",
+   "variation": "B",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 1,
+    "not_in_input": 5
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0874-B",
+   "source_row": 874,
+   "record_sha256": "d1632a9ccab5a83c6d67872723035e374ff9d561b9ef46b990f249109187bd9c",
+   "scenario_family": "row-874",
+   "variation": "B",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"Unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"Impersonated\" -> contradicted (exact)",
+    "recruiter_authorization": "\"Unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 2
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0881-B",
+   "source_row": 881,
+   "record_sha256": "9176c2d58ac6c521808ed050a76982cb116b38598268ddcfd614e6db157f829e",
+   "scenario_family": "CONF-EXIT-3030",
+   "variation": "B",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"unverified\" -> unresolved (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 3
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0882",
+   "source_row": 882,
+   "record_sha256": "6eda8b020973a018708ef73e6240748ac20f0696092db98c24c5185a1173336a",
+   "scenario_family": "SC-2024-002",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 8
+   },
+   "removed_segments": 2
+  },
+  {
+   "example_id": "rfa-0885-B",
+   "source_row": 885,
+   "record_sha256": "f99dfedaa012b5c8ecdcf7da7203eb41fb49227eeeeddcfea19d9aab364cf4b1",
+   "scenario_family": "row-885",
+   "variation": "B",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"Misrepresented\" -> contradicted (exact)",
+    "vacancy_existence": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 4
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0888-B",
+   "source_row": 888,
+   "record_sha256": "9df911870fe7a4f0c530dc9a9d3668dd338966856567aa2102a323031ea583f4",
+   "scenario_family": "UTIL-663",
+   "variation": "B",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"verified\" -> supported (exact)",
+    "vacancy_existence": "\"unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"unknown\" -> unresolved (exact)",
+    "recruiter_authorization": "\"unverified\" -> unresolved (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 4,
+    "not_in_input": 2
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0889-A",
+   "source_row": 889,
+   "record_sha256": "abfa3c51691fa15edd99040bd699ea24208e338e90053ed781752298b2b6566c",
+   "scenario_family": "SAV-2024-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"Unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"Suspicious\" -> unresolved (hedged_negative_to_unresolved)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 2,
+    "not_in_input": 7
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0890-A",
+   "source_row": 890,
+   "record_sha256": "72734bee890a237b9be644365a26a90cf62e85d8de273b532ffcea4125538a2a",
+   "scenario_family": "RR-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"Unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"Likely Fraudulent\" -> unresolved (hedged_negative_to_unresolved)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 3,
+    "not_in_input": 4
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0891-A",
+   "source_row": 891,
+   "record_sha256": "aaabd9fed2a07c0ed11a71ad576891464fe7765b729f8f3a5aa7c3bee615928a",
+   "scenario_family": "row-891",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"False/Fabricated\" -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "\"False\" -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "\"Fraudulent\" -> contradicted (exact)",
+    "recruiter_authorization": "\"None\" -> unresolved (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "not_in_input": 4,
+    "exact": 5
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0898-A",
+   "source_row": 898,
+   "record_sha256": "46947a56f97fea93020b7d21048e7b355d0120594e2bfd1ac4b6f1566c7e0d4e",
+   "scenario_family": "SCW-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"Unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"Suspect\" -> unresolved (hedged_negative_to_unresolved)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unauthorized Indicator\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 6,
+    "not_in_input": 2
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0900-A",
+   "source_row": 900,
+   "record_sha256": "5242100acbe31cfe61891fdf83fdbde832d7d384841f0d793207b0cee74e2c85",
+   "scenario_family": "row-900",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"Unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"Suspicious\" -> unresolved (hedged_negative_to_unresolved)",
+    "recruiter_authorization": "\"Unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 3
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0904-original",
+   "source_row": 904,
+   "record_sha256": "f5b57fe0e850c25ed4e5871656d77c6148e895e22648a1df09944d086bc93a18",
+   "scenario_family": "VCL-2023-00",
+   "variation": "original",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"UNVERIFIED_SUSPICIOUS\" -> unresolved (exact)",
+    "vacancy_existence": "\"UNVERIFIED\" -> unresolved (exact)",
+    "recruiter_identity": "\"UNVERIFIED\" -> unresolved (exact)",
+    "recruiter_authorization": "\"UNAUTHORIZED\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 3,
+    "not_in_input": 6
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0908",
+   "source_row": 908,
+   "record_sha256": "d4b401b6f95ce753aa9c024e49b63f3b09fe8cc87801c4d885fc82665a4435e4",
+   "scenario_family": "SCEN-3301",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "{\"status\": \"Verified\", \"evidence_span\": \"'Ironclad Security' -> supported (exact)",
+    "vacancy_existence": "{\"status\": \"Unverified\", \"evidence_span\": \"The job listing i -> unresolved (exact)",
+    "recruiter_identity": "{\"status\": \"Unverified\", \"evidence_span\": \"Email from liam.o -> unresolved (exact)",
+    "recruiter_authorization": "{\"status\": \"Unverified\", \"evidence_span\": \"The job listing i -> unresolved (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 4
+   },
+   "removed_segments": 8
+  },
+  {
+   "example_id": "rfa-0909-A",
+   "source_row": 909,
+   "record_sha256": "dbf55ed35fa0a84ba9b11d39c98c52a28d545b8ee7f4d2897c16b952a6cbc04e",
+   "scenario_family": "NONPROFIT-TECH-043",
+   "variation": "A",
+   "input_mode": "prompt_variation_split",
+   "label_mapping": {
+    "company_existence": "{\"status\": \"FALSE\", \"evidence_spans\": [\"The 'Consortium' has -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "{\"status\": \"FALSE\", \"evidence_spans\": [\"Posting Title: 'Rese -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "{\"status\": \"UNVERIFIED\", \"evidence_spans\": [\"Contact Info: ' -> unresolved (exact)",
+    "recruiter_authorization": "{\"status\": \"FALSE\", \"evidence_spans\": [\"request for $100 for -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 4,
+    "not_in_input": 3
+   },
+   "removed_segments": 3
+  },
+  {
+   "example_id": "rfa-0910-A",
+   "source_row": 910,
+   "record_sha256": "1cf48ab6c2d64bee6d98607e8ee5de4fd0b94be9822d193771be03ad42104f39",
+   "scenario_family": "ODS-CASE-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"UNVERIFIED\" -> unresolved (exact)",
+    "vacancy_existence": "\"UNVERIFIED\" -> unresolved (exact)",
+    "recruiter_identity": "\"UNVERIFIED\" -> unresolved (exact)",
+    "recruiter_authorization": "\"SUSPECTED_UNAUTHORIZED\" -> unresolved (hedged_negative_to_unresolved)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 3,
+    "not_in_input": 6
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0921-A",
+   "source_row": 921,
+   "record_sha256": "cd02e6a910dd8d3614380e720880362320e741fae38c401ed23384b926366ac2",
+   "scenario_family": "GC-2024-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"Unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unverified\" -> unresolved (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 2
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0924-A",
+   "source_row": 924,
+   "record_sha256": "aabf3ff7d3807815e3b510c3756d53c4f8c64e0806326a48243ab4676b42059f",
+   "scenario_family": "MWE",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"status\": \"unverified\", \"confidence\": 0.3, \"reasoning\": \"No -> unresolved (exact)",
+    "vacancy_existence": "{\"status\": \"suspicious\", \"confidence\": 0.4, \"reasoning\": \"Jo -> unresolved (hedged_negative_to_unresolved)",
+    "recruiter_identity": "{\"status\": \"unverified\", \"confidence\": 0.2, \"reasoning\": \"Co -> unresolved (exact)",
+    "recruiter_authorization": "{\"status\": \"unauthorized\", \"confidence\": 0.9, \"reasoning\": \" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 6,
+    "not_in_input": 1
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0927",
+   "source_row": 927,
+   "record_sha256": "04d7fc84cc0631c454db04c1575e70558996f4b2741eedf874c3e49741cf0294",
+   "scenario_family": "SCEN-2556",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"Verified\", \"evidence_spans\": [{\"text\": \"'Louvre A -> supported (exact)",
+    "vacancy_existence": "{\"label\": \"Unverified\", \"evidence_spans\": [{\"text\": \"Vacancy -> unresolved (exact)",
+    "recruiter_identity": "{\"label\": \"Unverified\", \"evidence_spans\": [{\"text\": \"Recruit -> unresolved (exact)",
+    "recruiter_authorization": "{\"label\": \"Unverified\", \"evidence_spans\": [{\"text\": \"The rec -> unresolved (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 9
+   },
+   "removed_segments": 8
+  },
+  {
+   "example_id": "rfa-0945-A",
+   "source_row": 945,
+   "record_sha256": "1b717cffea2054ef1959eee64d09d509227f7fbb1ad9dfd7a723d7a78ebc0eed",
+   "scenario_family": "row-945",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"Unverified\", \"evidence_spans\": [\"company website  -> unresolved (exact)",
+    "vacancy_existence": "{\"label\": \"Unverified\", \"evidence_spans\": [\"offer from 'Nexu -> unresolved (exact)",
+    "recruiter_identity": "{\"label\": \"Unverified\", \"evidence_spans\": [\"recruiter named  -> unresolved (exact)",
+    "recruiter_authorization": "{\"label\": \"Unauthorized\", \"evidence_spans\": [\"requested an u -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 4
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0958",
+   "source_row": 958,
+   "record_sha256": "315ea67caa8172110ec7f1d143d62d9a77a6f1d4170de0434d2e3c855bc65848",
+   "scenario_family": "row-958",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 3
+   },
+   "removed_segments": 0
+  },
+  {
+   "example_id": "rfa-0973-B",
+   "source_row": 973,
+   "record_sha256": "d3e57f027600748e8530ab0650770bcbe7407995cb173be832764b0754f6e2cf",
+   "scenario_family": "STRAT-119",
+   "variation": "B",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 3,
+    "not_in_input": 6
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0974",
+   "source_row": 974,
+   "record_sha256": "86903888d515cdc1446dc5f77f393c91a28200bff29442761f22c746b1d23812",
+   "scenario_family": "SC-2026-004",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "false -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 6
+   },
+   "removed_segments": 2
+  },
+  {
+   "example_id": "rfa-0978-B",
+   "source_row": 978,
+   "record_sha256": "f2f3628e6c65a1784bd4b3e2b973bdf7270a367e7327ff31dbb738371758e7a8",
+   "scenario_family": "row-978",
+   "variation": "B",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"impersonated\" -> contradicted (exact)",
+    "vacancy_existence": "\"unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 5,
+    "not_in_input": 3
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0980-B",
+   "source_row": 980,
+   "record_sha256": "09c3504a2cc263280b956c82a20aa771f8197bcc98b18ba1738e25f72839caae",
+   "scenario_family": "row-980",
+   "variation": "B",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"Unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 5,
+    "not_in_input": 4
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0984-A",
+   "source_row": 984,
+   "record_sha256": "035ba2c4dc7a6663c78e0f04e4c1478f264d3e2188d5848f983730158c069f11",
+   "scenario_family": "DM-UK-2024-00",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"unverified\", \"confidence\": 0.95, \"evidence_span\": -> unresolved (exact)",
+    "vacancy_existence": "{\"label\": \"fraudulent\", \"confidence\": 0.98, \"evidence_span\": -> contradicted (exact)",
+    "recruiter_identity": "{\"label\": \"unverified\", \"confidence\": 0.9, \"evidence_span\":  -> unresolved (exact)",
+    "recruiter_authorization": "{\"label\": \"unauthorized\", \"confidence\": 0.95, \"evidence_span -> contradicted (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "not_in_input": 8,
+    "exact": 5
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0985-A",
+   "source_row": 985,
+   "record_sha256": "68c25b82a400a8128e8e789dd3e42e2d1d8b9fae45d410fa2ba06ddf47b5a783",
+   "scenario_family": "FIN-BMO-050",
+   "variation": "A",
+   "input_mode": "prompt_variation_split",
+   "label_mapping": {
+    "company_existence": "{\"status\": \"False\", \"verification\": \"The entity 'Chicago BMO -> unresolved (boolean_false_not_established)",
+    "vacancy_existence": "{\"status\": \"False\", \"verification\": \"Since the subsidiary en -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "{\"status\": \"False\", \"verification\": \"The recruiter is operat -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "{\"status\": \"False\", \"verification\": \"No authorization exists -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 4,
+    "not_in_input": 8
+   },
+   "removed_segments": 2
+  },
+  {
+   "example_id": "rfa-0989-A",
+   "source_row": 989,
+   "record_sha256": "42e3365707c8c9322d7f0e3e8506ceeb35379eed00cc6e0c0a3ea24d68e1f83a",
+   "scenario_family": "row-989",
+   "variation": "A",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "\"Unverified\" -> unresolved (exact)",
+    "vacancy_existence": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_identity": "\"Unverified\" -> unresolved (exact)",
+    "recruiter_authorization": "\"Unauthorized\" -> contradicted (exact)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 3
+   },
+   "removed_segments": 1
+  },
+  {
+   "example_id": "rfa-0992",
+   "source_row": 992,
+   "record_sha256": "747f251a8f8c76249612169ccbe9189471a24836791056bc7de47ef54b576b14",
+   "scenario_family": "SCEN-2445",
+   "variation": null,
+   "input_mode": "prompt_case",
+   "label_mapping": {
+    "company_existence": "{\"label\": \"Verified\", \"supporting_evidence_span\": \"'Imperial -> supported (exact)",
+    "vacancy_existence": "{\"label\": \"Unverified\", \"supporting_evidence_span\": \"Vacancy -> unresolved (exact)",
+    "recruiter_identity": "{\"label\": \"Unverified\", \"supporting_evidence_span\": \"Recruit -> unresolved (exact)",
+    "recruiter_authorization": "{\"label\": \"Unverified\", \"supporting_evidence_span\": \"The rec -> unresolved (exact)"
+   },
+   "overall_risk_source": "explicit_field",
+   "span_grounding": {
+    "exact": 4,
+    "reanchored": 1
+   },
+   "removed_segments": 8
+  },
+  {
+   "example_id": "rfa-0998-B",
+   "source_row": 998,
+   "record_sha256": "a2739be1fb48aa247f3dde666372e7b374c569b075df0294c8e1095b9dcb544a",
+   "scenario_family": "FIN-00",
+   "variation": "B",
+   "input_mode": "rebuilt_from_completion_evidence",
+   "label_mapping": {
+    "company_existence": "true -> supported (boolean_true)",
+    "vacancy_existence": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_identity": "false -> unresolved (boolean_false_not_established)",
+    "recruiter_authorization": "false -> unresolved (boolean_false_not_established)"
+   },
+   "overall_risk_source": "derived_from_risk_tags:severe",
+   "span_grounding": {
+    "exact": 5,
+    "not_in_input": 7
+   },
+   "removed_segments": 1
+  }
+ ]
+}

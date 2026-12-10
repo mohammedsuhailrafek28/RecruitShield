@@ -1,0 +1,194 @@
+{
+  "source": {
+    "file": "recruitment_fraud_assessment.jsonl",
+    "sha256_before": "23fd8fc7571e3bf8d0cd003e4f2c69c8d7b922707039dcaa1e502f72e2cd6a5d",
+    "sha256_after": "23fd8fc7571e3bf8d0cd003e4f2c69c8d7b922707039dcaa1e502f72e2cd6a5d",
+    "unmodified": true,
+    "expected_sha256": "23fd8fc7571e3bf8d0cd003e4f2c69c8d7b922707039dcaa1e502f72e2cd6a5d"
+  },
+  "records": 1000,
+  "unique_prompts": 1000,
+  "unique_completions": 1000,
+  "record_keys": {
+    "[\"enhanced_completion\", \"enhanced_prompt\"]": 1000
+  },
+  "completion_parsing_strict_reproduction": {
+    "parse_ok": 961,
+    "parse_fail": 39,
+    "top_level_list": 106,
+    "top_level_object": 855
+  },
+  "completion_parsing": {
+    "strict_after_fence_strip": 961,
+    "fenced": 517,
+    "jsonl_multi_object_recovered": 36,
+    "unparseable": 3,
+    "top_level_types": {
+      "dict": 855,
+      "list": 142
+    }
+  },
+  "schema_variations": {
+    "distinct_top_level_schemas": 703,
+    "most_common": [
+      [
+        "[\"company_existence_verified\", \"evidence_spans\", \"recruiter_authorization_verified\", \"recruiter_identity_verified\", \"risk_categories\", \"scenario_id\", \"source_origins\", \"synthetic_provenance_flag\", \"vacancy_existence_verified\"]",
+        22
+      ],
+      [
+        "[\"company_existence\", \"evidence_spans\", \"recruiter_authorization\", \"recruiter_identity\", \"risk_categories\", \"source_origins\", \"synthetic_provenance\", \"vacancy_existence\"]",
+        20
+      ],
+      [
+        "[\"company_existence_verified\", \"evidence_spans\", \"recruiter_authorization_verified\", \"recruiter_identity_verified\", \"risk_categories\", \"source_origins\", \"synthetic_provenance_flag\", \"vacancy_existence_verified\"]",
+        14
+      ],
+      [
+        "[\"analysis\", \"metadata\", \"scenario_id\"]",
+        12
+      ],
+      [
+        "[\"analysis\", \"final_assessment\", \"scenario_id\"]",
+        10
+      ]
+    ]
+  },
+  "label_sets_found": 1330,
+  "label_mapping_classes": {
+    "exact": 2752,
+    "hedged_negative_to_unresolved": 86,
+    "boolean_true": 1254,
+    "boolean_false_not_established": 929,
+    "unmappable": 246,
+    "hedged_positive_to_unresolved": 32,
+    "missing_dimension": 15,
+    "null_to_unresolved": 6
+  },
+  "audit_categories_rows": {
+    "categorical_fraud_conclusion_in_completion": 48,
+    "completion_unparseable": 3,
+    "counterfactual_not_reconstructable": 301,
+    "counterfactual_rebuilt_from_completion_evidence": 301,
+    "evidence_spans_absent_from_input": 652,
+    "explicit_expected_assessment_in_input": 228,
+    "in_prompt_counterfactual_pair": 60,
+    "incomplete_counterfactual_labels": 1,
+    "missing_evidence_treated_as_fraud": 24,
+    "multi_variable_counterfactual_change": 60,
+    "no_label_set_found": 28,
+    "possible_real_employer_named": 60,
+    "prompt_is_structured_record": 254,
+    "prompt_not_clearly_english": 27,
+    "scenario_generation_or_label_generation_instruction": 225,
+    "synthetic_provenance_false": 82,
+    "synthetic_provenance_missing": 273,
+    "target_leakage_embedded_labels": 166,
+    "unsupported_identity_verification": 724,
+    "vacancy_or_company_justified_by_recruiter_evidence": 219,
+    "verdict_framing_in_input": 109
+  },
+  "near_duplicate_prompt_pairs_jaccard_ge_0_85": 1,
+  "exact_duplicate_prompts": 0,
+  "frozen_benchmark_overlap": {
+    "source_prompts_overlapping": 0,
+    "derived_examples_overlapping": 0
+  },
+  "cross_row_counterfactual_pairs": {
+    "complete": 89,
+    "incomplete": 15
+  },
+  "canonical_counterfactual_pairs": {
+    "both_variations_kept": 2,
+    "one_variation_kept": 122
+  },
+  "language": {
+    "prompts": {
+      "english": 973,
+      "uncertain": 27
+    },
+    "completions": {
+      "english": 864,
+      "uncertain": 136
+    }
+  },
+  "canonical": {
+    "examples": 197,
+    "source_rows_contributing": 195,
+    "rows_with_no_example": 805,
+    "rejection_reasons_overlapping": {
+      "residual_leakage": 216,
+      "overall_risk": 309,
+      "unsupported_recruiter_authorization_supported_no_affirmative_verification": 184,
+      "unsupported_vacancy_existence_supported_cross_dimension": 198,
+      "unsupported_recruiter_authorization_supported_cross_dimension": 215,
+      "unsupported_company_existence_supported_no_affirmative_verification": 229,
+      "unsupported_recruiter_identity_supported_no_affirmative_verification": 197,
+      "derived_high_risk_without_grounded_mechanism": 80,
+      "unsupported_company_existence_contradicted": 4,
+      "unsupported_recruiter_authorization_contradicted": 44,
+      "possible_real_employer_named": 47,
+      "no_label_set": 31,
+      "no_major_indicators_contradicted_by_input_mechanism": 172,
+      "unsupported_company_existence_supported_cross_dimension": 204,
+      "unsupported_vacancy_existence_supported_no_affirmative_verification": 218,
+      "unsupported_company_existence_supported": 94,
+      "unsupported_vacancy_existence_supported": 71,
+      "unsupported_recruiter_identity_supported": 66,
+      "unsupported_recruiter_authorization_supported": 58,
+      "no_major_indicators_inconsistent_with_failed_check": 40,
+      "too_little_observable_content_after_cleaning": 108,
+      "unsupported_recruiter_identity_supported_cross_dimension": 126,
+      "unmappable_or_missing_label": 181,
+      "unsupported_vacancy_existence_contradicted": 14,
+      "unsupported_vacancy_existence_conflicting": 3,
+      "unsupported_recruiter_identity_contradicted": 26,
+      "variation_not_standalone": 14,
+      "high_risk_without_grounded_span": 27,
+      "unsupported_recruiter_authorization_conflicting": 3
+    },
+    "rejected_example_or_row_entries": 1164,
+    "unique_rows_with_any_rejection": 926,
+    "risk_distribution": {
+      "high_risk_indicator": 190,
+      "no_major_indicators": 6,
+      "review_required": 1
+    },
+    "dimension_distribution": {
+      "company_existence": {
+        "unresolved": 141,
+        "supported": 49,
+        "contradicted": 7
+      },
+      "vacancy_existence": {
+        "unresolved": 172,
+        "contradicted": 11,
+        "conflicting": 3,
+        "supported": 11
+      },
+      "recruiter_identity": {
+        "unresolved": 184,
+        "contradicted": 9,
+        "supported": 3,
+        "conflicting": 1
+      },
+      "recruiter_authorization": {
+        "unresolved": 112,
+        "contradicted": 82,
+        "supported": 3
+      }
+    },
+    "scenario_families": 187,
+    "by_input_mode": {
+      "prompt_case": 69,
+      "rebuilt_from_completion_evidence": 110,
+      "prompt_variation_split": 18
+    },
+    "by_risk_source": {
+      "derived_from_risk_tags": 90,
+      "explicit_field": 105,
+      "derived:no_tags_all_dimensions_supported": 2
+    }
+  },
+  "sft_minimum_rows": 1000,
+  "shortfall": 803
+}
