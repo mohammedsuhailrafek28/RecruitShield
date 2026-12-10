@@ -1,0 +1,456 @@
+{
+  "note": "Designed fictional scenarios; a regression/sanity suite for the deterministic engine, not an independent benchmark.",
+  "cases": 16,
+  "cases_passed": 16,
+  "pairs": 8,
+  "pairs_fully_consistent": 8,
+  "results": [
+    {
+      "case_id": "cf-fee-01-base",
+      "scenario_id": "cf-fee-01",
+      "family": "fee_request",
+      "role": "base",
+      "change": "recruiter adds a refundable deposit request",
+      "risk": "no_major_indicators_observed",
+      "expected_risk": [
+        "no_major_indicators_observed"
+      ],
+      "dims": {
+        "company_existence": "supported",
+        "vacancy_existence": "supported",
+        "recruiter_identity": "weakly_supported",
+        "recruiter_authorization": "weakly_supported"
+      },
+      "origins": {
+        "company_existence": 2,
+        "vacancy_existence": 2,
+        "recruiter_identity": 2,
+        "recruiter_authorization": 1
+      },
+      "checks": {
+        "risk": true,
+        "dim:recruiter_authorization": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "cf-fee-01-counterfactual",
+      "scenario_id": "cf-fee-01",
+      "family": "fee_request",
+      "role": "counterfactual",
+      "change": "recruiter adds a refundable deposit request",
+      "risk": "high_risk_indicators",
+      "expected_risk": [
+        "high_risk_indicators"
+      ],
+      "dims": {
+        "company_existence": "supported",
+        "vacancy_existence": "supported",
+        "recruiter_identity": "weakly_supported",
+        "recruiter_authorization": "conflicting"
+      },
+      "origins": {
+        "company_existence": 2,
+        "vacancy_existence": 2,
+        "recruiter_identity": 2,
+        "recruiter_authorization": 1
+      },
+      "checks": {
+        "risk": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "cf-imp-01-base",
+      "scenario_id": "cf-imp-01",
+      "family": "recruiter_impersonation",
+      "role": "base",
+      "change": "recruiter email moves from company domain + HR confirmation to webmail without confirmation",
+      "risk": "no_major_indicators_observed",
+      "expected_risk": [
+        "no_major_indicators_observed"
+      ],
+      "dims": {
+        "company_existence": "supported",
+        "vacancy_existence": "supported",
+        "recruiter_identity": "weakly_supported",
+        "recruiter_authorization": "weakly_supported"
+      },
+      "origins": {
+        "company_existence": 2,
+        "vacancy_existence": 2,
+        "recruiter_identity": 2,
+        "recruiter_authorization": 1
+      },
+      "checks": {
+        "risk": true,
+        "dim:company_existence": true,
+        "dim:vacancy_existence": true,
+        "dim:recruiter_identity": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "cf-imp-01-counterfactual",
+      "scenario_id": "cf-imp-01",
+      "family": "recruiter_impersonation",
+      "role": "counterfactual",
+      "change": "recruiter email moves from company domain + HR confirmation to webmail without confirmation",
+      "risk": "review_required",
+      "expected_risk": [
+        "review_required"
+      ],
+      "dims": {
+        "company_existence": "supported",
+        "vacancy_existence": "supported",
+        "recruiter_identity": "weakly_contradicted",
+        "recruiter_authorization": "insufficient_evidence"
+      },
+      "origins": {
+        "company_existence": 2,
+        "vacancy_existence": 2,
+        "recruiter_identity": 0,
+        "recruiter_authorization": 0
+      },
+      "checks": {
+        "risk": true,
+        "dim:company_existence": true,
+        "dim:vacancy_existence": true,
+        "dim:recruiter_identity": true,
+        "dim:recruiter_authorization": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "cf-imp-02-base",
+      "scenario_id": "cf-imp-02",
+      "family": "recruiter_unverified",
+      "role": "base",
+      "change": "HR confirmation removed",
+      "risk": "no_major_indicators_observed",
+      "expected_risk": [
+        "no_major_indicators_observed"
+      ],
+      "dims": {
+        "company_existence": "supported",
+        "vacancy_existence": "supported",
+        "recruiter_identity": "weakly_supported",
+        "recruiter_authorization": "weakly_supported"
+      },
+      "origins": {
+        "company_existence": 2,
+        "vacancy_existence": 2,
+        "recruiter_identity": 2,
+        "recruiter_authorization": 1
+      },
+      "checks": {
+        "risk": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "cf-imp-02-counterfactual",
+      "scenario_id": "cf-imp-02",
+      "family": "recruiter_unverified",
+      "role": "counterfactual",
+      "change": "HR confirmation removed",
+      "risk": "insufficient_evidence",
+      "expected_risk": [
+        "insufficient_evidence"
+      ],
+      "dims": {
+        "company_existence": "supported",
+        "vacancy_existence": "supported",
+        "recruiter_identity": "insufficient_evidence",
+        "recruiter_authorization": "insufficient_evidence"
+      },
+      "origins": {
+        "company_existence": 2,
+        "vacancy_existence": 2,
+        "recruiter_identity": 0,
+        "recruiter_authorization": 0
+      },
+      "checks": {
+        "risk": true,
+        "dim:recruiter_identity": true,
+        "dim:recruiter_authorization": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "cf-syn-01-base",
+      "scenario_id": "cf-syn-01",
+      "family": "misleading_corroboration",
+      "role": "base",
+      "change": "five syndicated copies replaced by four independent sources",
+      "risk": "insufficient_evidence",
+      "expected_risk": [
+        "insufficient_evidence"
+      ],
+      "dims": {
+        "company_existence": "insufficient_evidence",
+        "vacancy_existence": "insufficient_evidence",
+        "recruiter_identity": "insufficient_evidence",
+        "recruiter_authorization": "insufficient_evidence"
+      },
+      "origins": {
+        "company_existence": 0,
+        "vacancy_existence": 1,
+        "recruiter_identity": 0,
+        "recruiter_authorization": 0
+      },
+      "checks": {
+        "risk": true,
+        "origins:vacancy_existence": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "cf-syn-01-counterfactual",
+      "scenario_id": "cf-syn-01",
+      "family": "misleading_corroboration",
+      "role": "counterfactual",
+      "change": "five syndicated copies replaced by four independent sources",
+      "risk": "insufficient_evidence",
+      "expected_risk": [
+        "insufficient_evidence"
+      ],
+      "dims": {
+        "company_existence": "insufficient_evidence",
+        "vacancy_existence": "supported",
+        "recruiter_identity": "insufficient_evidence",
+        "recruiter_authorization": "insufficient_evidence"
+      },
+      "origins": {
+        "company_existence": 0,
+        "vacancy_existence": 4,
+        "recruiter_identity": 0,
+        "recruiter_authorization": 0
+      },
+      "checks": {
+        "risk": true,
+        "dim:vacancy_existence": true,
+        "origins:vacancy_existence": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "cf-con-01-base",
+      "scenario_id": "cf-con-01",
+      "family": "contradictory_evidence",
+      "role": "base",
+      "change": "official careers page reports the posting as closed",
+      "risk": "insufficient_evidence",
+      "expected_risk": [
+        "insufficient_evidence"
+      ],
+      "dims": {
+        "company_existence": "supported",
+        "vacancy_existence": "weakly_supported",
+        "recruiter_identity": "insufficient_evidence",
+        "recruiter_authorization": "insufficient_evidence"
+      },
+      "origins": {
+        "company_existence": 2,
+        "vacancy_existence": 1,
+        "recruiter_identity": 0,
+        "recruiter_authorization": 0
+      },
+      "checks": {
+        "risk": true,
+        "dim:vacancy_existence": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "cf-con-01-counterfactual",
+      "scenario_id": "cf-con-01",
+      "family": "contradictory_evidence",
+      "role": "counterfactual",
+      "change": "official careers page reports the posting as closed",
+      "risk": "review_required",
+      "expected_risk": [
+        "review_required"
+      ],
+      "dims": {
+        "company_existence": "supported",
+        "vacancy_existence": "conflicting",
+        "recruiter_identity": "insufficient_evidence",
+        "recruiter_authorization": "insufficient_evidence"
+      },
+      "origins": {
+        "company_existence": 2,
+        "vacancy_existence": 1,
+        "recruiter_identity": 0,
+        "recruiter_authorization": 0
+      },
+      "checks": {
+        "risk": true,
+        "dim:vacancy_existence": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "cf-hard-01-base",
+      "scenario_id": "cf-hard-01",
+      "family": "hard_negative",
+      "role": "base",
+      "change": "negated fee statement becomes an actual fee request",
+      "risk": "no_major_indicators_observed",
+      "expected_risk": [
+        "no_major_indicators_observed"
+      ],
+      "dims": {
+        "company_existence": "supported",
+        "vacancy_existence": "supported",
+        "recruiter_identity": "weakly_supported",
+        "recruiter_authorization": "weakly_supported"
+      },
+      "origins": {
+        "company_existence": 2,
+        "vacancy_existence": 2,
+        "recruiter_identity": 2,
+        "recruiter_authorization": 1
+      },
+      "checks": {
+        "risk": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "cf-hard-01-counterfactual",
+      "scenario_id": "cf-hard-01",
+      "family": "hard_negative",
+      "role": "counterfactual",
+      "change": "negated fee statement becomes an actual fee request",
+      "risk": "high_risk_indicators",
+      "expected_risk": [
+        "high_risk_indicators"
+      ],
+      "dims": {
+        "company_existence": "supported",
+        "vacancy_existence": "supported",
+        "recruiter_identity": "weakly_supported",
+        "recruiter_authorization": "conflicting"
+      },
+      "origins": {
+        "company_existence": 2,
+        "vacancy_existence": 2,
+        "recruiter_identity": 2,
+        "recruiter_authorization": 1
+      },
+      "checks": {
+        "risk": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "cf-sal-01-base",
+      "scenario_id": "cf-sal-01",
+      "family": "salary_context",
+      "role": "base",
+      "change": "offered salary raised far above comparable references",
+      "risk": "no_major_indicators_observed",
+      "expected_risk": [
+        "no_major_indicators_observed"
+      ],
+      "dims": {
+        "company_existence": "supported",
+        "vacancy_existence": "supported",
+        "recruiter_identity": "weakly_supported",
+        "recruiter_authorization": "weakly_supported"
+      },
+      "origins": {
+        "company_existence": 2,
+        "vacancy_existence": 2,
+        "recruiter_identity": 2,
+        "recruiter_authorization": 1
+      },
+      "checks": {
+        "risk": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "cf-sal-01-counterfactual",
+      "scenario_id": "cf-sal-01",
+      "family": "salary_context",
+      "role": "counterfactual",
+      "change": "offered salary raised far above comparable references",
+      "risk": "no_major_indicators_observed",
+      "expected_risk": [
+        "no_major_indicators_observed"
+      ],
+      "dims": {
+        "company_existence": "supported",
+        "vacancy_existence": "supported",
+        "recruiter_identity": "weakly_supported",
+        "recruiter_authorization": "weakly_supported"
+      },
+      "origins": {
+        "company_existence": 2,
+        "vacancy_existence": 2,
+        "recruiter_identity": 2,
+        "recruiter_authorization": 1
+      },
+      "checks": {
+        "risk": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "cf-mis-01-base",
+      "scenario_id": "cf-mis-01",
+      "family": "missing_evidence",
+      "role": "base",
+      "change": "all corroborating evidence removed",
+      "risk": "no_major_indicators_observed",
+      "expected_risk": [
+        "no_major_indicators_observed"
+      ],
+      "dims": {
+        "company_existence": "supported",
+        "vacancy_existence": "supported",
+        "recruiter_identity": "weakly_supported",
+        "recruiter_authorization": "weakly_supported"
+      },
+      "origins": {
+        "company_existence": 2,
+        "vacancy_existence": 2,
+        "recruiter_identity": 2,
+        "recruiter_authorization": 1
+      },
+      "checks": {
+        "risk": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "cf-mis-01-counterfactual",
+      "scenario_id": "cf-mis-01",
+      "family": "missing_evidence",
+      "role": "counterfactual",
+      "change": "all corroborating evidence removed",
+      "risk": "insufficient_evidence",
+      "expected_risk": [
+        "insufficient_evidence"
+      ],
+      "dims": {
+        "company_existence": "insufficient_evidence",
+        "vacancy_existence": "insufficient_evidence",
+        "recruiter_identity": "insufficient_evidence",
+        "recruiter_authorization": "insufficient_evidence"
+      },
+      "origins": {
+        "company_existence": 0,
+        "vacancy_existence": 0,
+        "recruiter_identity": 0,
+        "recruiter_authorization": 0
+      },
+      "checks": {
+        "risk": true
+      },
+      "passed": true
+    }
+  ]
+}

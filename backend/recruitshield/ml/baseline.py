@@ -48,16 +48,13 @@ def predict(job_text: str) -> ModelOutput:
         return ModelOutput(inference_mode="baseline_ml", available=True, detail="No job text supplied to score.")
     import pandas as pd
 
-    row: dict[str, Any] = {c: "" for c in card.get("text_fields", ["text"])}
-    row.update({"title": "", "description": job_text, "company_profile": "", "requirements": "", "benefits": ""})
-    for c in card.get("binary_fields", []):
-        row[c] = 0
+    row: dict[str, Any] = {"text": job_text}
     score = float(model.predict_proba(pd.DataFrame([row]))[0, 1])
     thr = float(card.get("threshold", 0.5))
     return ModelOutput(
         inference_mode="baseline_ml", available=True, label="fraud_like" if score >= thr else "not_fraud_like",
         score=round(score, 4), detail=f"{card.get('name')} trained on {card.get('dataset')} ({card.get('dataset_sha256', '')[:12]}…), threshold {thr:.3f} chosen on validation.",
         warnings=["Trained on EMSCAD job ads (2012-2014); not validated on Indian postings or recruiter messages.",
-                  "Metadata fields are unknown at inference time and set to defaults, which shifts the input distribution.",
+                  "Trained on concatenated title/profile/description/requirements/benefits; pasted text is a single field, which shifts the input distribution.",
                   "Shown for research comparison only; not used to decide the risk category."],
     )
