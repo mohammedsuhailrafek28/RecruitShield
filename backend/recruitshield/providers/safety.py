@@ -37,6 +37,7 @@ MAX_REDIRECTS = 5
 MAX_BYTES = 1_500_000
 
 Resolver = Callable[[str], list[str]]
+_NUMERIC_HOST = re.compile(r"^(?:(?:0x[0-9a-f]+|\d+)\.?)+$", re.I)
 
 
 class UnsafeTarget(ValueError):
@@ -73,7 +74,9 @@ def validate_url(url: str) -> httpx.URL:
         literal = ipaddress.ip_address(host.strip("[]"))
     except ValueError:
         literal = None
-    if literal is not None:
+    if literal is not None or _NUMERIC_HOST.match(host):
+        # Also catches legacy shorthand/hex forms (127.1, 169.254, 0x7f.1) that ip_address() rejects
+        # but the OS resolver silently turns into IP addresses.
         raise UnsafeTarget("IP-literal hosts are not allowed; use a domain name")
     if host in BLOCKED_NAMES or host.endswith(BLOCKED_SUFFIXES) or "." not in host:
         raise UnsafeTarget(f"host '{host}' is internal-only")

@@ -82,8 +82,8 @@ def registrable_domain(host_or_url: str | None) -> str | None:
     if s.startswith("www."):
         s = s[4:]
     labels = [p for p in s.split(".") if p]
-    if len(labels) < 2:
-        return None
+    if len(labels) < 2 or all(lbl.isdigit() or lbl.startswith("0x") for lbl in labels) or ":" in s:
+        return None  # IP literals and single-label hosts are not registrable domains
     two_level = {"co.in", "co.uk", "com.au", "co.jp", "com.sg", "org.in", "net.in", "ac.in", "gov.in", "com.br", "co.za"}
     if len(labels) >= 3 and ".".join(labels[-2:]) in two_level:
         return ".".join(labels[-3:])

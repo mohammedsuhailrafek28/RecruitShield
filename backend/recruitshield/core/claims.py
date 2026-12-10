@@ -169,7 +169,9 @@ def extract_claims(req: InvestigationRequest) -> list[Claim]:
             if company:
                 break
     add("company_name", company, Dimension.COMPANY, company_src, msg if company_src == SourceType.RECRUITER_MESSAGE else job)
-    add("company_domain", registrable_domain(req.company_domain) if req.company_domain else None, Dimension.COMPANY, SourceType.USER_SUBMISSION)
+    # Keep IP literals / single-label hosts verbatim so the retrieval safety policy rejects them visibly.
+    raw_host = (req.company_domain or "").strip().lower().split("//")[-1].split("/")[0].split(":")[0] if req.company_domain else None
+    add("company_domain", (registrable_domain(req.company_domain) or raw_host) if req.company_domain else None, Dimension.COMPANY, SourceType.USER_SUBMISSION)
     add("vacancy_title", req.vacancy_title, Dimension.VACANCY, SourceType.USER_SUBMISSION, job)
     add("vacancy_location", req.vacancy_location, Dimension.VACANCY, SourceType.USER_SUBMISSION, job)
     add("job_url", req.job_url, Dimension.VACANCY, SourceType.USER_SUBMISSION)

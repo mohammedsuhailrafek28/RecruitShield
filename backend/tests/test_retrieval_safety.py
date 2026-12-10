@@ -26,7 +26,8 @@ def mk(handler, resolver=lambda h: [PUBLIC], pin=True, **kw):
     "file:///etc/passwd", "ftp://example.com/x", "gopher://example.com", "http://user:pw@example.com/",
     "http://127.0.0.1/", "http://[::1]/", "http://10.0.0.5/", "http://169.254.169.254/latest/meta-data/",
     "http://localhost/", "http://localhost.:80/", "https://db.internal/", "https://printer.local/", "http://0x7f000001/",
-    "http://2130706433/", "https://example.com:8443/", "https://example.com:22/",
+    "http://2130706433/", "https://example.com:8443/", "https://example.com:22/", "http://127.1/", "http://169.254/", "http://0x7f.1/",
+    "http://10.1/",
 ])
 def test_unsafe_urls_rejected(url):
     with pytest.raises(UnsafeTarget):
@@ -154,3 +155,18 @@ def test_missing_vacancy_on_careers_page_stays_unresolved_end_to_end():
                             resolver=lambda h: [PUBLIC])
     vac = next(d for d in inv.identity if d.dimension.value == "vacancy_existence")
     assert vac.status == "insufficient_evidence" and vac.contradiction_weight == 0
+
+
+def test_claimed_ip_domain_kept_verbatim_and_blocked():
+    from recruitshield.core.claims import extract_claims as ec
+    for host in ("127.0.0.1", "169.254.169.254", "localhost"):
+        claims = {c.kind: c.value for c in ec(InvestigationRequest(company_domain=host))}
+        assert claims["company_domain"] == host
+        out = OfficialWebsiteProvider().run(_ctx_for(host))
+        assert out.run.status == ProviderStatus.ACCESS_RESTRICTED
+
+
+def _ctx_for(host):
+    req = InvestigationRequest(company_name="Probe", company_domain=host, live_providers=True)
+    return InvestigationContext(request=req, claims=extract_claims(req), client=httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, text="x"))),
+                                resolver=lambda h: ["127.0.0.1"], pin_connections=True)
