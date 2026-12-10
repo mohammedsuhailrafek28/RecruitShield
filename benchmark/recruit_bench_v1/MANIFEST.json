@@ -1,0 +1,16 @@
+{
+  "version": "recruit-bench-v1",
+  "cases": 132,
+  "categories": {
+    "recruiter_impersonation": 24,
+    "copied_source": 24,
+    "counterfactual": 24,
+    "hard_negative": 20,
+    "missing_evidence": 10,
+    "conflicting_evidence": 10,
+    "unseen_mechanism": 20
+  },
+  "sha256": "9350485702541d0f078ebe488e75fc31bb038c2edd1830241cb2b0196620641b",
+  "frozen_at": "2026-12-10T19:21:11+00:00",
+  "policy": "Frozen before any engine or model was evaluated on it. Do not edit; publish fixes as v2. Never use for training."
+}
