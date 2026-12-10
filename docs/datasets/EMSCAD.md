@@ -7,7 +7,7 @@ Aegean. Emails, phone numbers and URLs are masked as `#(EMAIL|PHONE|URL)_Keyed_S
 Reference: Vidros, Kolias, Kambourakis, Akoglu, *Automatic Detection of Online Recruitment Frauds:
 Characteristics, Methods, and a Public Dataset*, Future Internet 9(1):6, 2017.
 
-## Acquisition status — BLOCKED in the build environment (2026-12-10)
+## Acquisition status — ACQUIRED 2026-12-11 (see docs/status/PHASE2_STATUS.md). History of the earlier block:
 | Source | Result |
 |---|---|
 | http://emscad.samos.aegean.gr/ (original) | Blocked by the build environment's network allow-list (both cloud workspace and linked-computer shell). Page content retrieved via a web reader: describes the dataset but lists no direct download link or licence text. |

@@ -77,10 +77,15 @@ Copy `.env.example` and set variables in your shell. Nothing is required for loc
 | `RECRUITSHIELD_ADAPTION_MODE=mock` | Shows the clearly labelled **offline mock** channel (tests/UI only) |
 | `RECRUITSHIELD_ALLOW_PAID_ADAPTION_JOBS=1` | Required (together with an explicit argument) before any paid AutoScientist run |
 
+## Phase 2 results
+
+See `docs/status/PHASE2_STATUS.md` (EMSCAD baselines + leakage diagnostic, RECRUIT-BENCH v1, live provider
+validation, security tests, model-integration status). One-click Windows validation:
+`scripts\windows-validate.cmd` (logs to `reports\windows\`).
+
 ## EMSCAD baseline
 
-The dataset could not be downloaded from this build environment (network allow-list). Download it
-yourself (see `docs/datasets/EMSCAD.md`), then:
+The registered copy is described in `data/raw/MANIFEST.json`. To reproduce from a fresh download:
 
 ```bash
 python -m recruitshield_ml.emscad.data path/to/fake_job_postings.csv --source-url "<where you got it>" --license-note "<terms shown there>"
@@ -95,10 +100,15 @@ served baseline in `models/baseline/`. Without the dataset, `run_all` exits with
 ```bash
 set ADAPTION_API_KEY=...        # PowerShell: $env:ADAPTION_API_KEY="..."
 python -m recruitshield_ml.adaption_data.fetch --dataset-id <ID>
-python -m recruitshield_ml.adaption_data.validate data/adaption/recruitment_fraud_assessment.jsonl
+python -m recruitshield_ml.adaption_data.audit data/adaption/recruitment_fraud_assessment.jsonl   # writes data/adaption/validated/
+python -m recruitshield_ml.adaption_data.estimate --dataset-id <ID>                             # free augmentation quote
 ```
 
 No paid Adaption job is ever started by this code without explicit authorization.
+
+## RECRUIT-BENCH v1
+
+`python -m recruitshield_ml.bench.evaluate --label <system>` — refuses to run if the frozen hash changes.
 
 ## Research integrity
 

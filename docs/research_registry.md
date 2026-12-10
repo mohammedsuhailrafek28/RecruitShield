@@ -19,16 +19,19 @@ publication before they are cited in any submission.
 
 | ID | Question | Data | Status | Result |
 |---|---|---|---|---|
-| E01 | How strong are classical text baselines on EMSCAD under leakage-resistant grouped splits? | EMSCAD | **Blocked** — dataset not acquirable from build environment | none |
-| E02 | Does near-duplicate/company grouping change baseline scores versus naive random splits? | EMSCAD | Planned after E01 | none |
+| E01 | How strong are classical text baselines on EMSCAD under leakage-resistant grouped splits? | EMSCAD (sha256 59253295…) | Done | Test PR-AUC 0.680 (A, LogReg) / 0.654 (B, SVM, validation-selected) |
+| E02 | Does near-duplicate/company grouping change baseline scores versus naive random splits? | EMSCAD | Done | Random split inflates test PR-AUC by +0.270 and F1 by +0.232; 2,194/2,682 random-test rows have a group mate in train |
+| E04 | Does the rules engine satisfy duplication invariance, identity separation and abstention on a frozen, separately authored benchmark? | RECRUIT-BENCH v1 (synthetic) | Done | 110/132 cases; 24/24 identity separation; 10/10 abstention; 0/20 unseen mechanisms |
+| E05 | Do provider heuristics hold on real public sites? | Live captures (Discord, GitLab, Airbnb) | Done (replayed) | 3 heuristic flaws found; 2 fixed, 1 documented |
 | E03 | Does an Adaption-trained model trained on counterfactual pairs respect identity decomposition better than the baseline? | Adaption synthetic set + independent evaluation | Blocked on dataset generation and training authorization | none |
 
 ## Datasets
 
 | Dataset | Use | Provenance | Status |
 |---|---|---|---|
-| EMSCAD | Real-world baseline + independent evaluation | University of the Aegean; Vidros et al., Future Internet 9(1):6, 2017 (17,880 ads, 866 fraudulent) | Not acquired (see `datasets/EMSCAD.md`) |
-| Adaption `recruitment_fraud_assessment` | Synthetic training data (1,000 requested) | Adaption Adaptive Data, fictional entities | Generating |
+| EMSCAD | Real-world baseline + independent evaluation | University of the Aegean; Vidros et al., Future Internet 9(1):6, 2017; Kaggle re-distribution (CC0) | Acquired, audited (17,880 / 866) |
+| Adaption `recruitment_fraud_assessment` | Synthetic training data (1,000 rows) | Adaption Adaptive Data, fictional entities | Generated (ID f799cb80…); export not yet audited |
+| RECRUIT-BENCH v1 | Independent synthetic evaluation, never for training | Authored in this repo, fictional, frozen | 132 cases |
 | RecruitShield counterfactual suite | Regression check / data template | Authored in this repo, fictional | 16 cases |
 
 ## Related work
