@@ -1,0 +1,290 @@
+{
+  "phase2c_audit_on_v2": {
+    "examples": 1600,
+    "rows_with_no_example": 0
+  },
+  "rejection_reasons": {},
+  "distribution": {
+    "retained": 1600,
+    "rejected": 0,
+    "proposed": 1600,
+    "risk_distribution": {
+      "unresolved": 320,
+      "review_required": 400,
+      "high_risk_indicator": 480,
+      "no_major_indicators": 400
+    },
+    "risk_share": {
+      "unresolved": 0.2,
+      "review_required": 0.25,
+      "high_risk_indicator": 0.3,
+      "no_major_indicators": 0.25
+    },
+    "dimension_distribution": {
+      "company_existence": {
+        "unresolved": 475,
+        "contradicted": 142,
+        "conflicting": 164,
+        "supported": 819
+      },
+      "vacancy_existence": {
+        "unresolved": 638,
+        "contradicted": 65,
+        "supported": 694,
+        "conflicting": 203
+      },
+      "recruiter_identity": {
+        "unresolved": 641,
+        "supported": 607,
+        "contradicted": 193,
+        "conflicting": 159
+      },
+      "recruiter_authorization": {
+        "unresolved": 967,
+        "contradicted": 162,
+        "supported": 468,
+        "conflicting": 3
+      }
+    },
+    "rules": {
+      "R4_insufficient_observable_evidence": 320,
+      "R2_failed_or_conflicting_check_without_request": 400,
+      "R1_candidate_directed_payment_or_credential_request": 480,
+      "R3_company_vacancy_identity_supported_no_request": 400
+    },
+    "formats": {
+      "message_and_checks": 554,
+      "narrative": 534,
+      "case_notes": 512
+    },
+    "stages": {
+      "posting": 313,
+      "offer": 325,
+      "interview_scheduling": 318,
+      "onboarding": 321,
+      "first_contact": 323
+    },
+    "countries": {
+      "Philippines": 139,
+      "Kenya": 120,
+      "Brazil": 122,
+      "Germany": 148,
+      "Nigeria": 133,
+      "Canada": 126,
+      "India": 144,
+      "United States": 132,
+      "United Arab Emirates": 124,
+      "Poland": 130,
+      "United Kingdom": 158,
+      "Singapore": 124
+    },
+    "distinct_role_titles": 426,
+    "families": 1360,
+    "max_rows_per_family": 2,
+    "hard_negatives_no_major_or_unresolved_with_lawful_request": 295,
+    "hidden_fraud_not_labelled_high_risk": 172,
+    "hidden_legit_not_labelled_no_major": 575,
+    "irrelevant_variable_association_cramers_v": {
+      "stage": {
+        "v": 0.048,
+        "null_p95": 0.071,
+        "p_value": 0.655
+      },
+      "channel": {
+        "v": 0.058,
+        "null_p95": 0.063,
+        "p_value": 0.155
+      },
+      "format": {
+        "v": 0.058,
+        "null_p95": 0.068,
+        "p_value": 0.16
+      },
+      "salary": {
+        "v": 0.087,
+        "null_p95": 0.078,
+        "p_value": 0.01
+      },
+      "writing": {
+        "v": 0.04,
+        "null_p95": 0.074,
+        "p_value": 0.525
+      },
+      "company_profile": {
+        "v": 0.054,
+        "null_p95": 0.073,
+        "p_value": 0.26
+      },
+      "hiring_speed": {
+        "v": 0.055,
+        "null_p95": 0.07,
+        "p_value": 0.25
+      },
+      "communication": {
+        "v": 0.046,
+        "null_p95": 0.066,
+        "p_value": 0.465
+      },
+      "sources": {
+        "v": 0.05,
+        "null_p95": 0.074,
+        "p_value": 0.345
+      },
+      "country": {
+        "v": 0.111,
+        "null_p95": 0.104,
+        "p_value": 0.005
+      },
+      "n_neutral_details": {
+        "v": 0.063,
+        "null_p95": 0.068,
+        "p_value": 0.085
+      },
+      "hidden_truth.fraudulent (expected to associate)": {
+        "v": 0.769,
+        "null_p95": 0.084,
+        "p_value": 0.0
+      },
+      "_note": "computed on one row per family (n=1360); with 12 tests, at least one p<0.05 is expected by chance about 46% of the time (1 - 0.95**12); Bonferroni threshold 0.0042"
+    },
+    "template_similarity_masked_jaccard": {
+      "median_best_match": 0.242,
+      "p95_best_match": 0.313,
+      "max": 0.431,
+      "pairs_ge_0_8": 0
+    },
+    "distinct_masked_sentences": 675,
+    "shortcut_probe": {
+      "majority_macro_f1": 0.115,
+      "irrelevant_text_only_macro_f1": 0.263,
+      "PERMUTED_LABELS_irrelevant_text (chance reference)_macro_f1": 0.244,
+      "length_and_format_only_macro_f1": 0.398
+    },
+    "label_correlated_tokens": [
+      {
+        "token": "registration",
+        "rows": 100,
+        "class": "high_risk_indicator",
+        "purity": 1.0
+      },
+      {
+        "token": "card",
+        "rows": 96,
+        "class": "high_risk_indicator",
+        "purity": 1.0
+      },
+      {
+        "token": "fee",
+        "rows": 87,
+        "class": "high_risk_indicator",
+        "purity": 1.0
+      },
+      {
+        "token": "their",
+        "rows": 70,
+        "class": "high_risk_indicator",
+        "purity": 1.0
+      },
+      {
+        "token": "so",
+        "rows": 63,
+        "class": "high_risk_indicator",
+        "purity": 1.0
+      },
+      {
+        "token": "id",
+        "rows": 57,
+        "class": "high_risk_indicator",
+        "purity": 1.0
+      },
+      {
+        "token": "joining",
+        "rows": 47,
+        "class": "high_risk_indicator",
+        "purity": 1.0
+      },
+      {
+        "token": "scans",
+        "rows": 45,
+        "class": "high_risk_indicator",
+        "purity": 1.0
+      },
+      {
+        "token": "passport",
+        "rows": 45,
+        "class": "high_risk_indicator",
+        "purity": 1.0
+      },
+      {
+        "token": "training",
+        "rows": 41,
+        "class": "high_risk_indicator",
+        "purity": 1.0
+      },
+      {
+        "token": "access",
+        "rows": 41,
+        "class": "high_risk_indicator",
+        "purity": 1.0
+      }
+    ]
+  },
+  "counterfactuals": {
+    "pairs_proposed": 240,
+    "pairs_valid": 240,
+    "valid_assessment_changed": 162,
+    "valid_assessment_preserved": 78,
+    "changed_variable_distribution": {
+      "company_policy": 15,
+      "context.salary": 9,
+      "company": 31,
+      "recruiter_identity": 17,
+      "sources": 11,
+      "context.hiring_speed": 12,
+      "authorization": 33,
+      "communication": 10,
+      "context.company_profile": 16,
+      "financial": 17,
+      "context.writing": 11,
+      "vacancy": 34,
+      "credential": 24
+    },
+    "problems": {}
+  },
+  "gates": {
+    "G01_at_least_1000_usable": {
+      "value": 1600,
+      "pass": true,
+      "target": 1600
+    },
+    "G02_each_class_at_least_15pct": {
+      "value": {
+        "unresolved": 0.2,
+        "review_required": 0.25,
+        "high_risk_indicator": 0.3,
+        "no_major_indicators": 0.25
+      },
+      "pass": true
+    },
+    "G03_canonical_schema": {
+      "pass": true
+    },
+    "G04_no_detected_leakage": {
+      "pass": true
+    },
+    "G05_quotes_grounded": {
+      "pass": true
+    },
+    "G06_valid_counterfactual_pairs": {
+      "value": 240,
+      "pass": true
+    },
+    "G07_no_benchmark_overlap": {
+      "pass": true
+    }
+  },
+  "outputs_sha256": {
+    "dataset_v2_train.jsonl": "068fb7bc8694d042e77367ea594cc2004ea3a0c4c957e4d6e221cb273e738e3c",
+    "dataset_v2_full.jsonl": "ccd38d4211382f6a94534705f1a8834aa5d5f40c11e585f032d45ad3a0b775e5"
+  }
+}

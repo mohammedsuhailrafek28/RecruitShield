@@ -1,0 +1,4432 @@
+{
+ "summary": {
+  "pairs_proposed": 240,
+  "pairs_valid": 240,
+  "valid_assessment_changed": 162,
+  "valid_assessment_preserved": 78,
+  "changed_variable_distribution": {
+   "company_policy": 15,
+   "context.salary": 9,
+   "company": 31,
+   "recruiter_identity": 17,
+   "sources": 11,
+   "context.hiring_speed": 12,
+   "authorization": 33,
+   "communication": 10,
+   "context.company_profile": 16,
+   "financial": 17,
+   "context.writing": 11,
+   "vacancy": 34,
+   "credential": 24
+  },
+  "problems": {}
+ },
+ "pairs": [
+  {
+   "family_id": "rsv2-00001",
+   "changed": [
+    "company_policy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company_policy"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00002",
+   "changed": [
+    "salary"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.salary"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00003",
+   "changed": [
+    "company"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "company_existence": [
+     "unresolved",
+     "contradicted"
+    ],
+    "risk_category": [
+     "unresolved",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00004",
+   "changed": [
+    "company"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "company_existence": [
+     "unresolved",
+     "contradicted"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00005",
+   "changed": [
+    "recruiter_identity"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "recruiter_identity"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_identity": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00006",
+   "changed": [
+    "sources"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "sources"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 0,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00007",
+   "changed": [
+    "hiring_speed"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.hiring_speed"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00008",
+   "changed": [
+    "authorization"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "authorization"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_authorization": [
+     "unresolved",
+     "contradicted"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00010",
+   "changed": [
+    "communication"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "communication"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00012",
+   "changed": [
+    "hiring_speed"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.hiring_speed"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00013",
+   "changed": [
+    "company_profile"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.company_profile"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00014",
+   "changed": [
+    "financial"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "financial"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "high_risk_indicator",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00015",
+   "changed": [
+    "company_profile"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.company_profile"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00016",
+   "changed": [
+    "writing"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.writing"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00017",
+   "changed": [
+    "communication"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "communication"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00018",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "supported",
+     "contradicted"
+    ],
+    "risk_category": [
+     "unresolved",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00019",
+   "changed": [
+    "recruiter_identity"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "recruiter_identity"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_identity": [
+     "contradicted",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00020",
+   "changed": [
+    "company_profile"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.company_profile"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00022",
+   "changed": [
+    "company"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "company_existence": [
+     "unresolved",
+     "contradicted"
+    ],
+    "risk_category": [
+     "unresolved",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00023",
+   "changed": [
+    "company"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "company_existence": [
+     "unresolved",
+     "conflicting"
+    ],
+    "risk_category": [
+     "unresolved",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00024",
+   "changed": [
+    "authorization"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "authorization"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "unresolved",
+     "supported"
+    ],
+    "recruiter_authorization": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00025",
+   "changed": [
+    "authorization"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "authorization"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "unresolved",
+     "supported"
+    ],
+    "recruiter_authorization": [
+     "contradicted",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00026",
+   "changed": [
+    "credential"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "credential"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "unresolved",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00027",
+   "changed": [
+    "financial"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "financial"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "high_risk_indicator",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00028",
+   "changed": [
+    "company_profile"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.company_profile"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00029",
+   "changed": [
+    "financial"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "financial"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "unresolved",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00030",
+   "changed": [
+    "financial"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "financial"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "review_required",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00031",
+   "changed": [
+    "writing"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.writing"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00032",
+   "changed": [
+    "communication"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "communication"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00033",
+   "changed": [
+    "credential"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "credential"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "review_required",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00034",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00035",
+   "changed": [
+    "credential"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "credential"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "no_major_indicators",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00036",
+   "changed": [
+    "company"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "company_existence": [
+     "conflicting",
+     "contradicted"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00037",
+   "changed": [
+    "company"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "company_existence": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00038",
+   "changed": [
+    "recruiter_identity"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "recruiter_identity"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_identity": [
+     "unresolved",
+     "contradicted"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00039",
+   "changed": [
+    "recruiter_identity"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "recruiter_identity"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_identity": [
+     "unresolved",
+     "contradicted"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00040",
+   "changed": [
+    "hiring_speed"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.hiring_speed"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00041",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00042",
+   "changed": [
+    "hiring_speed"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.hiring_speed"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00043",
+   "changed": [
+    "recruiter_identity"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "recruiter_identity"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_identity": [
+     "unresolved",
+     "contradicted"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00044",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00045",
+   "changed": [
+    "company_profile"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.company_profile"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00046",
+   "changed": [
+    "company_policy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company_policy"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 0,
+   "label_change": {
+    "recruiter_authorization": [
+     "contradicted",
+     "unresolved"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00047",
+   "changed": [
+    "credential"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "credential"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "unresolved",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00048",
+   "changed": [
+    "company_policy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company_policy"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00049",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "unresolved",
+     "contradicted"
+    ],
+    "risk_category": [
+     "unresolved",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00050",
+   "changed": [
+    "recruiter_identity"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "recruiter_identity"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_identity": [
+     "supported",
+     "contradicted"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00051",
+   "changed": [
+    "company_profile"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.company_profile"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00052",
+   "changed": [
+    "authorization"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "authorization"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_authorization": [
+     "unresolved",
+     "contradicted"
+    ],
+    "risk_category": [
+     "unresolved",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00053",
+   "changed": [
+    "authorization"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "authorization"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "unresolved",
+     "supported"
+    ],
+    "recruiter_authorization": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00054",
+   "changed": [
+    "writing"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.writing"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00055",
+   "changed": [
+    "recruiter_identity"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "recruiter_identity"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_identity": [
+     "unresolved",
+     "contradicted"
+    ],
+    "risk_category": [
+     "unresolved",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00056",
+   "changed": [
+    "company_policy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company_policy"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 0,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00057",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 0,
+   "label_change": {
+    "vacancy_existence": [
+     "conflicting",
+     "unresolved"
+    ],
+    "risk_category": [
+     "review_required",
+     "unresolved"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00058",
+   "changed": [
+    "credential"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "credential"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "unresolved",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00059",
+   "changed": [
+    "company"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "company_existence": [
+     "unresolved",
+     "contradicted"
+    ],
+    "risk_category": [
+     "unresolved",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00060",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "unresolved",
+     "supported"
+    ],
+    "risk_category": [
+     "unresolved",
+     "no_major_indicators"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00061",
+   "changed": [
+    "financial"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "financial"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_authorization": [
+     "supported",
+     "conflicting"
+    ],
+    "risk_category": [
+     "review_required",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00062",
+   "changed": [
+    "credential"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "credential"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "review_required",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00063",
+   "changed": [
+    "credential"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "credential"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "review_required",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00064",
+   "changed": [
+    "sources"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "sources"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00065",
+   "changed": [
+    "authorization"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "authorization"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 0,
+   "label_change": {
+    "recruiter_authorization": [
+     "supported",
+     "unresolved"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00066",
+   "changed": [
+    "credential"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "credential"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "unresolved",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00067",
+   "changed": [
+    "credential"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "credential"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "no_major_indicators",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00068",
+   "changed": [
+    "company"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "company_existence": [
+     "unresolved",
+     "contradicted"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00069",
+   "changed": [
+    "financial"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "financial"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_authorization": [
+     "contradicted",
+     "unresolved"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00070",
+   "changed": [
+    "authorization"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "authorization"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "unresolved",
+     "supported"
+    ],
+    "recruiter_authorization": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00071",
+   "changed": [
+    "writing"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.writing"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00072",
+   "changed": [
+    "sources"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "sources"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 0,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00073",
+   "changed": [
+    "credential"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "credential"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "unresolved",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00074",
+   "changed": [
+    "credential"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "credential"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "unresolved",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00075",
+   "changed": [
+    "credential"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "credential"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "unresolved",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00076",
+   "changed": [
+    "sources"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "sources"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 0,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00077",
+   "changed": [
+    "credential"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "credential"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "unresolved",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00078",
+   "changed": [
+    "company"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "company_existence": [
+     "unresolved",
+     "conflicting"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00079",
+   "changed": [
+    "company"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "company_existence": [
+     "unresolved",
+     "contradicted"
+    ],
+    "risk_category": [
+     "unresolved",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00080",
+   "changed": [
+    "hiring_speed"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.hiring_speed"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00082",
+   "changed": [
+    "sources"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "sources"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 0,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00083",
+   "changed": [
+    "authorization"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "authorization"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_authorization": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00084",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 0,
+   "label_change": {
+    "vacancy_existence": [
+     "conflicting",
+     "unresolved"
+    ],
+    "risk_category": [
+     "review_required",
+     "unresolved"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00085",
+   "changed": [
+    "company_profile"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.company_profile"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00086",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "unresolved",
+     "contradicted"
+    ],
+    "risk_category": [
+     "unresolved",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00088",
+   "changed": [
+    "sources"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "sources"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 0,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00089",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "supported",
+     "contradicted"
+    ],
+    "risk_category": [
+     "unresolved",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00090",
+   "changed": [
+    "company"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "company_existence": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00091",
+   "changed": [
+    "company"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "company_existence": [
+     "unresolved",
+     "contradicted"
+    ],
+    "risk_category": [
+     "unresolved",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00092",
+   "changed": [
+    "authorization"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "authorization"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_authorization": [
+     "unresolved",
+     "contradicted"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00094",
+   "changed": [
+    "authorization"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "authorization"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_authorization": [
+     "unresolved",
+     "contradicted"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00095",
+   "changed": [
+    "authorization"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "authorization"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "unresolved",
+     "supported"
+    ],
+    "recruiter_authorization": [
+     "unresolved",
+     "supported"
+    ],
+    "risk_category": [
+     "unresolved",
+     "no_major_indicators"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00096",
+   "changed": [
+    "financial"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "financial"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "review_required",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00097",
+   "changed": [
+    "financial"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "financial"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "unresolved",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00098",
+   "changed": [
+    "authorization"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "authorization"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_authorization": [
+     "unresolved",
+     "contradicted"
+    ],
+    "risk_category": [
+     "unresolved",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00099",
+   "changed": [
+    "financial"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "financial"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_authorization": [
+     "contradicted",
+     "unresolved"
+    ],
+    "risk_category": [
+     "high_risk_indicator",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00100",
+   "changed": [
+    "authorization"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "authorization"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "contradicted",
+     "conflicting"
+    ],
+    "recruiter_authorization": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00101",
+   "changed": [
+    "financial"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "financial"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_authorization": [
+     "unresolved",
+     "contradicted"
+    ],
+    "risk_category": [
+     "unresolved",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00102",
+   "changed": [
+    "hiring_speed"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.hiring_speed"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00103",
+   "changed": [
+    "company_profile"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.company_profile"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00104",
+   "changed": [
+    "company_profile"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.company_profile"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00105",
+   "changed": [
+    "recruiter_identity"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "recruiter_identity"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_identity": [
+     "unresolved",
+     "contradicted"
+    ],
+    "risk_category": [
+     "unresolved",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00106",
+   "changed": [
+    "authorization"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "authorization"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_authorization": [
+     "supported",
+     "contradicted"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00107",
+   "changed": [
+    "credential"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "credential"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "unresolved",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00108",
+   "changed": [
+    "company"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "company_existence": [
+     "supported",
+     "conflicting"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00109",
+   "changed": [
+    "company_profile"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.company_profile"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00110",
+   "changed": [
+    "company"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 0,
+   "label_change": {
+    "company_existence": [
+     "supported",
+     "unresolved"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00111",
+   "changed": [
+    "company"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "company_existence": [
+     "unresolved",
+     "contradicted"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00112",
+   "changed": [
+    "company"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "company_existence": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00113",
+   "changed": [
+    "authorization"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "authorization"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "unresolved",
+     "supported"
+    ],
+    "recruiter_authorization": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00114",
+   "changed": [
+    "salary"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.salary"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00115",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "supported",
+     "contradicted"
+    ],
+    "risk_category": [
+     "no_major_indicators",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00116",
+   "changed": [
+    "authorization"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "authorization"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_authorization": [
+     "unresolved",
+     "contradicted"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00117",
+   "changed": [
+    "company_policy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company_policy"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00118",
+   "changed": [
+    "recruiter_identity"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "recruiter_identity"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_identity": [
+     "unresolved",
+     "contradicted"
+    ],
+    "risk_category": [
+     "unresolved",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00119",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "supported",
+     "conflicting"
+    ],
+    "risk_category": [
+     "unresolved",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00120",
+   "changed": [
+    "salary"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.salary"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00121",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "supported",
+     "unresolved"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00122",
+   "changed": [
+    "recruiter_identity"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "recruiter_identity"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_identity": [
+     "supported",
+     "contradicted"
+    ],
+    "risk_category": [
+     "no_major_indicators",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00123",
+   "changed": [
+    "recruiter_identity"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "recruiter_identity"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_identity": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00124",
+   "changed": [
+    "credential"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "credential"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "unresolved",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00125",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00126",
+   "changed": [
+    "hiring_speed"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.hiring_speed"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00127",
+   "changed": [
+    "company"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "company_existence": [
+     "supported",
+     "contradicted"
+    ],
+    "risk_category": [
+     "unresolved",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00128",
+   "changed": [
+    "authorization"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "authorization"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "unresolved",
+     "supported"
+    ],
+    "recruiter_authorization": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00129",
+   "changed": [
+    "company"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "company_existence": [
+     "conflicting",
+     "contradicted"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00130",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "conflicting",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00131",
+   "changed": [
+    "financial"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "financial"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_authorization": [
+     "contradicted",
+     "unresolved"
+    ],
+    "risk_category": [
+     "high_risk_indicator",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00132",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "conflicting",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00133",
+   "changed": [
+    "writing"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.writing"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00134",
+   "changed": [
+    "credential"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "credential"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "unresolved",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00135",
+   "changed": [
+    "writing"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.writing"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00136",
+   "changed": [
+    "company_policy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company_policy"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00137",
+   "changed": [
+    "company_policy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company_policy"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_authorization": [
+     "unresolved",
+     "contradicted"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00138",
+   "changed": [
+    "communication"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "communication"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00139",
+   "changed": [
+    "hiring_speed"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.hiring_speed"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00140",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "contradicted",
+     "unresolved"
+    ],
+    "risk_category": [
+     "review_required",
+     "unresolved"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00141",
+   "changed": [
+    "company"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "company_existence": [
+     "supported",
+     "conflicting"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00142",
+   "changed": [
+    "writing"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.writing"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00143",
+   "changed": [
+    "authorization"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "authorization"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_authorization": [
+     "unresolved",
+     "contradicted"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00144",
+   "changed": [
+    "company"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "company_existence": [
+     "unresolved",
+     "conflicting"
+    ],
+    "risk_category": [
+     "unresolved",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00145",
+   "changed": [
+    "sources"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "sources"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00146",
+   "changed": [
+    "salary"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.salary"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00147",
+   "changed": [
+    "communication"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "communication"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00148",
+   "changed": [
+    "company_policy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company_policy"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00149",
+   "changed": [
+    "financial"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "financial"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "unresolved",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00150",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "supported",
+     "contradicted"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00151",
+   "changed": [
+    "recruiter_identity"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "recruiter_identity"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_identity": [
+     "supported",
+     "unresolved"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00152",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00153",
+   "changed": [
+    "authorization"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "authorization"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_authorization": [
+     "unresolved",
+     "contradicted"
+    ],
+    "risk_category": [
+     "unresolved",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00154",
+   "changed": [
+    "salary"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.salary"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00155",
+   "changed": [
+    "authorization"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "authorization"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "unresolved",
+     "supported"
+    ],
+    "recruiter_authorization": [
+     "contradicted",
+     "conflicting"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00156",
+   "changed": [
+    "authorization"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "authorization"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "unresolved",
+     "supported"
+    ],
+    "recruiter_authorization": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00157",
+   "changed": [
+    "salary"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.salary"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00158",
+   "changed": [
+    "authorization"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "authorization"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_authorization": [
+     "unresolved",
+     "contradicted"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00159",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00160",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00161",
+   "changed": [
+    "authorization"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "authorization"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_authorization": [
+     "unresolved",
+     "contradicted"
+    ],
+    "risk_category": [
+     "unresolved",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00162",
+   "changed": [
+    "credential"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "credential"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "no_major_indicators",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00163",
+   "changed": [
+    "authorization"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "authorization"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_authorization": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00164",
+   "changed": [
+    "company_policy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company_policy"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_authorization": [
+     "unresolved",
+     "contradicted"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00165",
+   "changed": [
+    "financial"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "financial"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "review_required",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00166",
+   "changed": [
+    "credential"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "credential"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "unresolved",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00167",
+   "changed": [
+    "hiring_speed"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.hiring_speed"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00168",
+   "changed": [
+    "credential"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "credential"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "unresolved",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00169",
+   "changed": [
+    "financial"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "financial"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_authorization": [
+     "supported",
+     "conflicting"
+    ],
+    "risk_category": [
+     "no_major_indicators",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00170",
+   "changed": [
+    "company"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "company_existence": [
+     "unresolved",
+     "contradicted"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00171",
+   "changed": [
+    "sources"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "sources"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00172",
+   "changed": [
+    "authorization"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "authorization"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_authorization": [
+     "unresolved",
+     "contradicted"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00173",
+   "changed": [
+    "company_policy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company_policy"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00174",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 0,
+   "label_change": {
+    "vacancy_existence": [
+     "contradicted",
+     "unresolved"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00175",
+   "changed": [
+    "authorization"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "authorization"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_authorization": [
+     "unresolved",
+     "contradicted"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00176",
+   "changed": [
+    "credential"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "credential"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "unresolved",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00178",
+   "changed": [
+    "company"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "company_existence": [
+     "unresolved",
+     "conflicting"
+    ],
+    "risk_category": [
+     "unresolved",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00179",
+   "changed": [
+    "recruiter_identity"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "recruiter_identity"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_identity": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00181",
+   "changed": [
+    "authorization"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "authorization"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_authorization": [
+     "unresolved",
+     "contradicted"
+    ],
+    "risk_category": [
+     "unresolved",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00182",
+   "changed": [
+    "authorization"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "authorization"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "unresolved",
+     "supported"
+    ],
+    "recruiter_authorization": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00183",
+   "changed": [
+    "credential"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "credential"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "high_risk_indicator",
+     "unresolved"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00184",
+   "changed": [
+    "salary"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.salary"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00185",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00186",
+   "changed": [
+    "salary"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.salary"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00187",
+   "changed": [
+    "company_profile"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.company_profile"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00188",
+   "changed": [
+    "recruiter_identity"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "recruiter_identity"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 0,
+   "label_change": {
+    "recruiter_identity": [
+     "contradicted",
+     "unresolved"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00189",
+   "changed": [
+    "company"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "company_existence": [
+     "supported",
+     "conflicting"
+    ],
+    "risk_category": [
+     "unresolved",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00190",
+   "changed": [
+    "authorization"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "authorization"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 0,
+   "label_change": {
+    "vacancy_existence": [
+     "supported",
+     "unresolved"
+    ],
+    "recruiter_authorization": [
+     "supported",
+     "unresolved"
+    ],
+    "risk_category": [
+     "no_major_indicators",
+     "unresolved"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00191",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "unresolved",
+     "contradicted"
+    ],
+    "risk_category": [
+     "unresolved",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00192",
+   "changed": [
+    "sources"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "sources"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00193",
+   "changed": [
+    "authorization"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "authorization"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "unresolved",
+     "supported"
+    ],
+    "recruiter_authorization": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00194",
+   "changed": [
+    "authorization"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "authorization"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_authorization": [
+     "contradicted",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00195",
+   "changed": [
+    "company_policy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company_policy"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00196",
+   "changed": [
+    "hiring_speed"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.hiring_speed"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00197",
+   "changed": [
+    "company"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "company_existence": [
+     "unresolved",
+     "contradicted"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00198",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00199",
+   "changed": [
+    "sources"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "sources"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00200",
+   "changed": [
+    "authorization"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "authorization"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "unresolved",
+     "supported"
+    ],
+    "recruiter_authorization": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00201",
+   "changed": [
+    "communication"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "communication"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00202",
+   "changed": [
+    "company"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "company_existence": [
+     "unresolved",
+     "conflicting"
+    ],
+    "risk_category": [
+     "unresolved",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00203",
+   "changed": [
+    "company"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 0,
+   "label_change": {
+    "company_existence": [
+     "supported",
+     "unresolved"
+    ],
+    "risk_category": [
+     "no_major_indicators",
+     "unresolved"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00204",
+   "changed": [
+    "company_profile"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.company_profile"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00205",
+   "changed": [
+    "company_policy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company_policy"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 0,
+   "label_change": {
+    "recruiter_authorization": [
+     "contradicted",
+     "unresolved"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00206",
+   "changed": [
+    "financial"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "financial"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "unresolved",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00207",
+   "changed": [
+    "company_policy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company_policy"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 0,
+   "label_change": {
+    "recruiter_authorization": [
+     "contradicted",
+     "unresolved"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00208",
+   "changed": [
+    "credential"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "credential"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "review_required",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00209",
+   "changed": [
+    "writing"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.writing"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00210",
+   "changed": [
+    "company_profile"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.company_profile"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00211",
+   "changed": [
+    "hiring_speed"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.hiring_speed"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00212",
+   "changed": [
+    "credential"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "credential"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "review_required",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00213",
+   "changed": [
+    "recruiter_identity"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "recruiter_identity"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_identity": [
+     "unresolved",
+     "contradicted"
+    ],
+    "risk_category": [
+     "unresolved",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00214",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00215",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00216",
+   "changed": [
+    "company_policy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company_policy"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 0,
+   "label_change": {
+    "recruiter_authorization": [
+     "contradicted",
+     "unresolved"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00217",
+   "changed": [
+    "salary"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.salary"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00218",
+   "changed": [
+    "communication"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "communication"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00219",
+   "changed": [
+    "writing"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.writing"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00220",
+   "changed": [
+    "communication"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "communication"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00221",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00222",
+   "changed": [
+    "sources"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "sources"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 0,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00223",
+   "changed": [
+    "recruiter_identity"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "recruiter_identity"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_identity": [
+     "contradicted",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00224",
+   "changed": [
+    "company"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "company_existence": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00225",
+   "changed": [
+    "company"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "company_existence": [
+     "conflicting",
+     "contradicted"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00226",
+   "changed": [
+    "company"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "company_existence": [
+     "unresolved",
+     "contradicted"
+    ],
+    "risk_category": [
+     "unresolved",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00227",
+   "changed": [
+    "company_policy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company_policy"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 0,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00228",
+   "changed": [
+    "hiring_speed"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.hiring_speed"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00229",
+   "changed": [
+    "financial"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "financial"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "unresolved",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00230",
+   "changed": [
+    "writing"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.writing"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00231",
+   "changed": [
+    "recruiter_identity"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "recruiter_identity"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_identity": [
+     "supported",
+     "unresolved"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00232",
+   "changed": [
+    "company"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "company_existence": [
+     "supported",
+     "contradicted"
+    ],
+    "risk_category": [
+     "unresolved",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00233",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "unresolved",
+     "contradicted"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00234",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "supported",
+     "conflicting"
+    ],
+    "risk_category": [
+     "unresolved",
+     "review_required"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00235",
+   "changed": [
+    "authorization"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "authorization"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_authorization": [
+     "unresolved",
+     "contradicted"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00236",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "unresolved",
+     "contradicted"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00237",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "conflicting",
+     "unresolved"
+    ],
+    "risk_category": [
+     "review_required",
+     "unresolved"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00238",
+   "changed": [
+    "communication"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "communication"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 0,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00239",
+   "changed": [
+    "company_profile"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.company_profile"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00240",
+   "changed": [
+    "credential"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "credential"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "risk_category": [
+     "unresolved",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00241",
+   "changed": [
+    "company_profile"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.company_profile"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00242",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00243",
+   "changed": [
+    "company_profile"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.company_profile"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00244",
+   "changed": [
+    "company"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "company"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "company_existence": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00245",
+   "changed": [
+    "vacancy"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "vacancy"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "vacancy_existence": [
+     "unresolved",
+     "supported"
+    ]
+   },
+   "assessment_changed": true
+  },
+  {
+   "family_id": "rsv2-00246",
+   "changed": [
+    "communication"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "communication"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00247",
+   "changed": [
+    "writing"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "context.writing"
+   ],
+   "sentences_removed": 1,
+   "sentences_added": 1,
+   "label_change": {},
+   "assessment_changed": false
+  },
+  {
+   "family_id": "rsv2-00248",
+   "changed": [
+    "financial"
+   ],
+   "problems": [],
+   "variables_changed": [
+    "financial"
+   ],
+   "sentences_removed": 0,
+   "sentences_added": 1,
+   "label_change": {
+    "recruiter_authorization": [
+     "unresolved",
+     "contradicted"
+    ],
+    "risk_category": [
+     "unresolved",
+     "high_risk_indicator"
+    ]
+   },
+   "assessment_changed": true
+  }
+ ]
+}

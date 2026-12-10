@@ -1,0 +1,25 @@
+{
+  "seed": 2026,
+  "policy": "rs-label-policy-1.0",
+  "contract": "rs-contract-1.1",
+  "targets": {
+    "high_risk_indicator": 480,
+    "review_required": 400,
+    "no_major_indicators": 400,
+    "unresolved": 320
+  },
+  "counts": {
+    "unresolved": 320,
+    "review_required": 400,
+    "high_risk_indicator": 480,
+    "no_major_indicators": 400
+  },
+  "pairs": 240,
+  "families": 1360,
+  "generator_stats": {
+    "cf_rejected_text_changed_more_than_one_sentence": 8
+  },
+  "emscad_train_titles_available": 444,
+  "emscad_partition_used": "train only (data/processed/emscad_splits.csv)",
+  "sha256_generated_full": "ccd38d4211382f6a94534705f1a8834aa5d5f40c11e585f032d45ad3a0b775e5"
+}

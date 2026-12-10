@@ -1,0 +1,5 @@
+Generate recruitment-assessment rows where risk_category is ALWAYS "review_required".
+Each prompt must contain NO request for money or credentials, and at least one reported check that FAILED or CONFLICTS:
+company not in the registry / dissolved / registry vs gazette disagree; company says the opening does not exist or was
+filled; company says the recruiter does not work there or left; contact email on a lookalike domain registered recently by
+an unrelated owner; company denies engaging the agency. Other dimensions may be supported or unreported.

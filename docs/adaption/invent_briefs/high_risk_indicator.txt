@@ -1,0 +1,6 @@
+Generate recruitment-assessment rows where risk_category is ALWAYS "high_risk_indicator".
+Each prompt must contain exactly one candidate-directed request for money (registration/onboarding fee, equipment or
+uniform deposit, training or certification fee, permit fee, gift cards, cryptocurrency) or for sensitive credentials
+(online-banking login, full card details, one-time codes, remote-access software, ID scans before any interview).
+Vary the identity evidence freely: about a third of rows should have a verified company, vacancy AND recruiter (the request
+alone makes it high risk), a third partial evidence, a third no checks at all. Vary industries, countries, stages and wording.

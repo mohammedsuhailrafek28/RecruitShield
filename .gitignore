@@ -28,3 +28,8 @@ checkpoints/
 .env
 .env.*
 !.env.example
+# Phase 2D: regenerable or Adaption-derived scenario files (the canonical seed JSONL and metadata are committed)
+data/scenarios/v2/*
+!data/scenarios/v2/dataset_v2_train.jsonl
+!data/scenarios/v2/generation_meta.json
+!data/scenarios/v2/adaption_enhance_upload.meta.json

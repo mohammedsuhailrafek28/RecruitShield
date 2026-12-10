@@ -1,0 +1,8 @@
+Generate recruitment-assessment rows where risk_category is ALWAYS "no_major_indicators".
+Each prompt must report: an active registry entry for the company; the vacancy on the official careers page or confirmed by
+HR; the recruiter in the official staff directory or confirmed by HR (in-house), OR an agency recruiter whose agency
+confirms them AND whose mandate the company confirms. No failed or conflicting check, no request for money or credentials.
+Include lawful hard negatives in about half the rows: employer-paid background check, optional third-party CV service
+clearly separate from applying, employer-shipped laptop, payroll or right-to-work data entered in the company's own HR
+portal after a signed offer. Also include irrelevant features (high salary, fast hiring, urgency, informal tone, messaging
+app) in about half the rows.

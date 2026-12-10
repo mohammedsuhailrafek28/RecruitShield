@@ -1,0 +1,6 @@
+Generate recruitment-assessment rows where risk_category is ALWAYS "unresolved".
+Each prompt must contain NO request for money or credentials and NO failed or conflicting check, and must leave at least
+one of company existence, vacancy existence or recruiter identity unreported (for agency recruiters: mandate not yet
+confirmed). Typical cases: a single recruiter message with no checks; a real company but the role seen only on job boards;
+a free webmail contact; identical copies of one advert on several boards. Some rows may include irrelevant features or
+lawful items (employer-paid check, optional service). Missing evidence must not be described as suspicious.

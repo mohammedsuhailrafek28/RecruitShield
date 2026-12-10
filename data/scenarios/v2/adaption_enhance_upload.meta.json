@@ -1,0 +1,16 @@
+{
+  "rows": 1120,
+  "excluded_counterfactual_rows": 480,
+  "sha256": "fa4428456393695a0d81270f7b962c72f563a0e8655c4befc0f7353b913b8292",
+  "column_mapping": {
+    "prompt": "case_text"
+  },
+  "unmapped_columns": [
+    "row_ref"
+  ],
+  "recipes": {
+    "prompt_rephrase": true,
+    "deduplication": false,
+    "reasoning_traces": false
+  }
+}

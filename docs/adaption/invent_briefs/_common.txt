@@ -1,0 +1,18 @@
+COMMON RULES (apply to every row)
+PROMPT: only what an assessor would observe, as "- " bullet facts, 60-200 words. Fictional entities only, .example domains,
+no real companies, brands, people, government bodies or platforms (say "a job board", "a professional networking site",
+"a messaging app"). No persona, no task or request to the reader, no labels, no IDs, no JSON or braces, no words: scam, fraud,
+legitimate, genuine, suspicious, red flag, synthetic, fictional, scenario, counterfactual, risk.
+COMPLETION: exactly one JSON object, no code fence:
+{"risk_category": "<given below>", "company_existence": "...", "vacancy_existence": "...", "recruiter_identity": "...",
+ "recruiter_authorization": "...", "supporting_spans": ["<verbatim sentences from the prompt>"], "explanation": "...", "uncertainty": "..."}
+Each dimension: supported | contradicted | conflicting | unresolved, judged ONLY from facts about that dimension:
+ company: supported = active registry entry; contradicted = no registry record / dissolved; conflicting = sources disagree.
+ vacancy: supported = on the official careers page, or HR confirms it; contradicted = company says no such opening.
+ recruiter_identity: supported = official staff directory / HR or agency confirms employment; contradicted = company says
+   they do not work there, or contact email is on a recently registered lookalike domain not owned by the company.
+ recruiter_authorization: supported = company confirms the mandate; contradicted = company denies it, or the company's
+   official page says recruitment is free while a payment is requested.
+ Anything not reported is unresolved. A real company does not make the recruiter real or authorised. Missing evidence is
+ never fraud. High salary, speed, urgency, messaging apps, informal writing or a thin social profile decide nothing.
+Quote in supporting_spans every sentence that sets a non-unresolved dimension, and the request sentence if any.

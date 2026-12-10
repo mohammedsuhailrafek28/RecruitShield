@@ -1,0 +1,1138 @@
+{
+ "legacy_rows_in": 200,
+ "semantically_valid_automated": 152,
+ "after_cap_before_manual_review": 30,
+ "manual_review": {
+  "reviewed": 30,
+  "rejected": {
+   "rfa-0633": "identity labelled supported, but the input only shows a networking-site message and a request to move to another app",
+   "rfa-0634": "recruiter writes from a different company than the hiring one; identity labelled supported without evidence",
+   "rfa-0716": "identity 'verified via LinkedIn': a networking profile is not verification under the label policy (P1)",
+   "rfa-0743-A": "company 'supported' rests on 'email domain is registered to a third party' (heuristic misread of 'registered')",
+   "rfa-0859-A": "company 'supported' rests on 'domain is registered to a third party' (heuristic misread of 'registered')",
+   "rfa-0352": "company existence labelled supported with no registry or official evidence in the input",
+   "rfa-0121-A": "vacancy labelled contradicted from 'broken links to the compliance page', which is not a failed vacancy check",
+   "rfa-0204": "uses names of a well-known comic-book character and brand ('Frank Castle', 'Punisher')"
+  }
+ },
+ "retained": 22,
+ "retained_by_class": {
+  "no_major_indicators": 3,
+  "high_risk_indicator": 19
+ },
+ "valid_high_risk_not_retained_due_to_cap": 122,
+ "high_risk_cap": 24,
+ "problems": {
+  "leakage": 31,
+  "R1_high_risk_without_observable_demand": 16,
+  "R3_no_major_without_three_supported_or_with_failure": 3,
+  "R2_review_without_failed_check_or_with_demand": 1
+ },
+ "in_by_class": {
+  "high_risk_indicator": 190,
+  "no_major_indicators": 9,
+  "review_required": 1
+ },
+ "sha256_legacy_supplement": "d3fb317b241ee5e5ec9187e0dbf482db2da2565e9c9e80eb7404dcdb12dafc44",
+ "rows": [
+  {
+   "example_id": "rfa-0008",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "leakage:legitimate"
+   ]
+  },
+  {
+   "example_id": "rfa-0009",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "R1_high_risk_without_observable_demand"
+   ]
+  },
+  {
+   "example_id": "rfa-0013",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0018-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0021-B",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0025-A",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "leakage:hidden"
+   ]
+  },
+  {
+   "example_id": "rfa-0026-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0032-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0035",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0036",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0042-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0045-SGC-006",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0052",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0054",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0056-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0058-B",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0059",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0067-modified",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0084-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0086-reported_incident",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0095-original_report",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "leakage:conflicting"
+   ]
+  },
+  {
+   "example_id": "rfa-0097",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0104-original_high_risk",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "leakage:fictional"
+   ]
+  },
+  {
+   "example_id": "rfa-0104-counterfactual_low_risk",
+   "risk_category": "no_major_indicators",
+   "problems": [
+    "R3_no_major_without_three_supported_or_with_failure",
+    "leakage:fictional"
+   ]
+  },
+  {
+   "example_id": "rfa-0108-A",
+   "risk_category": "no_major_indicators",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0116-B",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0118",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "R1_high_risk_without_observable_demand"
+   ]
+  },
+  {
+   "example_id": "rfa-0121-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0130-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0137-original",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0144-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0147-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0149",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "leakage:scam"
+   ]
+  },
+  {
+   "example_id": "rfa-0150",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "leakage:labeled"
+   ]
+  },
+  {
+   "example_id": "rfa-0153-original_fraudulent",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0174-A",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "leakage:fictional"
+   ]
+  },
+  {
+   "example_id": "rfa-0175",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0198",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0200-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0204",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0206",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0208-original_alleged_scam",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0211-A",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "leakage:conflicting"
+   ]
+  },
+  {
+   "example_id": "rfa-0213-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0225-A",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "leakage:advance fee"
+   ]
+  },
+  {
+   "example_id": "rfa-0230",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "leakage:scam"
+   ]
+  },
+  {
+   "example_id": "rfa-0231-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0235-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0250",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "R1_high_risk_without_observable_demand"
+   ]
+  },
+  {
+   "example_id": "rfa-0254-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0256",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0259",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0262",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0268",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0272-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0277-original",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0278-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0281-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0289-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0316",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0324-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0330-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0332-B",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "leakage:conflicting"
+   ]
+  },
+  {
+   "example_id": "rfa-0335",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "R1_high_risk_without_observable_demand"
+   ]
+  },
+  {
+   "example_id": "rfa-0349",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0352",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0355-original",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0359-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0360-B",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0361-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0363-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0367-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0369",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0378",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "R1_high_risk_without_observable_demand"
+   ]
+  },
+  {
+   "example_id": "rfa-0381-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0382-A",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "leakage:fictional"
+   ]
+  },
+  {
+   "example_id": "rfa-0386",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0391",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0393-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0396",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "R1_high_risk_without_observable_demand"
+   ]
+  },
+  {
+   "example_id": "rfa-0404-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0420",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0421",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0431-A",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "leakage:fraudulent"
+   ]
+  },
+  {
+   "example_id": "rfa-0439-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0441-A",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "leakage:conflicting"
+   ]
+  },
+  {
+   "example_id": "rfa-0451-B",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "R1_high_risk_without_observable_demand"
+   ]
+  },
+  {
+   "example_id": "rfa-0458-A",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "leakage:fictional"
+   ]
+  },
+  {
+   "example_id": "rfa-0463-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0464-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0477-B",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0495",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0499-A",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "leakage:conflicting"
+   ]
+  },
+  {
+   "example_id": "rfa-0501",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0505",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0506-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0506-B",
+   "risk_category": "no_major_indicators",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0511-original",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0515-A",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "leakage:fictional"
+   ]
+  },
+  {
+   "example_id": "rfa-0518",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0520-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0521-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0526-B",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "R1_high_risk_without_observable_demand",
+    "leakage:conflicting"
+   ]
+  },
+  {
+   "example_id": "rfa-0534-original_predatory",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "leakage:fictional"
+   ]
+  },
+  {
+   "example_id": "rfa-0535",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0536-A",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "leakage:fraudulent"
+   ]
+  },
+  {
+   "example_id": "rfa-0545-B",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0553-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0556-A",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "leakage:conflicting"
+   ]
+  },
+  {
+   "example_id": "rfa-0557-A",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "leakage:scam"
+   ]
+  },
+  {
+   "example_id": "rfa-0559-A",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "R1_high_risk_without_observable_demand",
+    "leakage:conflicting"
+   ]
+  },
+  {
+   "example_id": "rfa-0560-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0569",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "leakage:scam"
+   ]
+  },
+  {
+   "example_id": "rfa-0587-B",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0589",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "R1_high_risk_without_observable_demand"
+   ]
+  },
+  {
+   "example_id": "rfa-0592-A",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "leakage:fictional"
+   ]
+  },
+  {
+   "example_id": "rfa-0597",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0600",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0601",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0607-A",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "R1_high_risk_without_observable_demand"
+   ]
+  },
+  {
+   "example_id": "rfa-0610-original_scam",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0610-counterfactual_legitimate_process",
+   "risk_category": "no_major_indicators",
+   "problems": [
+    "R3_no_major_without_three_supported_or_with_failure"
+   ]
+  },
+  {
+   "example_id": "rfa-0615-A",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "R1_high_risk_without_observable_demand"
+   ]
+  },
+  {
+   "example_id": "rfa-0624",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "leakage:legitimate"
+   ]
+  },
+  {
+   "example_id": "rfa-0627-B",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0630-B",
+   "risk_category": "no_major_indicators",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0633",
+   "risk_category": "no_major_indicators",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0634",
+   "risk_category": "no_major_indicators",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0640-Observed",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0650-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0655-A",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "leakage:fictional"
+   ]
+  },
+  {
+   "example_id": "rfa-0659",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0660",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0661-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0671-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0677",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0679-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0681",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "leakage:scam"
+   ]
+  },
+  {
+   "example_id": "rfa-0699",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "R1_high_risk_without_observable_demand"
+   ]
+  },
+  {
+   "example_id": "rfa-0701-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0705-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0714-original_fraudulent_scenario",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0716",
+   "risk_category": "no_major_indicators",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0717",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0721",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0723",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "R1_high_risk_without_observable_demand"
+   ]
+  },
+  {
+   "example_id": "rfa-0724",
+   "risk_category": "no_major_indicators",
+   "problems": [
+    "R3_no_major_without_three_supported_or_with_failure"
+   ]
+  },
+  {
+   "example_id": "rfa-0743-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0746-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0749",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0755",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0759",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0761",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0769-A",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "leakage:fictional"
+   ]
+  },
+  {
+   "example_id": "rfa-0775-original",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0790",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0793",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0794-B",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0796",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0797",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0798-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0800-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0806-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0814-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0824",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0831-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0839",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0842-ORIGINAL_FRAUD_INDICATORS",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0859-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0861-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0864-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0865-B",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0874-B",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0881-B",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0882",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0885-B",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0888-B",
+   "risk_category": "review_required",
+   "problems": [
+    "R2_review_without_failed_check_or_with_demand"
+   ]
+  },
+  {
+   "example_id": "rfa-0889-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0890-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0891-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0898-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0900-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0904-original",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0908",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "R1_high_risk_without_observable_demand"
+   ]
+  },
+  {
+   "example_id": "rfa-0909-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0910-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0921-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0924-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0927",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "R1_high_risk_without_observable_demand"
+   ]
+  },
+  {
+   "example_id": "rfa-0945-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0958",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0973-B",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0974",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0978-B",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0980-B",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0984-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0985-A",
+   "risk_category": "high_risk_indicator",
+   "problems": [
+    "leakage:conflicting"
+   ]
+  },
+  {
+   "example_id": "rfa-0989-A",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0992",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  },
+  {
+   "example_id": "rfa-0998-B",
+   "risk_category": "high_risk_indicator",
+   "problems": []
+  }
+ ]
+}

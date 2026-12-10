@@ -402,6 +402,21 @@ NEGATION = re.compile(r"\b(?:not|no|never|unverif\w*|cannot|can't|isn't|aren't|d
                       r"missing|mismatch\w*|lacks?|nor|neither|fake|spoof\w*|unregistered|unofficial|invalid|inactive|expired)\b", re.I)
 
 
+# Explicitly lawful constructions. Phase 2D correction: the Phase 2C rule matched payment words anywhere in the whole
+# text, rejecting e.g. "recruitment is free of charge" or "the employer covers the cost". It now works per sentence and
+# skips only these narrow constructions; any other sentence with a payment/credential word still counts as a demand.
+LAWFUL_CONTEXT = re.compile(r"\bfree of charge\b|\bat (?:our|no) (?:own )?cost\b|\bemployer (?:covers|pays|meets)\b|\bcovers all recruitment costs\b|"
+                            r"\bpaid (?:for )?by the employer\b|\boptional\b|\bno (?:fee|deposit|payment|charge)s?\b|"
+                            r"\b(?:payroll|right-to-work|identity documents)\b[^.]{0,80}\b(?:HR|onboarding) (?:portal|system)\b|"
+                            r"\b(?:HR|onboarding) (?:portal|system)\b[^.]{0,80}\b(?:payroll|right-to-work)\b", re.I)
+
+
+def demand_sentence(sent: str) -> bool:
+    if mechanism_bearing(sent):
+        return True
+    return bool(SEVERE_TAG.search(sent)) and not LAWFUL_CONTEXT.search(sent)
+
+
 def affirmative(span: str) -> bool:
     return bool(POSITIVE_CUE.search(span)) and not NEGATION.search(span)
 
@@ -657,7 +672,7 @@ def process(path: Path, out: Path = OUT) -> dict[str, Any]:
                                 cat["vacancy_or_company_justified_by_recruiter_evidence"].add(i)
                         else:
                             reasons.append(f"unsupported_{d}_{st}")
-            if risk == "no_major_indicators" and (mechanism_bearing(text) or SEVERE_TAG.search(text)):
+            if risk == "no_major_indicators" and any(demand_sentence(sent) for sent in _SENT_SPLIT.split(text) if sent.strip()):
                 # generator says "no major indicators" while the case itself states a candidate-directed fee/data demand
                 reasons.append("no_major_indicators_contradicted_by_input_mechanism")
             if risk == "no_major_indicators" and (any(v in ("contradicted", "conflicting") for v in dims.values()) or any(

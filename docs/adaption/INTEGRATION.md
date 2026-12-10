@@ -97,3 +97,9 @@ The model's output changes the final category under the evidence constraints in 
   (also `--suite dev`, `--suite emscad [--limit N]`).
 - Before training, run `audit` and `transform` on the export; upload `data/adaption/inference_aligned/adaption_upload.csv`
   only after reviewing `transform_report.json`.
+
+
+## Dataset V2 (Phase 2D)
+
+Training data is now produced by the controlled generator (`ml/recruitshield_ml/scenarios/`) under `docs/datasets/LABEL_POLICY.md`.
+Adaption's role is prompt rephrasing with local label re-attachment (`docs/adaption/ENHANCEMENT_BRIEF.md`). Status and gates: `docs/status/PHASE2D_STATUS.md`.

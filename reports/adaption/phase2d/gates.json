@@ -1,0 +1,76 @@
+{
+ "G01": {
+  "name": "at least 1,000 usable (target 1,600)",
+  "pass": true,
+  "value": {
+   "generated": 1600,
+   "with_legacy": 1622
+  }
+ },
+ "G02": {
+  "name": "every category >= 15%",
+  "pass": true,
+  "value": {
+   "generated": {
+    "unresolved": 0.2,
+    "review_required": 0.25,
+    "high_risk_indicator": 0.3,
+    "no_major_indicators": 0.25
+   },
+   "with_legacy": {
+    "unresolved": 0.197,
+    "review_required": 0.247,
+    "high_risk_indicator": 0.308,
+    "no_major_indicators": 0.248
+   }
+  }
+ },
+ "G03": {
+  "name": "canonical schema",
+  "pass": true
+ },
+ "G04": {
+  "name": "no detected target leakage",
+  "pass": true
+ },
+ "G05": {
+  "name": "all quotes grounded",
+  "pass": true
+ },
+ "G06": {
+  "name": "validated single-variable counterfactual pairs",
+  "pass": true,
+  "value": 240
+ },
+ "G07": {
+  "name": "no detected frozen-benchmark overlap",
+  "pass": true
+ },
+ "G08": {
+  "name": "original export and provenance preserved",
+  "pass": true
+ },
+ "G09": {
+  "name": "meaningful Adaption dataset-preparation workflow",
+  "pass": null,
+  "status": "PENDING: workflow implemented and documented (upload file, adapt settings, ingest audit); not run, needs authorisation"
+ },
+ "G10": {
+  "name": "training quote, model identity, deployment requirements verified",
+  "pass": null,
+  "status": "PENDING: no API key for estimates; model id unconfirmed (gemma-3-4b-pt vs docs' 4B Instruct); GPU not executed"
+ },
+ "legacy_manual_review": {
+  "reviewed": 30,
+  "rejected": {
+   "rfa-0633": "identity labelled supported, but the input only shows a networking-site message and a request to move to another app",
+   "rfa-0634": "recruiter writes from a different company than the hiring one; identity labelled supported without evidence",
+   "rfa-0716": "identity 'verified via LinkedIn': a networking profile is not verification under the label policy (P1)",
+   "rfa-0743-A": "company 'supported' rests on 'email domain is registered to a third party' (heuristic misread of 'registered')",
+   "rfa-0859-A": "company 'supported' rests on 'domain is registered to a third party' (heuristic misread of 'registered')",
+   "rfa-0352": "company existence labelled supported with no registry or official evidence in the input",
+   "rfa-0121-A": "vacancy labelled contradicted from 'broken links to the compliance page', which is not a failed vacancy check",
+   "rfa-0204": "uses names of a well-known comic-book character and brand ('Frank Castle', 'Punisher')"
+  }
+ }
+}
