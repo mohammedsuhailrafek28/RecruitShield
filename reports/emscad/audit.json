@@ -1,0 +1,97 @@
+{
+  "dataset_sha256": "59253295129d8b6a27607f9904f7d4ddf4dbb0ee35e079c7eb51b58b5e62bf60",
+  "rows": 17880,
+  "class_balance": {
+    "fraudulent": 866,
+    "legitimate": 17014,
+    "positive_rate": 0.0484
+  },
+  "missing_rate": {
+    "title": 0.0,
+    "company_profile": 0.185,
+    "description": 0.0,
+    "requirements": 0.1507,
+    "benefits": 0.403,
+    "location": 0.0194,
+    "department": 0.6458,
+    "salary_range": 0.8396,
+    "employment_type": 0.1941,
+    "required_experience": 0.3943,
+    "required_education": 0.4533,
+    "industry": 0.2742,
+    "function": 0.361,
+    "telecommuting": 0.0,
+    "has_company_logo": 0.0,
+    "has_questions": 0.0
+  },
+  "missing_rate_by_class": {
+    "title": {
+      "fraudulent": 0.0,
+      "legitimate": 0.0
+    },
+    "company_profile": {
+      "fraudulent": 0.6778,
+      "legitimate": 0.1599
+    },
+    "description": {
+      "fraudulent": 0.0,
+      "legitimate": 0.0
+    },
+    "requirements": {
+      "fraudulent": 0.1767,
+      "legitimate": 0.1493
+    },
+    "benefits": {
+      "fraudulent": 0.4192,
+      "legitimate": 0.4022
+    },
+    "salary_range": {
+      "fraudulent": 0.7425,
+      "legitimate": 0.8445
+    },
+    "department": {
+      "fraudulent": 0.6132,
+      "legitimate": 0.6475
+    }
+  },
+  "binary_feature_rates_by_class": {
+    "telecommuting": {
+      "fraudulent": 0.0739,
+      "legitimate": 0.0413
+    },
+    "has_company_logo": {
+      "fraudulent": 0.3268,
+      "legitimate": 0.8191
+    },
+    "has_questions": {
+      "fraudulent": 0.2887,
+      "legitimate": 0.5021
+    }
+  },
+  "duplicates": {
+    "exact_duplicate_rows_combined_text": 2888,
+    "exact_duplicate_groups": 757,
+    "exact_groups_with_conflicting_labels": 0,
+    "near_duplicate_description_pairs_jaccard_ge_0_8": 123262,
+    "near_duplicate_pairs_with_conflicting_labels": 46,
+    "empty_description_rows": 1
+  },
+  "top_countries": {
+    "US": 10656,
+    "GB": 2384,
+    "GR": 940,
+    "CA": 457,
+    "DE": 383,
+    "UNKNOWN": 346,
+    "NZ": 333,
+    "IN": 276,
+    "AU": 214,
+    "PH": 132
+  },
+  "label_quality_notes": [
+    "Labels are the dataset authors' manual annotations; no independent re-annotation was performed here.",
+    "Conflicting labels among exact/near duplicates indicate label noise or template reuse and are reported above.",
+    "Strong missingness asymmetries (e.g. company_profile, has_company_logo) are shortcut features that may not transfer to other platforms.",
+    "Postings date from 2012-2014 and are predominantly US-based; transfer to Indian recruitment is untested."
+  ]
+}

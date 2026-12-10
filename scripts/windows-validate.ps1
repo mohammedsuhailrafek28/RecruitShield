@@ -31,7 +31,11 @@ $py = Join-Path $root ".venv\Scripts\python.exe"
 # 4. EMSCAD (Kaggle archive.zip placed by the user in the parent folder or in Downloads)
 $zipCandidates = @((Join-Path (Split-Path $root -Parent) "archive.zip"), (Join-Path $env:USERPROFILE "Downloads\archive.zip"))
 $zip = $zipCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
-if ($zip) {
+if ((Test-Path "data\raw\MANIFEST.json") -and (Test-Path "data\raw\fake_job_postings.csv")) {
+  Record "emscad_register" $true "already registered (data\raw\MANIFEST.json; hash re-verified by run_all)"
+  & $py -m recruitshield_ml.emscad.run_all
+  Record "emscad_run_all" ($LASTEXITCODE -eq 0) "exit $LASTEXITCODE"
+} elseif ($zip) {
   $dest = Join-Path $root "data\raw\kaggle_archive"
   Expand-Archive -Path $zip -DestinationPath $dest -Force
   Copy-Item $zip (Join-Path $root "data\raw\kaggle_archive.zip") -Force

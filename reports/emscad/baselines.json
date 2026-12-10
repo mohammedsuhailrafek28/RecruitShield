@@ -1,0 +1,115 @@
+{
+  "dataset_sha256": "59253295129d8b6a27607f9904f7d4ddf4dbb0ee35e079c7eb51b58b5e62bf60",
+  "seed": 2026,
+  "selection": "validation PR-AUC; threshold = max F1 on validation",
+  "test_split_used_for_selection": false,
+  "models": {
+    "A_tfidf_logreg": {
+      "grid_search_on_validation": [
+        {
+          "C": 0.25,
+          "val_pr_auc": 0.6779
+        },
+        {
+          "C": 1.0,
+          "val_pr_auc": 0.681
+        },
+        {
+          "C": 4.0,
+          "val_pr_auc": 0.6683
+        },
+        {
+          "C": 16.0,
+          "val_pr_auc": 0.6348
+        }
+      ],
+      "selected_C": 1.0,
+      "validation": {
+        "threshold": 0.491553,
+        "fraud_precision": 0.7179,
+        "fraud_recall": 0.7,
+        "fraud_f1": 0.7089,
+        "pr_auc_average_precision": 0.681,
+        "roc_auc": 0.9484,
+        "false_positive_rate": 0.0129,
+        "confusion_matrix": {
+          "tn": 2520,
+          "fp": 33,
+          "fn": 36,
+          "tp": 84
+        },
+        "n": 2673,
+        "positives": 120
+      },
+      "test": {
+        "threshold": 0.491553,
+        "fraud_precision": 0.7912,
+        "fraud_recall": 0.6,
+        "fraud_f1": 0.6825,
+        "pr_auc_average_precision": 0.6796,
+        "roc_auc": 0.8162,
+        "false_positive_rate": 0.0074,
+        "confusion_matrix": {
+          "tn": 2534,
+          "fp": 19,
+          "fn": 48,
+          "tp": 72
+        },
+        "n": 2673,
+        "positives": 120
+      }
+    },
+    "B_word_char_tfidf_calibrated_linear_svm": {
+      "grid_search_on_validation": [
+        {
+          "C": 0.05,
+          "val_pr_auc": 0.7241
+        },
+        {
+          "C": 0.2,
+          "val_pr_auc": 0.7092
+        },
+        {
+          "C": 0.8,
+          "val_pr_auc": 0.6808
+        }
+      ],
+      "selected_C": 0.05,
+      "validation": {
+        "threshold": 0.334013,
+        "fraud_precision": 0.7167,
+        "fraud_recall": 0.7167,
+        "fraud_f1": 0.7167,
+        "pr_auc_average_precision": 0.7241,
+        "roc_auc": 0.9489,
+        "false_positive_rate": 0.0133,
+        "confusion_matrix": {
+          "tn": 2519,
+          "fp": 34,
+          "fn": 34,
+          "tp": 86
+        },
+        "n": 2673,
+        "positives": 120
+      },
+      "test": {
+        "threshold": 0.334013,
+        "fraud_precision": 0.6116,
+        "fraud_recall": 0.6167,
+        "fraud_f1": 0.6141,
+        "pr_auc_average_precision": 0.6541,
+        "roc_auc": 0.7907,
+        "false_positive_rate": 0.0184,
+        "confusion_matrix": {
+          "tn": 2506,
+          "fp": 47,
+          "fn": 46,
+          "tp": 74
+        },
+        "n": 2673,
+        "positives": 120
+      }
+    }
+  },
+  "deployed_model": "B_word_char_tfidf_calibrated_linear_svm"
+}

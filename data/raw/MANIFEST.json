@@ -1,0 +1,38 @@
+{
+  "dataset": "EMSCAD (Employment Scam Aegean Dataset)",
+  "file": "fake_job_postings.csv",
+  "sha256": "59253295129d8b6a27607f9904f7d4ddf4dbb0ee35e079c7eb51b58b5e62bf60",
+  "bytes": 50061601,
+  "rows": 17880,
+  "positives": 866,
+  "columns": [
+    "job_id",
+    "title",
+    "location",
+    "department",
+    "salary_range",
+    "company_profile",
+    "description",
+    "requirements",
+    "benefits",
+    "telecommuting",
+    "has_company_logo",
+    "has_questions",
+    "employment_type",
+    "required_experience",
+    "required_education",
+    "industry",
+    "function",
+    "fraudulent"
+  ],
+  "matches_published_counts": true,
+  "published_counts": {
+    "rows": 17880,
+    "fraudulent": 866,
+    "reference": "Vidros et al., Future Internet 9(1):6, 2017; http://emscad.samos.aegean.gr/"
+  },
+  "source_url": "https://www.kaggle.com/datasets/shivamb/real-or-fake-fake-jobposting-prediction (archive.zip, sha256 f16bb321da9fb38afb9a028a63a7d9d480889beda9342735927f00f4b2bd15ec)",
+  "license_note": "CC0: Public Domain, as shown on the Kaggle dataset page on 2026-12-11. Kaggle page credits the University of the Aegean EMSCAD (http://emscad.samos.aegean.gr/).",
+  "retrieved_by": "Kaggle web download in the built-in browser after user sign-in; copied from the user's Downloads by Claude",
+  "registered_at": "2026-12-10T19:34:25+00:00"
+}

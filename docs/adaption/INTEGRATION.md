@@ -5,8 +5,24 @@ introspecting the official `adaption` Python package v0.21.0 (`pip install "adap
 
 ## Current account state (as reported by the project owner)
 - Credits: 1,750 initially; 100 spent on dataset generation.
-- Adaptive Data job `recruitment_fraud_assessment`, 1,000 synthetic instruction–response rows, running.
+- Adaptive Data job `recruitment_fraud_assessment` finished: 1,000 rows, dataset ID `f799cb80-38bf-480b-abd9-31074cdad92f`.
+  The export file has not yet been provided to this repository, so it has not been audited.
 - No AutoScientist run has been started. No trained model exists.
+
+## Minimum dataset and augmentation (re-verified 2026-12-11)
+- Instruction (SFT) runs need at least 1,000 *effective* rows; alignment (DPO) runs need 12,000 effective
+  preference pairs (docs: Running AutoScientist).
+- Augmented rows count toward the effective minimum. `augmentation_domain_rows` / `augmentation_general_rows`
+  on `autoscientist.create`, or `datasets.augment` beforehand; 20,000 domain rows is a recommended target,
+  not a requirement (docs: Data augmentation).
+- The docs imply AutoScientist holds out its own evaluation set (the DPO fraction "applies to the pairs left
+  after the evaluation holdout"); the holdout size is not documented.
+- Pricing is not documented in the pages reviewed, but the SDK (`DatasetAugmentParams`, v0.21.0) has
+  `estimate=True`, which "validates the request and returns the estimated credit cost without starting a run or
+  creating a dataset". `python -m recruitshield_ml.adaption_data.estimate --dataset-id <ID>` uses it.
+- Consequence: if the audit rejects any rows, the accepted set falls below 1,000 and needs augmentation (quote
+  first) or regeneration. Keeping a local hold-out from the same 1,000 rows is not affordable; independent
+  evaluation is RECRUIT-BENCH v1 (frozen, fictional) plus EMSCAD-derived and real consented cases.
 
 ## Verified calls used
 | Purpose | Call | Credits |
@@ -29,7 +45,8 @@ Upload format from the quickstart: CSV with `instruction`/`response` columns, `p
    plus the counterfactual suite; b) generate more rows; c) use AutoScientist's augmentation parameters
    (`augmentation_domain_rows`, `augmentation_general_rows`), which the quickstart recommends but which may consume credits.
 2. **Credit cost of a training run** is not documented on the pages reviewed. Check in the app before launching.
-3. **Inference**: the download is a LoRA adapter (`adapter_config.json`, `adapter_model.safetensors`,
+3. **Inference** (status 2026-12-11: still undocumented by Adaption; the Inference Stacks pages list hosted
+   models only and never mention AutoScientist outputs): the download is a LoRA adapter (`adapter_config.json`, `adapter_model.safetensors`,
    `tokenizer.json`, `trainer_state.json`). The docs reviewed do not describe serving it or say whether the base
    model weights are included. Local inference (e.g. transformers + PEFT with the base model named in
    `adapter_config.json`) is plausible but **unverified**; GPU/RAM needs depend on the chosen base model. Until a
@@ -48,3 +65,25 @@ python -m recruitshield_ml.adaption_data.validate data/adaption/recruitment_frau
 ```
 Review `data/adaption/validation_report.json` (parse rate, label validity, span grounding, pair integrity,
 real-entity watch-list hits, provenance labels) before deciding on training.
+
+## Inference integration path (prepared, unverified)
+`backend/recruitshield/adaption/inference.py` loads the adapter the standard Hugging Face PEFT way
+(`AutoModelForCausalLM.from_pretrained(base)` then `PeftModel.from_pretrained(base, adapter_dir, is_trainable=False)`),
+using the tokenizer shipped in the archive. Install with `pip install -e "backend[inference]"` (+ `inference-4bit`).
+Configure with `RECRUITSHIELD_ADAPTION_CHECKPOINT` (archive or folder), optional
+`RECRUITSHIELD_ADAPTION_BASE_MODEL`, `RECRUITSHIELD_ADAPTION_4BIT=1`, and `RECRUITSHIELD_PROMPT_TEMPLATE`
+(must match the training instruction format once the dataset is inspected). Archive extraction rejects absolute
+paths, `..` and links.
+
+Hardware (owner's PC: RTX 5050 8 GB VRAM, ~16 GB RAM): choose a base model of ≤ 4B parameters for local
+inference — e.g. Qwen 3.5 0.8B (fp16), Llama 3.2 3B or Gemma 3 4B (4-bit). Larger supported bases (Llama 3.3 70B,
+gpt-oss 120B, …) cannot be served locally on this machine. Confirm sizes with `autoscientist.list_models()`.
+
+The model's output changes the final category under the evidence constraints in ADR-0009; it is not a side panel.
+
+## Recommended authorized training plan (not executed)
+1. Fetch the export, run `python -m recruitshield_ml.adaption_data.audit <file>`; fix or regenerate rejects.
+2. Quote augmentation with `estimate.py` to reach ≥ 1,000 effective rows (or more) and record the credit cost.
+3. After the owner's explicit approval: `autoscientist.create(dataset_id=…, model=<≤4B base>, augmentation_*=…)`
+   with `i_authorize_credit_spend=True` and `RECRUITSHIELD_ALLOW_PAID_ADAPTION_JOBS=1`.
+4. Download the checkpoint, inspect it, run RECRUIT-BENCH v1 as `rules+adaption_trained` and compare with `rules-v0.1`.

@@ -1,0 +1,37 @@
+{
+  "seed": 2026,
+  "grouping": {
+    "exact_text_links": 2131,
+    "near_duplicate_links": 123262,
+    "company_profile_links": 12860,
+    "groups": 4411,
+    "largest_group": 726,
+    "singleton_groups": 3067
+  },
+  "splits": {
+    "train": {
+      "rows": 12534,
+      "fraudulent": 626,
+      "positive_rate": 0.0499,
+      "groups": 3191
+    },
+    "validation": {
+      "rows": 2673,
+      "fraudulent": 120,
+      "positive_rate": 0.0449,
+      "groups": 680
+    },
+    "test": {
+      "rows": 2673,
+      "fraudulent": 120,
+      "positive_rate": 0.0449,
+      "groups": 540
+    }
+  },
+  "leakage_checks": {
+    "groups_spanning_splits": 0,
+    "exact_texts_spanning_splits": 0,
+    "near_duplicate_pairs_spanning_splits": 0,
+    "passed": true
+  }
+}

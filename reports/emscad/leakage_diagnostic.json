@@ -1,0 +1,83 @@
+{
+  "model": "A_tfidf_logreg",
+  "seed": 2026,
+  "grouped": {
+    "selected_C": 1.0,
+    "validation": {
+      "threshold": 0.491553,
+      "fraud_precision": 0.7179,
+      "fraud_recall": 0.7,
+      "fraud_f1": 0.7089,
+      "pr_auc_average_precision": 0.681,
+      "roc_auc": 0.9484,
+      "false_positive_rate": 0.0129,
+      "confusion_matrix": {
+        "tn": 2520,
+        "fp": 33,
+        "fn": 36,
+        "tp": 84
+      },
+      "n": 2673,
+      "positives": 120
+    },
+    "test": {
+      "threshold": 0.491553,
+      "fraud_precision": 0.7912,
+      "fraud_recall": 0.6,
+      "fraud_f1": 0.6825,
+      "pr_auc_average_precision": 0.6796,
+      "roc_auc": 0.8162,
+      "false_positive_rate": 0.0074,
+      "confusion_matrix": {
+        "tn": 2534,
+        "fp": 19,
+        "fn": 48,
+        "tp": 72
+      },
+      "n": 2673,
+      "positives": 120
+    }
+  },
+  "random": {
+    "selected_C": 16.0,
+    "validation": {
+      "threshold": 0.431773,
+      "fraud_precision": 0.9407,
+      "fraud_recall": 0.8538,
+      "fraud_f1": 0.8952,
+      "pr_auc_average_precision": 0.9209,
+      "roc_auc": 0.9838,
+      "false_positive_rate": 0.0027,
+      "confusion_matrix": {
+        "tn": 2545,
+        "fp": 7,
+        "fn": 19,
+        "tp": 111
+      },
+      "n": 2682,
+      "positives": 130
+    },
+    "test": {
+      "threshold": 0.431773,
+      "fraud_precision": 0.9219,
+      "fraud_recall": 0.9077,
+      "fraud_f1": 0.9147,
+      "pr_auc_average_precision": 0.9498,
+      "roc_auc": 0.9907,
+      "false_positive_rate": 0.0039,
+      "confusion_matrix": {
+        "tn": 2542,
+        "fp": 10,
+        "fn": 12,
+        "tp": 118
+      },
+      "n": 2682,
+      "positives": 130
+    }
+  },
+  "random_test_rows_with_group_mate_in_train": 2194,
+  "random_test_rows": 2682,
+  "delta_test_pr_auc_random_minus_grouped": 0.2702,
+  "delta_test_f1_random_minus_grouped": 0.2322,
+  "note": "Each scheme's test split is scored once after selection on that scheme's validation split."
+}

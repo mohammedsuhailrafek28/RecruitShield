@@ -16,6 +16,7 @@ frontend/next-env.d.ts
 # Data and artifacts (large / licensed / regenerated)
 data/raw/*
 !data/raw/README.md
+!data/raw/MANIFEST.json
 data/processed/*
 !data/processed/.gitkeep
 data/*.sqlite3
