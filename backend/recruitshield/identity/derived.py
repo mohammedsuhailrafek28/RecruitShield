@@ -63,6 +63,6 @@ def conduct_evidence(signals: list[Signal]) -> list[Evidence]:
     for s in signals:
         if s.severity == "high" and s.source == SourceType.RECRUITER_MESSAGE:
             out.append(_derived(f"conduct:{s.kind}", Dimension.AUTHORIZATION, Stance.CONTRADICTS,
-                                f"Recruiter message contains a {s.kind.replace('_', ' ')} ('{s.quote[:80]}'), conduct inconsistent with authorized recruitment.",
+                                f"Recruiter message contains a high-severity indicator ({s.kind.replace('_', ' ')}: '{s.quote[:80]}'), conduct inconsistent with authorized recruitment.",
                                 0.45, signal=s.kind))
     return out
