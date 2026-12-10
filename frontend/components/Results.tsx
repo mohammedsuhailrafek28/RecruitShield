@@ -128,7 +128,10 @@ export function Results({ inv }: { inv: Investigation }) {
     <div className="space-y-4">
       {inv.risk && risk && (
         <section className={`rounded-lg p-4 ${risk.cls}`}>
-          <p className="text-xs font-semibold uppercase tracking-widest opacity-80">Risk assessment · rule-based</p>
+          <p className="text-xs font-semibold uppercase tracking-widest opacity-80">
+            Risk assessment · decided by {inv.risk.decided_by.replaceAll("_", " ")}
+            {inv.risk.decided_by.includes("mock") && " (MOCK — not a trained model)"}
+          </p>
           <h2 className="text-2xl font-bold">{risk.label}</h2>
           <p className="text-sm opacity-90">{risk.blurb}</p>
           <div className="mt-3 flex flex-wrap gap-4 text-xs">
@@ -139,6 +142,12 @@ export function Results({ inv }: { inv: Investigation }) {
           <ul className="mt-2 list-disc space-y-0.5 pl-5 text-sm">
             {inv.risk.rationale.map((r) => <li key={r}>{r}</li>)}
           </ul>
+          {inv.risk.model_influence.length > 0 && (
+            <div className="mt-3 rounded bg-black/15 p-2 text-xs">
+              <p className="font-semibold">Model influence (evidence-constrained){inv.risk.rules_category && inv.risk.rules_category !== inv.risk.category ? ` — rules alone: ${pretty(inv.risk.rules_category)}` : ""}</p>
+              <ul className="list-disc pl-5">{inv.risk.model_influence.map((m) => <li key={m}>{m}</li>)}</ul>
+            </div>
+          )}
         </section>
       )}
 
@@ -146,7 +155,7 @@ export function Results({ inv }: { inv: Investigation }) {
         <ol className="list-decimal space-y-1 pl-5 text-sm">{inv.recommended_steps.map((s) => <li key={s}>{s}</li>)}</ol>
       </Section>
 
-      <Section title="Inference channels" aside={<span className="text-xs text-muted">Only the rule-based channel decides the category</span>}>
+      <Section title="Inference channels" aside={<span className="text-xs text-muted">Rules decide from evidence; the Adaption model can raise the category only with grounded spans</span>}>
         <div className="grid gap-2 md:grid-cols-3">{inv.models.map((m) => <ModelChannel key={m.inference_mode} m={m} />)}</div>
       </Section>
 

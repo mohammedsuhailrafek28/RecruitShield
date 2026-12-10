@@ -119,6 +119,9 @@ export interface RiskAssessment {
   evidence_coverage: number;
   uncertainty: string;
   rationale: string[];
+  decided_by: string;
+  rules_category: string | null;
+  model_influence: string[];
 }
 
 export interface Investigation {

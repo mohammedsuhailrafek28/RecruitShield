@@ -174,6 +174,21 @@ class RiskAssessment(BaseModel):
     evidence_coverage: float  # fraction of identity dimensions with a resolved status
     uncertainty: str
     rationale: list[str]
+    decided_by: str = "rules"  # rules | rules+adaption_trained | rules+adaption_mock_offline
+    rules_category: str | None = None  # category before any model influence
+    model_influence: list[str] = Field(default_factory=list)  # applied and rejected model effects, with reasons
+
+
+class ModelAdvice(BaseModel):
+    """Structured output of the Adaption-trained model (or the labelled offline mock)."""
+
+    source: str  # adaption_trained | adaption_mock_offline
+    parse_ok: bool
+    risk_label: str | None = None  # high_risk_indicator | review_required | unresolved
+    dims: dict[str, str] = Field(default_factory=dict)
+    spans: list[str] = Field(default_factory=list)
+    confidence: float | None = None
+    raw: str = ""
 
 
 class Investigation(BaseModel):

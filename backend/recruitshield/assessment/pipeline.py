@@ -10,12 +10,14 @@ import httpx
 
 from ..adaption import adapter as adaption_adapter
 from ..adaption import mock as adaption_mock
+from ..adaption.inference import Advisor, configured_advisor
 from ..core.claims import detect_signals, extract_claims
 from ..core.schemas import (
     Dimension,
     Evidence,
     Investigation,
     InvestigationRequest,
+    ModelAdvice,
     ModelOutput,
     ProviderStatus,
     SourceType,
@@ -29,6 +31,7 @@ from ..providers.base import InvestigationContext, ProviderOutput, finish
 from ..providers.external import default_providers
 from ..providers.safety import Resolver
 from ..salary.normalize import compare_salary
+from .model_fusion import integrate
 from .selective import assess_risk, recommended_steps
 
 ProgressFn = Callable[[Investigation], None]
@@ -56,6 +59,7 @@ def run_investigation(
     providers: list | None = None,  # type: ignore[type-arg]
     progress: ProgressFn | None = None,
     resolver: Resolver | None = None,
+    advisor: Advisor | None = None,
 ) -> Investigation:
     inv = Investigation(investigation_id=investigation_id or uuid.uuid4().hex[:16], status="running")
 
@@ -102,12 +106,22 @@ def run_investigation(
         step("fusion", "done")
 
         inv.models = [_rules_output(len(inv.signals)), baseline.predict(req.job_text)]
-        if adaption_mock.enabled():
-            inv.models.append(adaption_mock.predict(req.job_text + "\n" + req.recruiter_message))
+        advisor = advisor if advisor is not None else _default_advisor()
+        advice = None
+        if advisor is not None:
+            step("model", "running", advisor.source)
+            try:
+                advice = advisor.advise(req, _evidence_summary(inv))
+            except Exception as exc:  # noqa: BLE001 - model failure must not break the investigation
+                inv.models.append(ModelOutput(inference_mode=advisor.source, available=False, detail=f"Model call failed: {type(exc).__name__}: {exc}"))
+            else:
+                inv.models.append(_advice_output(advice))
+            step("model", "done", advisor.source)
         else:
             inv.models.append(adaption_adapter.trained_model_output())
 
-        inv.risk = assess_risk(inv.signals, inv.identity, inv.contradictions, inv.salary)
+        rules_risk = assess_risk(inv.signals, inv.identity, inv.contradictions, inv.salary)
+        inv.risk = integrate(rules_risk, inv.identity, advice, f"{req.job_text}\n{req.recruiter_message}")
         inv.recommended_steps = recommended_steps(inv.identity, inv.signals)
         inv.explanations = _explain(inv)
         inv.limitations = LIMITATIONS + ([] if req.live_providers else ["Live lookups were disabled: only submitted material and user-reported evidence were assessed."])
@@ -151,3 +165,25 @@ def _explain(inv: Investigation) -> list[str]:
     if inv.salary:
         out.append(f"Salary: {inv.salary.status.replace('_', ' ')}. {inv.salary.note}")
     return out
+
+
+def _default_advisor() -> Advisor | None:
+    if adaption_mock.enabled():
+        return adaption_mock.MockAdvisor()
+    return configured_advisor()
+
+
+def _advice_output(advice: ModelAdvice) -> ModelOutput:
+    if advice.source == adaption_mock.MOCK_MODE:
+        return adaption_mock.as_output(advice)
+    return ModelOutput(inference_mode="adaption_trained", available=advice.parse_ok, label=advice.risk_label, score=advice.confidence,
+                       detail="Adaption-trained LoRA model; its advice is applied under evidence constraints (see risk.model_influence).",
+                       warnings=[] if advice.parse_ok else ["Model output could not be parsed."])
+
+
+def _evidence_summary(inv: Investigation) -> str:
+    lines = []
+    for e in inv.evidence[:40]:
+        dim = e.dimension.value if e.dimension else "context"
+        lines.append(f"- [{e.source_type.value}/{e.verification_status.value}] {dim}: {e.stance.value} — {e.supporting_text[:200]}")
+    return "\n".join(lines)
