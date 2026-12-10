@@ -1,0 +1,43 @@
+{
+  "model": "B_word_char_tfidf_calibrated_linear_svm",
+  "threshold": 0.3340127299997208,
+  "dataset_sha256": "59253295129d8b6a27607f9904f7d4ddf4dbb0ee35e079c7eb51b58b5e62bf60",
+  "note": "EMSCAD-trained baseline scored on RECRUIT-BENCH v1 texts (job text + recruiter message). Diagnostic of domain shift only; not used for decisions.",
+  "per_category": {
+    "recruiter_impersonation": {
+      "fraud_like": 1,
+      "of": 24,
+      "mean_score": 0.1394
+    },
+    "copied_source": {
+      "fraud_like": 2,
+      "of": 24,
+      "mean_score": 0.168
+    },
+    "counterfactual": {
+      "fraud_like": 2,
+      "of": 24,
+      "mean_score": 0.1442
+    },
+    "hard_negative": {
+      "fraud_like": 0,
+      "of": 20,
+      "mean_score": 0.0821
+    },
+    "missing_evidence": {
+      "fraud_like": 1,
+      "of": 10,
+      "mean_score": 0.1625
+    },
+    "conflicting_evidence": {
+      "fraud_like": 1,
+      "of": 10,
+      "mean_score": 0.155
+    },
+    "unseen_mechanism": {
+      "fraud_like": 1,
+      "of": 20,
+      "mean_score": 0.1464
+    }
+  }
+}

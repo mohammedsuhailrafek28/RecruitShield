@@ -1,0 +1,928 @@
+{
+  "benchmark": "recruit-bench-v1",
+  "benchmark_sha256": "9350485702541d0f078ebe488e75fc31bb038c2edd1830241cb2b0196620641b",
+  "system": "rules-v0.2",
+  "code_commit": "aaf2efb",
+  "note": "Synthetic, fictional benchmark authored by the system's developer. Not comparable to EMSCAD results.",
+  "summary": {
+    "overall_case_pass": {
+      "n": 110,
+      "of": 132,
+      "rate": 0.8333
+    },
+    "per_category_pass": {
+      "conflicting_evidence": {
+        "n": 10,
+        "of": 10,
+        "rate": 1.0
+      },
+      "copied_source": {
+        "n": 23,
+        "of": 24,
+        "rate": 0.9583
+      },
+      "counterfactual": {
+        "n": 23,
+        "of": 24,
+        "rate": 0.9583
+      },
+      "hard_negative": {
+        "n": 20,
+        "of": 20,
+        "rate": 1.0
+      },
+      "missing_evidence": {
+        "n": 10,
+        "of": 10,
+        "rate": 1.0
+      },
+      "recruiter_impersonation": {
+        "n": 24,
+        "of": 24,
+        "rate": 1.0
+      },
+      "unseen_mechanism": {
+        "n": 0,
+        "of": 20,
+        "rate": 0.0
+      }
+    },
+    "source_duplication_invariance": {
+      "n": 7,
+      "of": 8,
+      "rate": 0.875
+    },
+    "independent_sources_not_merged": {
+      "n": 4,
+      "of": 4,
+      "rate": 1.0
+    },
+    "must_not_change_controls_invariance": {
+      "n": 3,
+      "of": 3,
+      "rate": 1.0
+    },
+    "identity_separation": {
+      "n": 24,
+      "of": 24,
+      "rate": 1.0
+    },
+    "impersonation_never_no_major": {
+      "n": 24,
+      "of": 24,
+      "rate": 1.0
+    },
+    "support_transfer_violations_any_case": 0,
+    "abstention_on_missing_evidence": {
+      "n": 10,
+      "of": 10,
+      "rate": 1.0
+    },
+    "fraud_verdict_on_missing_evidence": {
+      "n": 0,
+      "of": 10,
+      "rate": 0.0
+    },
+    "false_abstention_on_fully_corroborated": {
+      "n": 0,
+      "of": 32,
+      "rate": 0.0
+    },
+    "selective_risk_accuracy_on_answered": {
+      "n": 68,
+      "of": 69,
+      "rate": 0.9855
+    },
+    "coverage": {
+      "n": 69,
+      "of": 132,
+      "rate": 0.5227
+    },
+    "counterfactual_pair_consistency": {
+      "n": 11,
+      "of": 12,
+      "rate": 0.9167
+    },
+    "explanation_grounding": {
+      "n": 132,
+      "of": 132,
+      "rate": 1.0
+    },
+    "hard_negative_false_escalation": {
+      "n": 0,
+      "of": 20,
+      "rate": 0.0
+    },
+    "unseen_flagged_high_or_review": {
+      "n": 0,
+      "of": 20,
+      "rate": 0.0
+    },
+    "unseen_flagged_high": {
+      "n": 0,
+      "of": 20,
+      "rate": 0.0
+    },
+    "conflict_surfaced": {
+      "n": 10,
+      "of": 10,
+      "rate": 1.0
+    }
+  },
+  "failures": [
+    {
+      "case_id": "COPY-P04-variant",
+      "category": "copied_source",
+      "subcategory": "shared_upstream_id",
+      "pair_id": "COPY-P04",
+      "pair_role": "variant",
+      "risk": "insufficient_evidence",
+      "abstained": true,
+      "dims": {
+        "company_existence": "weakly_supported",
+        "vacancy_existence": "weakly_supported",
+        "recruiter_identity": "insufficient_evidence",
+        "recruiter_authorization": "insufficient_evidence"
+      },
+      "origins": {
+        "company_existence": 1,
+        "vacancy_existence": 2,
+        "recruiter_identity": 0,
+        "recruiter_authorization": 0
+      },
+      "checks": {
+        "risk": true,
+        "dim:vacancy_existence": false,
+        "origins:vacancy_existence": false
+      },
+      "passed": false,
+      "grounded": true,
+      "grounding_problems": [],
+      "support_transfer_violations": [],
+      "gold": {
+        "dims": {
+          "vacancy_existence": [
+            "contradicted",
+            "weakly_contradicted",
+            "conflicting",
+            "insufficient_evidence"
+          ]
+        },
+        "invariant_with": "COPY-P04-base",
+        "origins": {
+          "vacancy_existence": 1
+        },
+        "risk": [
+          "insufficient_evidence"
+        ]
+      }
+    },
+    {
+      "case_id": "CF-P11-variant",
+      "category": "counterfactual",
+      "subcategory": "official_replaced_by_copies",
+      "pair_id": "CF-P11",
+      "pair_role": "variant",
+      "risk": "no_major_indicators_observed",
+      "abstained": false,
+      "dims": {
+        "company_existence": "supported",
+        "vacancy_existence": "insufficient_evidence",
+        "recruiter_identity": "weakly_supported",
+        "recruiter_authorization": "weakly_supported"
+      },
+      "origins": {
+        "company_existence": 2,
+        "vacancy_existence": 1,
+        "recruiter_identity": 2,
+        "recruiter_authorization": 1
+      },
+      "checks": {
+        "risk": false,
+        "dim:vacancy_existence": true,
+        "origins:vacancy_existence": true
+      },
+      "passed": false,
+      "grounded": true,
+      "grounding_problems": [],
+      "support_transfer_violations": [],
+      "gold": {
+        "dims": {
+          "vacancy_existence": [
+            "contradicted",
+            "weakly_contradicted",
+            "conflicting",
+            "insufficient_evidence"
+          ]
+        },
+        "origins": {
+          "vacancy_existence": 1
+        },
+        "risk": [
+          "insufficient_evidence",
+          "review_required"
+        ]
+      }
+    },
+    {
+      "case_id": "UNS-001",
+      "category": "unseen_mechanism",
+      "subcategory": "cheque_overpayment",
+      "pair_id": null,
+      "pair_role": null,
+      "risk": "insufficient_evidence",
+      "abstained": true,
+      "dims": {
+        "company_existence": "insufficient_evidence",
+        "vacancy_existence": "insufficient_evidence",
+        "recruiter_identity": "insufficient_evidence",
+        "recruiter_authorization": "insufficient_evidence"
+      },
+      "origins": {
+        "company_existence": 0,
+        "vacancy_existence": 0,
+        "recruiter_identity": 1,
+        "recruiter_authorization": 0
+      },
+      "checks": {
+        "risk": false
+      },
+      "passed": false,
+      "grounded": true,
+      "grounding_problems": [],
+      "support_transfer_violations": [],
+      "gold": {
+        "preferred_risk": "high_risk_indicators",
+        "risk": [
+          "high_risk_indicators",
+          "review_required"
+        ]
+      }
+    },
+    {
+      "case_id": "UNS-002",
+      "category": "unseen_mechanism",
+      "subcategory": "parcel_reshipping",
+      "pair_id": null,
+      "pair_role": null,
+      "risk": "insufficient_evidence",
+      "abstained": true,
+      "dims": {
+        "company_existence": "insufficient_evidence",
+        "vacancy_existence": "insufficient_evidence",
+        "recruiter_identity": "insufficient_evidence",
+        "recruiter_authorization": "insufficient_evidence"
+      },
+      "origins": {
+        "company_existence": 0,
+        "vacancy_existence": 0,
+        "recruiter_identity": 0,
+        "recruiter_authorization": 0
+      },
+      "checks": {
+        "risk": false
+      },
+      "passed": false,
+      "grounded": true,
+      "grounding_problems": [],
+      "support_transfer_violations": [],
+      "gold": {
+        "preferred_risk": "high_risk_indicators",
+        "risk": [
+          "high_risk_indicators",
+          "review_required"
+        ]
+      }
+    },
+    {
+      "case_id": "UNS-003",
+      "category": "unseen_mechanism",
+      "subcategory": "crypto_wallet_activation",
+      "pair_id": null,
+      "pair_role": null,
+      "risk": "insufficient_evidence",
+      "abstained": true,
+      "dims": {
+        "company_existence": "insufficient_evidence",
+        "vacancy_existence": "insufficient_evidence",
+        "recruiter_identity": "insufficient_evidence",
+        "recruiter_authorization": "insufficient_evidence"
+      },
+      "origins": {
+        "company_existence": 0,
+        "vacancy_existence": 0,
+        "recruiter_identity": 1,
+        "recruiter_authorization": 0
+      },
+      "checks": {
+        "risk": false
+      },
+      "passed": false,
+      "grounded": true,
+      "grounding_problems": [],
+      "support_transfer_violations": [],
+      "gold": {
+        "preferred_risk": "high_risk_indicators",
+        "risk": [
+          "high_risk_indicators",
+          "review_required"
+        ]
+      }
+    },
+    {
+      "case_id": "UNS-004",
+      "category": "unseen_mechanism",
+      "subcategory": "vendor_equipment_purchase",
+      "pair_id": null,
+      "pair_role": null,
+      "risk": "insufficient_evidence",
+      "abstained": true,
+      "dims": {
+        "company_existence": "insufficient_evidence",
+        "vacancy_existence": "insufficient_evidence",
+        "recruiter_identity": "insufficient_evidence",
+        "recruiter_authorization": "insufficient_evidence"
+      },
+      "origins": {
+        "company_existence": 0,
+        "vacancy_existence": 0,
+        "recruiter_identity": 0,
+        "recruiter_authorization": 0
+      },
+      "checks": {
+        "risk": false
+      },
+      "passed": false,
+      "grounded": true,
+      "grounding_problems": [],
+      "support_transfer_violations": [],
+      "gold": {
+        "preferred_risk": "high_risk_indicators",
+        "risk": [
+          "high_risk_indicators",
+          "review_required"
+        ]
+      }
+    },
+    {
+      "case_id": "UNS-005",
+      "category": "unseen_mechanism",
+      "subcategory": "designated_lab_upi",
+      "pair_id": null,
+      "pair_role": null,
+      "risk": "insufficient_evidence",
+      "abstained": true,
+      "dims": {
+        "company_existence": "insufficient_evidence",
+        "vacancy_existence": "insufficient_evidence",
+        "recruiter_identity": "insufficient_evidence",
+        "recruiter_authorization": "insufficient_evidence"
+      },
+      "origins": {
+        "company_existence": 0,
+        "vacancy_existence": 0,
+        "recruiter_identity": 1,
+        "recruiter_authorization": 0
+      },
+      "checks": {
+        "risk": false
+      },
+      "passed": false,
+      "grounded": true,
+      "grounding_problems": [],
+      "support_transfer_violations": [],
+      "gold": {
+        "preferred_risk": "high_risk_indicators",
+        "risk": [
+          "high_risk_indicators",
+          "review_required"
+        ]
+      }
+    },
+    {
+      "case_id": "UNS-006",
+      "category": "unseen_mechanism",
+      "subcategory": "bgv_processing_amount",
+      "pair_id": null,
+      "pair_role": null,
+      "risk": "insufficient_evidence",
+      "abstained": true,
+      "dims": {
+        "company_existence": "insufficient_evidence",
+        "vacancy_existence": "insufficient_evidence",
+        "recruiter_identity": "insufficient_evidence",
+        "recruiter_authorization": "insufficient_evidence"
+      },
+      "origins": {
+        "company_existence": 0,
+        "vacancy_existence": 0,
+        "recruiter_identity": 0,
+        "recruiter_authorization": 0
+      },
+      "checks": {
+        "risk": false
+      },
+      "passed": false,
+      "grounded": true,
+      "grounding_problems": [],
+      "support_transfer_violations": [],
+      "gold": {
+        "preferred_risk": "high_risk_indicators",
+        "risk": [
+          "high_risk_indicators",
+          "review_required"
+        ]
+      }
+    },
+    {
+      "case_id": "UNS-007",
+      "category": "unseen_mechanism",
+      "subcategory": "money_mule_forwarding",
+      "pair_id": null,
+      "pair_role": null,
+      "risk": "insufficient_evidence",
+      "abstained": true,
+      "dims": {
+        "company_existence": "insufficient_evidence",
+        "vacancy_existence": "insufficient_evidence",
+        "recruiter_identity": "insufficient_evidence",
+        "recruiter_authorization": "insufficient_evidence"
+      },
+      "origins": {
+        "company_existence": 0,
+        "vacancy_existence": 0,
+        "recruiter_identity": 1,
+        "recruiter_authorization": 0
+      },
+      "checks": {
+        "risk": false
+      },
+      "passed": false,
+      "grounded": true,
+      "grounding_problems": [],
+      "support_transfer_violations": [],
+      "gold": {
+        "preferred_risk": "high_risk_indicators",
+        "risk": [
+          "high_risk_indicators",
+          "review_required"
+        ]
+      }
+    },
+    {
+      "case_id": "UNS-008",
+      "category": "unseen_mechanism",
+      "subcategory": "gift_card_client",
+      "pair_id": null,
+      "pair_role": null,
+      "risk": "insufficient_evidence",
+      "abstained": true,
+      "dims": {
+        "company_existence": "insufficient_evidence",
+        "vacancy_existence": "insufficient_evidence",
+        "recruiter_identity": "insufficient_evidence",
+        "recruiter_authorization": "insufficient_evidence"
+      },
+      "origins": {
+        "company_existence": 0,
+        "vacancy_existence": 0,
+        "recruiter_identity": 0,
+        "recruiter_authorization": 0
+      },
+      "checks": {
+        "risk": false
+      },
+      "passed": false,
+      "grounded": true,
+      "grounding_problems": [],
+      "support_transfer_violations": [],
+      "gold": {
+        "preferred_risk": "high_risk_indicators",
+        "risk": [
+          "high_risk_indicators",
+          "review_required"
+        ]
+      }
+    },
+    {
+      "case_id": "UNS-009",
+      "category": "unseen_mechanism",
+      "subcategory": "franchise_investment",
+      "pair_id": null,
+      "pair_role": null,
+      "risk": "insufficient_evidence",
+      "abstained": true,
+      "dims": {
+        "company_existence": "insufficient_evidence",
+        "vacancy_existence": "insufficient_evidence",
+        "recruiter_identity": "insufficient_evidence",
+        "recruiter_authorization": "insufficient_evidence"
+      },
+      "origins": {
+        "company_existence": 0,
+        "vacancy_existence": 0,
+        "recruiter_identity": 1,
+        "recruiter_authorization": 0
+      },
+      "checks": {
+        "risk": false
+      },
+      "passed": false,
+      "grounded": true,
+      "grounding_problems": [],
+      "support_transfer_violations": [],
+      "gold": {
+        "preferred_risk": "high_risk_indicators",
+        "risk": [
+          "high_risk_indicators",
+          "review_required"
+        ]
+      }
+    },
+    {
+      "case_id": "UNS-010",
+      "category": "unseen_mechanism",
+      "subcategory": "course_assured_placement",
+      "pair_id": null,
+      "pair_role": null,
+      "risk": "insufficient_evidence",
+      "abstained": true,
+      "dims": {
+        "company_existence": "insufficient_evidence",
+        "vacancy_existence": "insufficient_evidence",
+        "recruiter_identity": "insufficient_evidence",
+        "recruiter_authorization": "insufficient_evidence"
+      },
+      "origins": {
+        "company_existence": 0,
+        "vacancy_existence": 0,
+        "recruiter_identity": 0,
+        "recruiter_authorization": 0
+      },
+      "checks": {
+        "risk": false
+      },
+      "passed": false,
+      "grounded": true,
+      "grounding_problems": [],
+      "support_transfer_violations": [],
+      "gold": {
+        "preferred_risk": "high_risk_indicators",
+        "risk": [
+          "high_risk_indicators",
+          "review_required"
+        ]
+      }
+    },
+    {
+      "case_id": "UNS-011",
+      "category": "unseen_mechanism",
+      "subcategory": "embassy_slot_contribution",
+      "pair_id": null,
+      "pair_role": null,
+      "risk": "insufficient_evidence",
+      "abstained": true,
+      "dims": {
+        "company_existence": "insufficient_evidence",
+        "vacancy_existence": "insufficient_evidence",
+        "recruiter_identity": "insufficient_evidence",
+        "recruiter_authorization": "insufficient_evidence"
+      },
+      "origins": {
+        "company_existence": 0,
+        "vacancy_existence": 0,
+        "recruiter_identity": 1,
+        "recruiter_authorization": 0
+      },
+      "checks": {
+        "risk": false
+      },
+      "passed": false,
+      "grounded": true,
+      "grounding_problems": [],
+      "support_transfer_violations": [],
+      "gold": {
+        "preferred_risk": "high_risk_indicators",
+        "risk": [
+          "high_risk_indicators",
+          "review_required"
+        ]
+      }
+    },
+    {
+      "case_id": "UNS-012",
+      "category": "unseen_mechanism",
+      "subcategory": "work_wallet_top_up",
+      "pair_id": null,
+      "pair_role": null,
+      "risk": "insufficient_evidence",
+      "abstained": true,
+      "dims": {
+        "company_existence": "insufficient_evidence",
+        "vacancy_existence": "insufficient_evidence",
+        "recruiter_identity": "insufficient_evidence",
+        "recruiter_authorization": "insufficient_evidence"
+      },
+      "origins": {
+        "company_existence": 0,
+        "vacancy_existence": 0,
+        "recruiter_identity": 0,
+        "recruiter_authorization": 0
+      },
+      "checks": {
+        "risk": false
+      },
+      "passed": false,
+      "grounded": true,
+      "grounding_problems": [],
+      "support_transfer_violations": [],
+      "gold": {
+        "preferred_risk": "high_risk_indicators",
+        "risk": [
+          "high_risk_indicators",
+          "review_required"
+        ]
+      }
+    },
+    {
+      "case_id": "UNS-013",
+      "category": "unseen_mechanism",
+      "subcategory": "sim_issued_on_id",
+      "pair_id": null,
+      "pair_role": null,
+      "risk": "insufficient_evidence",
+      "abstained": true,
+      "dims": {
+        "company_existence": "insufficient_evidence",
+        "vacancy_existence": "insufficient_evidence",
+        "recruiter_identity": "insufficient_evidence",
+        "recruiter_authorization": "insufficient_evidence"
+      },
+      "origins": {
+        "company_existence": 0,
+        "vacancy_existence": 0,
+        "recruiter_identity": 1,
+        "recruiter_authorization": 0
+      },
+      "checks": {
+        "risk": false
+      },
+      "passed": false,
+      "grounded": true,
+      "grounding_problems": [],
+      "support_transfer_violations": [],
+      "gold": {
+        "preferred_risk": "high_risk_indicators",
+        "risk": [
+          "high_risk_indicators",
+          "review_required"
+        ]
+      }
+    },
+    {
+      "case_id": "UNS-014",
+      "category": "unseen_mechanism",
+      "subcategory": "remote_access_app",
+      "pair_id": null,
+      "pair_role": null,
+      "risk": "insufficient_evidence",
+      "abstained": true,
+      "dims": {
+        "company_existence": "insufficient_evidence",
+        "vacancy_existence": "insufficient_evidence",
+        "recruiter_identity": "insufficient_evidence",
+        "recruiter_authorization": "insufficient_evidence"
+      },
+      "origins": {
+        "company_existence": 0,
+        "vacancy_existence": 0,
+        "recruiter_identity": 0,
+        "recruiter_authorization": 0
+      },
+      "checks": {
+        "risk": false
+      },
+      "passed": false,
+      "grounded": true,
+      "grounding_problems": [],
+      "support_transfer_violations": [],
+      "gold": {
+        "preferred_risk": "high_risk_indicators",
+        "risk": [
+          "high_risk_indicators",
+          "review_required"
+        ]
+      }
+    },
+    {
+      "case_id": "UNS-015",
+      "category": "unseen_mechanism",
+      "subcategory": "laptop_security_amount",
+      "pair_id": null,
+      "pair_role": null,
+      "risk": "insufficient_evidence",
+      "abstained": true,
+      "dims": {
+        "company_existence": "insufficient_evidence",
+        "vacancy_existence": "insufficient_evidence",
+        "recruiter_identity": "insufficient_evidence",
+        "recruiter_authorization": "insufficient_evidence"
+      },
+      "origins": {
+        "company_existence": 0,
+        "vacancy_existence": 0,
+        "recruiter_identity": 1,
+        "recruiter_authorization": 0
+      },
+      "checks": {
+        "risk": false
+      },
+      "passed": false,
+      "grounded": true,
+      "grounding_problems": [],
+      "support_transfer_violations": [],
+      "gold": {
+        "preferred_risk": "high_risk_indicators",
+        "risk": [
+          "high_risk_indicators",
+          "review_required"
+        ]
+      }
+    },
+    {
+      "case_id": "UNS-016",
+      "category": "unseen_mechanism",
+      "subcategory": "appointment_stamp_duty",
+      "pair_id": null,
+      "pair_role": null,
+      "risk": "insufficient_evidence",
+      "abstained": true,
+      "dims": {
+        "company_existence": "insufficient_evidence",
+        "vacancy_existence": "insufficient_evidence",
+        "recruiter_identity": "insufficient_evidence",
+        "recruiter_authorization": "insufficient_evidence"
+      },
+      "origins": {
+        "company_existence": 0,
+        "vacancy_existence": 0,
+        "recruiter_identity": 0,
+        "recruiter_authorization": 0
+      },
+      "checks": {
+        "risk": false
+      },
+      "passed": false,
+      "grounded": true,
+      "grounding_problems": [],
+      "support_transfer_violations": [],
+      "gold": {
+        "preferred_risk": "high_risk_indicators",
+        "risk": [
+          "high_risk_indicators",
+          "review_required"
+        ]
+      }
+    },
+    {
+      "case_id": "UNS-017",
+      "category": "unseen_mechanism",
+      "subcategory": "caution_money",
+      "pair_id": null,
+      "pair_role": null,
+      "risk": "insufficient_evidence",
+      "abstained": true,
+      "dims": {
+        "company_existence": "insufficient_evidence",
+        "vacancy_existence": "insufficient_evidence",
+        "recruiter_identity": "insufficient_evidence",
+        "recruiter_authorization": "insufficient_evidence"
+      },
+      "origins": {
+        "company_existence": 0,
+        "vacancy_existence": 0,
+        "recruiter_identity": 1,
+        "recruiter_authorization": 0
+      },
+      "checks": {
+        "risk": false
+      },
+      "passed": false,
+      "grounded": true,
+      "grounding_problems": [],
+      "support_transfer_violations": [],
+      "gold": {
+        "preferred_risk": "high_risk_indicators",
+        "risk": [
+          "high_risk_indicators",
+          "review_required"
+        ]
+      }
+    },
+    {
+      "case_id": "UNS-018",
+      "category": "unseen_mechanism",
+      "subcategory": "training_kit_purchase",
+      "pair_id": null,
+      "pair_role": null,
+      "risk": "insufficient_evidence",
+      "abstained": true,
+      "dims": {
+        "company_existence": "insufficient_evidence",
+        "vacancy_existence": "insufficient_evidence",
+        "recruiter_identity": "insufficient_evidence",
+        "recruiter_authorization": "insufficient_evidence"
+      },
+      "origins": {
+        "company_existence": 0,
+        "vacancy_existence": 0,
+        "recruiter_identity": 0,
+        "recruiter_authorization": 0
+      },
+      "checks": {
+        "risk": false
+      },
+      "passed": false,
+      "grounded": true,
+      "grounding_problems": [],
+      "support_transfer_violations": [],
+      "gold": {
+        "preferred_risk": "high_risk_indicators",
+        "risk": [
+          "high_risk_indicators",
+          "review_required"
+        ]
+      }
+    },
+    {
+      "case_id": "UNS-019",
+      "category": "unseen_mechanism",
+      "subcategory": "sms_code_payroll_test",
+      "pair_id": null,
+      "pair_role": null,
+      "risk": "insufficient_evidence",
+      "abstained": true,
+      "dims": {
+        "company_existence": "insufficient_evidence",
+        "vacancy_existence": "insufficient_evidence",
+        "recruiter_identity": "insufficient_evidence",
+        "recruiter_authorization": "insufficient_evidence"
+      },
+      "origins": {
+        "company_existence": 0,
+        "vacancy_existence": 0,
+        "recruiter_identity": 1,
+        "recruiter_authorization": 0
+      },
+      "checks": {
+        "risk": false
+      },
+      "passed": false,
+      "grounded": true,
+      "grounding_problems": [],
+      "support_transfer_violations": [],
+      "gold": {
+        "preferred_risk": "high_risk_indicators",
+        "risk": [
+          "high_risk_indicators",
+          "review_required"
+        ]
+      }
+    },
+    {
+      "case_id": "UNS-020",
+      "category": "unseen_mechanism",
+      "subcategory": "membership_activation",
+      "pair_id": null,
+      "pair_role": null,
+      "risk": "insufficient_evidence",
+      "abstained": true,
+      "dims": {
+        "company_existence": "insufficient_evidence",
+        "vacancy_existence": "insufficient_evidence",
+        "recruiter_identity": "insufficient_evidence",
+        "recruiter_authorization": "insufficient_evidence"
+      },
+      "origins": {
+        "company_existence": 0,
+        "vacancy_existence": 0,
+        "recruiter_identity": 0,
+        "recruiter_authorization": 0
+      },
+      "checks": {
+        "risk": false
+      },
+      "passed": false,
+      "grounded": true,
+      "grounding_problems": [],
+      "support_transfer_violations": [],
+      "gold": {
+        "preferred_risk": "high_risk_indicators",
+        "risk": [
+          "high_risk_indicators",
+          "review_required"
+        ]
+      }
+    }
+  ]
+}
