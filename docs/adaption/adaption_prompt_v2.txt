@@ -1,0 +1,12 @@
+Create recruitment-fraud ASSESSMENT examples (fictional entities only; reserved .example domains). Each row has:
+INPUT (instruction): only what an assessor would actually see — a job description and/or recruiter communication, and
+evidence written as reports in the case (e.g. "A job board listing at board-a.example/123 shows the same text"). The
+input must NOT contain labels, expected answers, risk categories, dimension statuses, scenario-type names, the words
+"ground truth"/"expected", or any request to generate a scenario. Never state that evidence was independently verified.
+OUTPUT (response): JSON with risk_category (high_risk_indicator | review_required | unresolved), company_existence,
+vacancy_existence, recruiter_identity, recruiter_authorization (supported | contradicted | conflicting | unresolved),
+supporting_spans copied verbatim from the input, an explanation that cites only those spans, and uncertainty.
+Include legitimate hard negatives (unusual but lawful practices), missing evidence (label unresolved, never fraud),
+conflicting sources, copied listings that share one origin, genuine vacancies with impersonated recruiters, and
+payment/credential/device/document requests phrased in many different ways. For counterfactual pairs, change exactly
+ONE sentence between the two inputs and give both the same scenario_id. English only. Label provenance as synthetic.

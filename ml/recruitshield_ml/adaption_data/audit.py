@@ -24,6 +24,7 @@ from pathlib import Path
 from typing import Any
 
 from ..dedup import near_duplicate_pairs
+from .leakage import pair_flags, row_flags
 from .validate import DIM_ALIASES, OUT_DIR, REAL_ENTITY_WATCHLIST, RISK_LABELS, SFT_MIN_ROWS, group_split, load_rows, normalize_row
 
 REPO = Path(__file__).resolve().parents[3]
@@ -90,6 +91,14 @@ def _scenario_family(r: dict[str, Any]) -> str:
     return "inferred:other"
 
 
+def _groups_by_scenario(norm: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
+    g: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for r in norm:
+        if r["scenario_id"]:
+            g[r["scenario_id"]].append(r)
+    return g
+
+
 def audit(path: Path) -> tuple[dict[str, Any], list[dict[str, Any]], list[dict[str, Any]]]:
     src_hash = hashlib.sha256(path.read_bytes()).hexdigest()
     rows = load_rows(path)
@@ -142,6 +151,26 @@ def audit(path: Path) -> tuple[dict[str, Any], list[dict[str, Any]], list[dict[s
         d = {k: (str(v).lower() if v else None) for k, v in r["dims"].items()}
         if d.get("recruiter_authorization") in POS and d.get("recruiter_identity") in NEG:
             reasons[i].append("label_inconsistent:authorized_but_recruiter_contradicted")
+
+    # target leakage / task alignment (Phase 2B)
+    leak_counter: Counter[str] = Counter()
+    for r in norm:
+        fl = row_flags(r["prompt"], r["spans"])
+        for k in fl:
+            leak_counter[k] += 1
+        for k in ("L1_embedded_ground_truth", "L2_explicit_expected_category", "L3_generation_task"):
+            if k in fl:
+                reasons[r["index"]].append(f"target_leakage:{k}")
+        if "L6_synthetic_evidence_as_retrieved" in fl:
+            warnings[r["index"]].append("L6_synthetic_evidence_as_retrieved")
+    pair_multi = 0
+    for g in _groups_by_scenario(norm).values():
+        for a in range(len(g)):
+            for b in range(a + 1, len(g)):
+                pf = pair_flags(g[a]["prompt"], g[b]["prompt"])
+                if "L4_multiple_causal_changes" in pf:
+                    pair_multi += 1
+                    warnings[g[b]["index"]].append("L4_counterfactual_changes_multiple_variables")
 
     # duplicates
     seen: dict[str, int] = {}
@@ -196,6 +225,7 @@ def audit(path: Path) -> tuple[dict[str, Any], list[dict[str, Any]], list[dict[s
         "duplicates": {"exact_duplicate_rows": sum(any(x.startswith("exact_duplicate") for x in reasons[r["index"]]) for r in norm),
                        "near_duplicate_pairs_within_scenario": len(within), "near_duplicate_pairs_across_scenarios": len(across)},
         "benchmark_contamination_rows": contamination,
+        "target_leakage": {**dict(leak_counter), "L4_pairs_with_multiple_changes": pair_multi},
         "rejection_reasons": dict(Counter(x.split(":")[0] if x.startswith("missing_dimension") else x for r in rejected for x in reasons[r["index"]] if not x.startswith("exact_duplicate_of"))
                                   | Counter("exact_duplicate" for r in rejected for x in reasons[r["index"]] if x.startswith("exact_duplicate_of"))),
         "warnings": dict(Counter(x.split("_with_row_")[0] for i in warnings for x in warnings[i])),

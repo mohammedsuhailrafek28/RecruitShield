@@ -83,7 +83,7 @@ def test_connection_failure_is_unavailable():
 
 
 def test_careers_page_found_but_title_absent_is_neutral_not_contradiction():
-    c = ctx(site({f"{DOM}/careers": (200, "<title>Careers</title><p>Software Engineer</p>")}))
+    c = ctx(site({f"{DOM}/careers": (200, "<title>Careers</title><h2>Open positions</h2><p>Software Engineer</p>")}))
     out = CareersPageProvider().run(c)
     assert out.run.status == ProviderStatus.SUCCESS
     vac = [e for e in out.evidence if e.dimension and e.dimension.value == "vacancy_existence"]
@@ -91,7 +91,7 @@ def test_careers_page_found_but_title_absent_is_neutral_not_contradiction():
 
 
 def test_careers_page_lists_title():
-    c = ctx(site({f"{DOM}/jobs": (200, "<title>Jobs</title><li>Data Analyst - Chennai</li>")}))
+    c = ctx(site({f"{DOM}/jobs": (200, "<title>Jobs</title><p>Apply now</p><li>Data Analyst - Chennai</li>")}))
     out = CareersPageProvider().run(c)
     assert any(e.stance == Stance.SUPPORTS and e.dimension.value == "vacancy_existence" for e in out.evidence)
 
@@ -183,3 +183,22 @@ def test_job_url_on_job_board_is_not_fetched():
         return httpx.Response(200, text="x")
     out = JobUrlProvider().run(ctx(handler, job_url="https://www.linkedin.com/jobs/view/123"))
     assert out.run.status == ProviderStatus.ACCESS_RESTRICTED and seen == []
+
+
+@pytest.mark.parametrize("html", [
+    "<title>careers \u00b7 CodeHost</title><p>README.md</p><p>12 commits</p><p>3 branches</p><p>Fork</p>",
+    "<title>Jobs \u00b7 CodeHost</title><p>Member since 2019</p><p>120 followers</p><p>Contributions in the last year</p>",
+    "<title>career \u00b7 GitLab</title><meta name='description' content='careers docs'>",
+])
+def test_repository_and_profile_pages_are_not_careers_pages(html):
+    c = ctx(site({f"{DOM}/careers": (200, html)}))
+    out = CareersPageProvider().run(c)
+    assert out.run.status == ProviderStatus.NO_EVIDENCE and not out.evidence
+    assert "rejected" in out.run.detail
+
+
+def test_real_careers_page_with_ats_link_accepted_without_apply_wording():
+    html = "<title>Careers at Northwind Analytica</title><a href='https://boards.greenhouse.io/northwind'>Openings</a>"
+    c = ctx(site({f"{DOM}/careers": (200, html)}))
+    out = CareersPageProvider().run(c)
+    assert out.run.status == ProviderStatus.SUCCESS and "northwind" in c.discovered["greenhouse"]

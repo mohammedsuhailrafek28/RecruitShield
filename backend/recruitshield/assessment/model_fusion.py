@@ -20,6 +20,12 @@ constrained so that it cannot manufacture evidence or override it:
       supporting evidence; recruiter and authorization never inherit support.
   E5  Abstention. If the rules abstained and the model is unresolved or
       ungrounded, the system still abstains.
+  E6  Mechanism check (Phase 2B). A verbatim quote is not enough: at least one
+      grounded span must describe an actionable mechanism — a request or
+      obligation to move money/value, hand over credentials, codes, identity
+      documents, accounts, SIMs or devices, or to buy/install/forward something —
+      and must not be negated ("we never charge any fee"). Harmless quotes such
+      as relocation reimbursement or a no-fee notice cannot raise the category.
 """
 
 from __future__ import annotations
@@ -32,6 +38,31 @@ _WS = re.compile(r"\s+")
 POSITIVE_WORDS = {"supported", "verified", "genuine", "confirmed", "legitimate", "weakly_supported"}
 RANK = {"insufficient_evidence": 0, "no_major_indicators_observed": 1, "review_required": 2, "high_risk_indicators": 3}
 MIN_SPAN_CHARS = 8
+
+_ACTION = (r"(?:pay|paying|paid|transfer|deposit|send|share|tell|give|provide|upload|submit|buy|purchase|order|install|invest|top[- ]?up|recharge|"
+           r"settle|clear|courier|forward|repack|dispatch|move|activate|enrol|enroll|register|return|refund|remit|wire|enter|type|read out|"
+           r"hand(?:\s+it)?\s+(?:over|to)|keep)")
+_OBJECT = (r"(?:fee|fees|deposit|charges?|amount|money|payment|balance|cheque|check|cash|upi|wallet|usdt|crypto|gift ?cards?|card numbers?|"
+           r"otp|code|password|pin|cvv|aadhaar|aadhar|pan|passport|bank|account|sim|app|laptop|equipment|kit|membership|course|parcels?|"
+           r"franchise|stamp duty|caution money|duty|imps|neft|rtgs|gpay|paytm|phonepe|cheque book|banking kit|debit card|credit card|card details|"
+           r"screen-?sharing|remote (?:support|access)|toolkit|₹|rs\.?|inr|\$|usd)")
+MECHANISM = re.compile(rf"\b{_ACTION}\b[^.!?\n]{{0,80}}?(?:\b{_OBJECT}\b|₹|\$)|\b{_OBJECT}\b[^.!?\n]{{0,60}}?\b{_ACTION}\b|(?:\b{_OBJECT}\b|₹)[^.!?\n]{{0,60}}?\b(?:is|are|will be|must be)\s+"
+                       rf"(?:collected|charged|payable|required|mandatory|due|cleared|adjusted)\b", re.I)
+NEGATED = re.compile(r"\b(?:no|never|not|without|free of|zero|don'?t|do not|does not|doesn'?t|will not|won'?t|at no cost)\b", re.I)
+
+
+# The mechanism must be asked of the candidate: second person, an obligation, an imperative opening,
+# or a passive obligation ("... is collected from new joiners"). "Interns receive a stipend paid by
+# bank transfer" describes the employer paying and is not a request.
+DIRECTED = re.compile(r"\b(?:you|your)\b|\b(?:must|need to|needs to|required to|have to|has to|kindly|please)\b", re.I)
+_IMPERATIVE_START = re.compile(rf"^\W*(?:(?:also|then|now|first|just|and)\W+)*(?:{_ACTION}|receive|open|visit|complete|bring|get|collect|log in|sign up)\b", re.I)
+_PASSIVE_OBLIGATION = re.compile(r"\b(?:is|are|will be|must be)\s+(?:collected|charged|payable|required|mandatory|due)\b", re.I)
+
+
+def mechanism_bearing(span: str) -> bool:
+    if not MECHANISM.search(span) or NEGATED.search(span):
+        return False
+    return bool(DIRECTED.search(span) or _IMPERATIVE_START.search(span) or _PASSIVE_OBLIGATION.search(span))
 
 
 def _norm(s: str) -> str:
@@ -62,6 +93,10 @@ def integrate(risk: RiskAssessment, identity: list[DimensionAssessment], advice:
     ok, bad = grounded_spans(advice, material)
     if bad:
         notes.append(f"{tag}: {len(bad)} cited span(s) not found in the material were discarded (E1).")
+    harmless = [x for x in ok if not mechanism_bearing(x)]
+    ok = [x for x in ok if mechanism_bearing(x)]
+    if harmless:
+        notes.append(f"{tag}: {len(harmless)} grounded span(s) describe no suspicious mechanism (or are negated) and cannot raise risk (E6).")
 
     # E4 — dimension claims never create support
     statuses = {d.dimension.value: d for d in identity}
@@ -77,7 +112,7 @@ def integrate(risk: RiskAssessment, identity: list[DimensionAssessment], advice:
     target = None
     if label == "high_risk_indicator":
         if not ok:
-            notes.append(f"{tag}: high-risk judgement without a grounded span — not applied (E1).")
+            notes.append(f"{tag}: high-risk judgement without a grounded, mechanism-bearing span — not applied (E1/E6).")
         else:
             target = "review_required" if all_supported else "high_risk_indicators"
             if all_supported:
@@ -86,7 +121,7 @@ def integrate(risk: RiskAssessment, identity: list[DimensionAssessment], advice:
         if ok:
             target = "review_required"
         else:
-            notes.append(f"{tag}: review judgement without a grounded span — not applied (E1).")
+            notes.append(f"{tag}: review judgement without a grounded, mechanism-bearing span — not applied (E1/E6).")
     elif label == "unresolved":
         notes.append(f"{tag}: model is unresolved; no change.")
 

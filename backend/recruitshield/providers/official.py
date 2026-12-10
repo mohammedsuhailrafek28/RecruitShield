@@ -19,6 +19,12 @@ CAREER_HOST_PREFIXES = ("careers", "jobs")  # careers.<domain>, jobs.<domain>
 # gitlab.com/jobs is a user profile and gitlab.com/career a repository — same domain, not careers pages.
 CAREERS_MARKER = re.compile(r"\b(?:careers?|jobs?|join (?:us|our team)|open (?:roles|positions)|work (?:with|at) us|we(?:'| a)re hiring|vacanc(?:y|ies)|openings)\b", re.I)
 _H1 = re.compile(r"<h1[^>]*>(.*?)</h1>", re.S | re.I)
+# Positive evidence that a page actually advertises jobs (title, description or body).
+JOB_CUES = re.compile(r"\b(?:apply(?: now| for)?|open (?:roles|positions)|job openings|current openings|view (?:all )?(?:jobs|roles|openings)|"
+                      r"we(?:'| a)re hiring|join (?:us|our team)|life at|career opportunities|explore (?:jobs|roles|careers))\b", re.I)
+# Structural signs of a code-hosting repository or a user/profile page served on the same domain.
+NON_CAREERS_CUES = re.compile(r"\b(?:commits?|branch(?:es)?|forks?|forked|merge requests?|pull requests?|repository|readme|"
+                              r"followers|following|contributions|member since|joined on|clone)\b", re.I)
 ATS_HOSTS = {
     "greenhouse": re.compile(r"(?:boards|job-boards)\.greenhouse\.io/(?:embed/job_board\?for=)?([A-Za-z0-9_-]+)", re.I),
     "lever": re.compile(r"jobs\.(?:eu\.)?lever\.co/([A-Za-z0-9_-]+)", re.I),
@@ -126,8 +132,16 @@ class CareersPageProvider:
                 continue
             h1 = _H1.search(res.text)
             heading = html_title(res.text) + " " + (re.sub(r"<[^>]+>", " ", h1.group(1)) if h1 else "")
+            page_title = sanitize_untrusted(html_title(res.text), 80)[0]
             if not CAREERS_MARKER.search(heading):
-                rejected.append(f"{url} exists but does not present itself as a careers page (title: {sanitize_untrusted(html_title(res.text), 80)[0]!r})")
+                rejected.append(f"{url} exists but does not present itself as a careers page (title: {page_title!r})")
+                continue
+            scan = f"{html_title(res.text)} {html_description(res.text)} {text[:20000]}"
+            non_careers = {m.group(0).lower() for m in NON_CAREERS_CUES.finditer(scan)}
+            has_ats = any(p.search(res.text) for p in ATS_HOSTS.values())
+            if len(non_careers) >= 2 or not (JOB_CUES.search(scan) or has_ats):
+                why = f"looks like a repository/profile page ({', '.join(sorted(non_careers))})" if len(non_careers) >= 2 else "no job-listing cues (apply/openings/ATS link)"
+                rejected.append(f"{url} titled {page_title!r} rejected: {why}")
                 continue
             evidence: list[Evidence] = []
             if title_claim:

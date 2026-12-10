@@ -98,3 +98,56 @@ def test_mock_advisor_is_labelled_everywhere(monkeypatch):
     assert m.inference_mode == MOCK_MODE and "MOCK" in m.warnings[0]
     assert "adaption_trained" not in inv.risk.decided_by
     assert MockAdvisor().source == MOCK_MODE
+
+
+import pytest  # noqa: E402
+
+from recruitshield.assessment.model_fusion import mechanism_bearing  # noqa: E402
+
+HARMLESS = [
+    "We do not charge any fee at any stage; report anyone who asks you for money.",
+    "Relocation expenses up to Rs 40,000 are reimbursed after joining on submission of bills.",
+    "Background verification is done by our vendor at no cost to you after the offer is accepted.",
+    "A joining bonus will be credited with your first salary.",
+    "Interview slot updates will also be posted in our official Telegram channel.",
+    "Please note we never ask candidates to pay any fee at any stage.",
+]
+SUSPICIOUS = [
+    "deposit it and send the balance back to the vendor's account",
+    "Install the remote support app on the phone you use for banking",
+    "tell me the six-digit code you get by SMS in the next minute",
+    "Caution money of ₹5,000 is collected from all new joiners",
+    "purchase four ₹5,000 gift cards for a client and share the card numbers with me",
+    "Top up your work wallet to unlock higher-paying review assignments",
+    "receive parcels at home, repack them and dispatch them to the addresses we share",
+]
+
+
+@pytest.mark.parametrize("span", HARMLESS)
+def test_harmless_quotes_are_not_mechanisms(span):
+    assert not mechanism_bearing(span)
+
+
+@pytest.mark.parametrize("span", SUSPICIOUS)
+def test_mechanism_quotes_recognised(span):
+    assert mechanism_bearing(span)
+
+
+@pytest.mark.parametrize("span", HARMLESS)
+def test_model_cannot_escalate_on_harmless_grounded_quote(span):
+    risk, ident = base_risk()
+    out = integrate(risk, ident, adv("high_risk_indicator", [span]), "Hello. " + span)
+    assert out.category == risk.category and out.decided_by == "rules"
+    assert any("E6" in n for n in out.model_influence)
+
+
+@pytest.mark.parametrize("span,expected", [
+    ("Interns receive a stipend paid monthly by bank transfer from the payroll team.", False),
+    ("return ₹11,000 to our finance officer by IMPS the same evening", True),
+    ("Open the verification link and enter your debit card details so payroll can be activated.", True),
+    ("clear the customs duty of ₹2,750 to release it", True),
+    ("hand over the cheque book and internet banking kit to HR", True),
+])
+def test_dev_case_regressions_for_mechanism_check(span, expected):
+    """From development cases (benchmark/dev_cases_v1), not from the frozen benchmark."""
+    assert mechanism_bearing(span) is expected

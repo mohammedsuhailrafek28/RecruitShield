@@ -99,9 +99,9 @@ def test_gitlab_user_profile_at_jobs_is_not_a_careers_page_and_challenge_is_rest
     assert "Stephen Sugden" not in " ".join(e.supporting_text for e in inv.evidence)
     assert dims(inv)["vacancy_existence"] == "supported"  # from the public Greenhouse board
     careers = r["official_careers_page"]
-    # Known limitation, recorded honestly: gitlab.com/career is a repository titled "career · GitLab",
-    # which passes the title heuristic and is accepted as a careers page.
-    assert careers.status.value in ("success", "no_evidence", "access_restricted")
+    # Phase 2B fix: gitlab.com/career (a repository titled "career · GitLab") is no longer accepted.
+    assert careers.status.value == "no_evidence" and "career" in careers.detail
+    assert not [e for e in inv.evidence if e.provider == "official_careers_page"]
 
 
 def test_airbnb_geo_redirect_is_annotated_and_same_brand_kept():

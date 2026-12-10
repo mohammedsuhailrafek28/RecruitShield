@@ -15,7 +15,9 @@ origin of their own and never contribute support weight.
 
 from __future__ import annotations
 
+import re
 from collections import defaultdict
+from urllib.parse import urlsplit
 
 from ..core.schemas import Evidence, OriginGroup, SourceType
 from ..core.text import canonical_url, containment, content_hash, jaccard, shingles, stable_id
@@ -74,6 +76,32 @@ def duplicate_pairs(items: list[Evidence]) -> list[tuple[str, str, str, float]]:
     return out
 
 
+_GENERIC_LABELS = {"www", "com", "org", "net", "io", "co", "in", "uk", "example", "jobs", "careers", "m", "app"}
+
+
+def _url_keys(url: str | None) -> tuple[set[str], set[str]]:
+    """(host labels, numeric ids in path/query) of a source URL."""
+    if not url:
+        return set(), set()
+    try:
+        u = urlsplit(url)
+    except ValueError:
+        return set(), set()
+    labels = {lbl for lbl in (u.hostname or "").lower().split(".") if lbl and lbl not in _GENERIC_LABELS}
+    ids = set(re.findall(r"\d{3,}", f"{u.path}?{u.query}"))
+    return labels, ids
+
+
+def upstream_matches_url(upstream: str, url: str | None) -> bool:
+    """A declared upstream id such as 'feed:jobportal-a:9103' refers to the listing at
+    https://jobportal-a.example/view/9103 when it names that host and that listing number."""
+    labels, ids = _url_keys(url)
+    if not labels or not ids:
+        return False
+    toks = set(re.split(r"[:/._\s]+", upstream.lower()))
+    return bool(toks & labels) and bool(toks & ids)
+
+
 def group_origins(items: list[Evidence], dimension_key: str | None = None) -> list[OriginGroup]:
     """Group evidence (already filtered to one dimension) into independent origins."""
     usable = [e for e in items if e.source_type != SourceType.SEARCH_RESULT]
@@ -100,6 +128,14 @@ def group_origins(items: list[Evidence], dimension_key: str | None = None) -> li
         for dep in e.depends_on:
             if dep in by_id:
                 uf.union(dep, e.evidence_id, "declared dependency")
+
+    # Declared upstream ids that point at another item's own URL (syndicated copy -> original listing).
+    for e in usable:
+        if not e.upstream_source_id:
+            continue
+        for o in usable:
+            if o.evidence_id != e.evidence_id and upstream_matches_url(e.upstream_source_id, o.source_url):
+                uf.union(o.evidence_id, e.evidence_id, f"declared upstream '{e.upstream_source_id}' matches source URL")
 
     for a, b, kind, sim in duplicate_pairs(usable):
         uf.union(a, b, f"{kind.replace('_', ' ')} (similarity {sim})")

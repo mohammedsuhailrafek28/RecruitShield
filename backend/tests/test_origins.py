@@ -69,3 +69,20 @@ def test_user_reported_is_discounted_and_self_assertion_has_no_authority():
     m = ev("m", V, SUP, SourceType.RECRUITER_MESSAGE, "x", vs=VerificationStatus.SELF_ASSERTED)
     assert group_origins([u], V.value)[0].authority == round(0.95 * 0.6, 3)
     assert group_origins([m], V.value)[0].authority == 0.0
+
+
+def test_declared_upstream_links_copies_to_original_listing():
+    """Regression for RECRUIT-BENCH v1 COPY-P04 (fixed after the freeze; fixture here is separate dev data)."""
+    original = ev("o", V, SUP, JB, "Tamarind Freight is hiring a dispatcher in Salem for night routes.", url="https://loadboard-z.example/post/58231")
+    copies = [ev(f"c{i}", V, SUP, JB, f"Mirror {i}: dispatcher at Tamarind Freight", url=f"https://mirror{i}.example/x/{i}", upstream="feed:loadboard-z:58231") for i in range(3)]
+    groups = group_origins([original] + copies, V.value)
+    assert len(groups) == 1 and any("matches source URL" in r for r in groups[0].reasons)
+
+
+def test_upstream_id_does_not_merge_unrelated_listing():
+    a = ev("a", V, SUP, JB, "x", url="https://loadboard-z.example/post/58231")
+    b = ev("b", V, SUP, JB, "y", url="https://loadboard-z.example/post/99999")
+    c = ev("c", V, SUP, JB, "z", url="https://mirror.example/1", upstream="feed:loadboard-z:58231")
+    groups = group_origins([a, b, c], V.value)
+    assert len(groups) == 2
+    assert {"a", "c"} in [set(g.evidence_ids) for g in groups]

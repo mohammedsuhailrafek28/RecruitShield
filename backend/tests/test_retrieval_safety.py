@@ -147,7 +147,7 @@ def test_site_that_does_not_name_company_is_not_official_support():
 def test_missing_vacancy_on_careers_page_stays_unresolved_end_to_end():
     def handler(r):
         if r.url.path == "/careers":
-            return httpx.Response(200, text="<title>Northwind Analytica careers</title><p>Plant Operator</p>", headers={"content-type": "text/html"})
+            return httpx.Response(200, text="<title>Northwind Analytica careers</title><p>Open positions</p><p>Plant Operator</p>", headers={"content-type": "text/html"})
         return httpx.Response(404)
     req = InvestigationRequest(company_name="Northwind Analytica", company_domain=DOM, vacancy_title="Data Analyst", live_providers=True,
                                recruiter_message="Hello from HR")
