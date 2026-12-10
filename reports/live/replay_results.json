@@ -1,0 +1,176 @@
+[
+ {
+  "company": "Discord",
+  "title": "Data Engineer",
+  "identity": {
+   "company_existence": "supported",
+   "vacancy_existence": "supported",
+   "recruiter_identity": "insufficient_evidence",
+   "recruiter_authorization": "insufficient_evidence"
+  },
+  "risk": "insufficient_evidence",
+  "providers": {
+   "official_website": [
+    "success",
+    "Fetched https://discord.com/"
+   ],
+   "official_careers_page": [
+    "success",
+    "Careers page found at https://discord.com/careers"
+   ],
+   "greenhouse_board": [
+    "success",
+    "discord: 12 postings"
+   ],
+   "rdap": [
+    "success",
+    "Registration date 2000-11-06"
+   ]
+  }
+ },
+ {
+  "company": "Discord",
+  "title": "Underwater Basket Weaving Lead",
+  "identity": {
+   "company_existence": "supported",
+   "vacancy_existence": "insufficient_evidence",
+   "recruiter_identity": "insufficient_evidence",
+   "recruiter_authorization": "insufficient_evidence"
+  },
+  "risk": "insufficient_evidence",
+  "providers": {
+   "official_website": [
+    "success",
+    "Fetched https://discord.com/"
+   ],
+   "official_careers_page": [
+    "success",
+    "Careers page found at https://discord.com/careers"
+   ],
+   "greenhouse_board": [
+    "no_evidence",
+    "discord: 12 postings"
+   ],
+   "rdap": [
+    "success",
+    "Registration date 2000-11-06"
+   ]
+  }
+ },
+ {
+  "company": "GitLab",
+  "title": "Associate Backend Engineer",
+  "identity": {
+   "company_existence": "supported",
+   "vacancy_existence": "supported",
+   "recruiter_identity": "insufficient_evidence",
+   "recruiter_authorization": "insufficient_evidence"
+  },
+  "risk": "insufficient_evidence",
+  "providers": {
+   "official_website": [
+    "unavailable",
+    "connection failed: not captured (cross-origin redirect)"
+   ],
+   "official_careers_page": [
+    "success",
+    "Careers page found at https://gitlab.com/career"
+   ],
+   "greenhouse_board": [
+    "success",
+    "gitlab: 12 postings"
+   ],
+   "rdap": [
+    "success",
+    "Registration date 2004-01-15"
+   ]
+  }
+ },
+ {
+  "company": "GitLab",
+  "title": "Underwater Basket Weaving Lead",
+  "identity": {
+   "company_existence": "supported",
+   "vacancy_existence": "insufficient_evidence",
+   "recruiter_identity": "insufficient_evidence",
+   "recruiter_authorization": "insufficient_evidence"
+  },
+  "risk": "insufficient_evidence",
+  "providers": {
+   "official_website": [
+    "unavailable",
+    "connection failed: not captured (cross-origin redirect)"
+   ],
+   "official_careers_page": [
+    "success",
+    "Careers page found at https://gitlab.com/career"
+   ],
+   "greenhouse_board": [
+    "no_evidence",
+    "gitlab: 12 postings"
+   ],
+   "rdap": [
+    "success",
+    "Registration date 2004-01-15"
+   ]
+  }
+ },
+ {
+  "company": "Airbnb",
+  "title": "Communications Manager, Trust",
+  "identity": {
+   "company_existence": "supported",
+   "vacancy_existence": "supported",
+   "recruiter_identity": "insufficient_evidence",
+   "recruiter_authorization": "insufficient_evidence"
+  },
+  "risk": "insufficient_evidence",
+  "providers": {
+   "official_website": [
+    "success",
+    "Fetched https://www.airbnb.co.in/"
+   ],
+   "official_careers_page": [
+    "unavailable",
+    "No careers page at common paths."
+   ],
+   "greenhouse_board": [
+    "success",
+    "airbnb: 12 postings"
+   ],
+   "rdap": [
+    "success",
+    "Registration date 2008-08-05"
+   ]
+  }
+ },
+ {
+  "company": "Airbnb",
+  "title": "Underwater Basket Weaving Lead",
+  "identity": {
+   "company_existence": "supported",
+   "vacancy_existence": "insufficient_evidence",
+   "recruiter_identity": "insufficient_evidence",
+   "recruiter_authorization": "insufficient_evidence"
+  },
+  "risk": "insufficient_evidence",
+  "providers": {
+   "official_website": [
+    "success",
+    "Fetched https://www.airbnb.co.in/"
+   ],
+   "official_careers_page": [
+    "unavailable",
+    "No careers page at common paths."
+   ],
+   "greenhouse_board": [
+    "no_evidence",
+    "airbnb: 12 postings"
+   ],
+   "rdap": [
+    "success",
+    "Registration date 2008-08-05"
+   ]
+  }
+ }
+]

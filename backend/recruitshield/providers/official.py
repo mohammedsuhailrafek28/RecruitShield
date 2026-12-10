@@ -14,6 +14,11 @@ from .safety import sanitize_untrusted
 OFFICIAL_NAME_MATCH = 0.65  # below this the site does not clearly identify as the named company
 
 CAREER_PATHS = ("/careers", "/jobs", "/career", "/careers/jobs", "/join-us", "/work-with-us")
+CAREER_HOST_PREFIXES = ("careers", "jobs")  # careers.<domain>, jobs.<domain>
+# A page only counts as a careers page if its title or main heading says so. Live check (2026-12-11):
+# gitlab.com/jobs is a user profile and gitlab.com/career a repository — same domain, not careers pages.
+CAREERS_MARKER = re.compile(r"\b(?:careers?|jobs?|join (?:us|our team)|open (?:roles|positions)|work (?:with|at) us|we(?:'| a)re hiring|vacanc(?:y|ies)|openings)\b", re.I)
+_H1 = re.compile(r"<h1[^>]*>(.*?)</h1>", re.S | re.I)
 ATS_HOSTS = {
     "greenhouse": re.compile(r"(?:boards|job-boards)\.greenhouse\.io/(?:embed/job_board\?for=)?([A-Za-z0-9_-]+)", re.I),
     "lever": re.compile(r"jobs\.(?:eu\.)?lever\.co/([A-Za-z0-9_-]+)", re.I),
@@ -58,7 +63,10 @@ class OfficialWebsiteProvider:
         for host, pat in ATS_HOSTS.items():
             for m in pat.finditer(res.text):
                 ctx.discovered.setdefault(host, set()).add(m.group(1).lower())
-        consistent = match is not None and match >= OFFICIAL_NAME_MATCH
+        final_dom = registrable_domain(res.final_url or url)
+        cross = bool(final_dom and final_dom != domain)
+        same_brand = cross and final_dom is not None and final_dom.split(".")[0] == domain.split(".")[0]
+        consistent = match is not None and match >= OFFICIAL_NAME_MATCH and (not cross or same_brand)
         ctx.discovered.setdefault("domain_name_match", set()).add(str(match))
         officialness = "name_consistent_but_unverified" if consistent else "unverified_user_supplied"
         ev = Evidence(
@@ -74,6 +82,7 @@ class OfficialWebsiteProvider:
             verification_status=VerificationStatus.RETRIEVED,
             entity_match_confidence=match,
             attributes={"http_status": res.http_status, "domain": domain, "domain_officialness": officialness,
+                        "redirected_to_domain": final_dom if cross else None, "same_brand_redirect": same_brand,
                         "untrusted_instruction_like_text": t_flag or d_flag,
                         "note": "Domain was supplied by the user. RecruitShield checks that the site names the company, but does not establish that it is the company's official domain."},
         )
@@ -92,8 +101,9 @@ class CareersPageProvider:
         title_claim = ctx.claim("vacancy_title")
         tried: list[str] = []
         statuses: list[ProviderStatus] = []
-        for path in CAREER_PATHS:
-            url = f"https://{domain}{path}"
+        rejected: list[str] = []
+        candidates = [f"https://{domain}{p}" for p in CAREER_PATHS] + [f"https://{h}.{domain}/" for h in CAREER_HOST_PREFIXES]
+        for url in candidates:
             tried.append(url)
             res = ctx.fetch(url)
             statuses.append(res.status)
@@ -112,7 +122,13 @@ class CareersPageProvider:
                 entity_match_confidence=site_match,
             )
             if final_dom and final_dom != domain and not any(p.search(res.final_url or "") for p in ATS_HOSTS.values()):
-                return finish(self.name, ProviderStatus.NO_EVIDENCE, f"{url} redirected off the official domain to {res.final_url}; not treated as official.", t0, requests=tried)
+                rejected.append(f"{url} redirected off the supplied domain to {res.final_url}")
+                continue
+            h1 = _H1.search(res.text)
+            heading = html_title(res.text) + " " + (re.sub(r"<[^>]+>", " ", h1.group(1)) if h1 else "")
+            if not CAREERS_MARKER.search(heading):
+                rejected.append(f"{url} exists but does not present itself as a careers page (title: {sanitize_untrusted(html_title(res.text), 80)[0]!r})")
+                continue
             evidence: list[Evidence] = []
             if title_claim:
                 found = normalize_text(title_claim) in normalize_text(text)
@@ -120,7 +136,7 @@ class CareersPageProvider:
                     evidence.append(Evidence(
                         evidence_id=stable_id("ev", self.name, url, "title"),
                         dimension=Dimension.VACANCY, stance=Stance.SUPPORTS, source_type=SourceType.OFFICIAL_CAREERS,
-                        upstream_source_id=f"careers:{domain}", supporting_text=f"Official careers page lists '{title_claim}'.",
+                        upstream_source_id=f"careers:{domain}", supporting_text=f"Careers page on the supplied domain lists '{title_claim}'.",
                         attributes={"matched_title": title_claim, "title_similarity": 1.0}, **ev_common))
                 else:
                     evidence.append(Evidence(
@@ -135,6 +151,8 @@ class CareersPageProvider:
                 upstream_source_id=f"site:{domain}", supporting_text=f"Careers page exists on {domain}: {sanitize_untrusted(html_title(res.text), 150)[0]}",
                 **ev_common))
             return finish(self.name, ProviderStatus.SUCCESS, f"Careers page found at {res.final_url or url}", t0, evidence, tried)
+        if rejected:
+            return finish(self.name, ProviderStatus.NO_EVIDENCE, "No careers page identified. " + "; ".join(rejected[:4]), t0, requests=tried)
         if ProviderStatus.ACCESS_RESTRICTED in statuses:
             return finish(self.name, ProviderStatus.ACCESS_RESTRICTED, "Careers paths restricted (robots/authorization); not bypassed.", t0, requests=tried)
         if all(s == ProviderStatus.UNAVAILABLE for s in statuses):
