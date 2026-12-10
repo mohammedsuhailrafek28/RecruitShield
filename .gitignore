@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+# Node
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/next-env.d.ts
+*.tsbuildinfo
+# Data and artifacts (large / licensed / regenerated)
+data/raw/*
+!data/raw/README.md
+data/processed/*
+!data/processed/.gitkeep
+data/*.sqlite3
+data/adaption/*
+!data/adaption/README.md
+models/
+checkpoints/
+# Secrets
+.env
+.env.*
+!.env.example
