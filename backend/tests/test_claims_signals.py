@@ -49,3 +49,7 @@ def test_claim_extraction_dimensions():
     assert claims["recruiter_email"].dimension == Dimension.RECRUITER
     assert claims["claimed_authorization"].dimension == Dimension.AUTHORIZATION
     assert len({c.claim_id for c in claims.values()}) == len(claims)
+
+
+def test_legacy_false_positive_no_fee_required():
+    assert "advance_fee_request" not in kinds("No registration fee is required at any stage.")
