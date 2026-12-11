@@ -30,16 +30,22 @@ from __future__ import annotations
 
 import json
 import statistics
+import sys
 from pathlib import Path
 from typing import Any
 
-from recruitshield.adaption import contract
-from recruitshield.adaption.inference import parse_model_output
-from recruitshield.assessment.model_fusion import grounded_spans, mechanism_bearing
-from recruitshield.assessment.pipeline import run_investigation
-from recruitshield.core.schemas import InvestigationRequest, ModelAdvice
+try:  # the backend package may not be pip-installed (Phase 4B Windows run); fall back to the repository checkout
+    import recruitshield  # noqa: F401
+except ModuleNotFoundError:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "backend"))
 
-from ..bench.evaluate import BENCH, load_frozen, score_case, summarize
+from recruitshield.adaption import contract  # noqa: E402
+from recruitshield.adaption.inference import parse_model_output  # noqa: E402
+from recruitshield.assessment.model_fusion import grounded_spans, mechanism_bearing  # noqa: E402
+from recruitshield.assessment.pipeline import run_investigation  # noqa: E402
+from recruitshield.core.schemas import InvestigationRequest, ModelAdvice  # noqa: E402
+
+from ..bench.evaluate import BENCH, load_frozen, score_case, summarize  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[3]
 RAW = REPO / "reports" / "model_eval" / "raw"

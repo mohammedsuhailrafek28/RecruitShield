@@ -12,7 +12,10 @@ $dev = @("scripts\phase4b_gpu_run.py", "all"); if ($QuickDev) { $dev += @("--dev
 if (-not $SkipFrozen) {
   & $Py scripts\phase4b_gpu_run.py frozen --format auto --categories unseen_mechanism,hard_negative,missing_evidence
   if ($LASTEXITCODE -ne 0) { throw "frozen subset failed" }
-  Push-Location ml; & ..\.venv\Scripts\python.exe -m recruitshield_ml.model_eval.phase4_score --raw-dir ..\reports\model_eval\raw_phase4b --out-dir ..\reports\model_eval\phase4b\frozen_subset; Pop-Location
+  # PYTHONPATH: the scorer imports the backend package, which may not be pip-installed in .venv (Phase 4B failure: No module named 'recruitshield')
+  $env:PYTHONPATH = "$PWD\backend;$PWD\ml"
+  & $Py -m recruitshield_ml.model_eval.phase4_score --raw-dir reports\model_eval\raw_phase4b --out-dir reports\model_eval\phase4b\frozen_subset
+  if ($LASTEXITCODE -ne 0) { throw "scoring failed" }
 }
 # The demo uses the configuration chosen on DEV (pre-registered rule), never one chosen from frozen results
 $choice = & $Py -c "import json,pathlib;p=pathlib.Path('reports/model_eval/phase4b/dev_summary.json');import sys;sys.path[:0]=['scripts'];from phase4b_gpu_run import choose_from_dev;f,pre,sch,_=choose_from_dev();print(f,int(pre),int(sch))"

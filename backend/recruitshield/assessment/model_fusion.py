@@ -91,12 +91,15 @@ def integrate(risk: RiskAssessment, identity: list[DimensionAssessment], advice:
         return out
 
     ok, bad = grounded_spans(advice, material)
+    def _q(spans: list[str]) -> str:  # transparency: show WHAT was cited (truncated; text the model produced, never rendered as HTML)
+        return "; ".join(f"\"{x[:80]}{'…' if len(x) > 80 else ''}\"" for x in spans[:3]) + (" …" if len(spans) > 3 else "")
+
     if bad:
-        notes.append(f"{tag}: {len(bad)} cited span(s) not found in the material were discarded (E1).")
+        notes.append(f"{tag}: {len(bad)} cited span(s) not found in the material were discarded (E1): {_q(bad)}")
     harmless = [x for x in ok if not mechanism_bearing(x)]
     ok = [x for x in ok if mechanism_bearing(x)]
     if harmless:
-        notes.append(f"{tag}: {len(harmless)} grounded span(s) describe no suspicious mechanism (or are negated) and cannot raise risk (E6).")
+        notes.append(f"{tag}: {len(harmless)} grounded span(s) describe no suspicious mechanism (or are negated) and cannot raise risk (E6): {_q(harmless)}")
 
     # E4 — dimension claims never create support
     statuses = {d.dimension.value: d for d in identity}

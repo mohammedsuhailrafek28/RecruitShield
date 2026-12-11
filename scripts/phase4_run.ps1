@@ -12,5 +12,5 @@ if (-not $env:HF_TOKEN) { Write-Host "HF_TOKEN is not set: the first run must do
 $args1 = @("scripts\phase4_gpu_run.py", "all"); if ($Limit -gt 0) { $args1 += @("--limit", "$Limit") }
 & $Py @args1; if ($LASTEXITCODE -ne 0) { throw "phase4_gpu_run failed; see the message above and reports\gpu\." }
 & $Py scripts\phase4_e2e.py; if ($LASTEXITCODE -ne 0) { throw "phase4_e2e failed." }
-Push-Location ml; & $Py -m recruitshield_ml.model_eval.phase4_score; Pop-Location
+$env:PYTHONPATH = "$Root\backend;$Root\ml"; & $Py -m recruitshield_ml.model_eval.phase4_score
 Write-Host "Done. Results: reports\gpu\, reports\model_eval\, reports\demo\phase4\ (no secrets written)." -ForegroundColor Green
