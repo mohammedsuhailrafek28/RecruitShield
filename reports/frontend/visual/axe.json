@@ -1,0 +1,14 @@
+{
+ "/": [],
+ "/app": [],
+ "/app/new": [],
+ "/app/archive": [],
+ "/app/demo": [],
+ "/app/research": [],
+ "/app/status": [],
+ "/app/cases/{id}": [],
+ "/app/cases/{id}/evidence": [],
+ "/app/cases/{id}/relationships": [],
+ "/app/cases/{id}/decision": [],
+ "/app/cases/{id}/report": []
+}

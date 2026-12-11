@@ -34,7 +34,7 @@ function Comparison({ inv }: { inv: Investigation }) {
   const trainedRisk = trained?.label ? MODEL_TO_RISK[trained.label] : undefined;
   return (
     <div className="flex flex-col gap-section">
-      <div className="grid grid-cols-1 gap-gutter-lg md:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-gutter-lg md:grid-cols-2 xl:grid-cols-4 [&>*]:min-w-0 [overflow-wrap:anywhere]">
         <Column title="Deterministic rules" role="Decides the category" verdict={r.rules_category ? <RiskBadge category={r.rules_category as RiskCategory} /> : <Tag>none</Tag>}>
           <span className="font-body text-body-sm text-light-on-surface-variant">Evidence fusion over independent origins, explicit abstention.</span>
         </Column>

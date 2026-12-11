@@ -35,7 +35,7 @@ export function Tag({ children, tone = "neutral" }: { children: ReactNode; tone?
 
 export function Panel({ title, meta, children, className = "", id }: { title?: ReactNode; meta?: ReactNode; children: ReactNode; className?: string; id?: string }) {
   return (
-    <section id={id} className={`print-break-avoid rounded-sm border border-light-outline-variant bg-light-surface-container-lowest ${className}`}>
+    <section id={id} className={`print-break-avoid min-w-0 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest [overflow-wrap:anywhere] ${className}`}>
       {(title || meta) && (
         <header className="flex flex-wrap items-baseline justify-between gap-gutter-sm border-b border-light-outline-variant px-gutter-xl py-gutter-md">
           {title && <h2 className="font-headline text-headline-md text-light-on-surface">{title}</h2>}

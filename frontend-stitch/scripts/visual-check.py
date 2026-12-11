@@ -54,6 +54,7 @@ with sync_playwright() as p:
         res["checks"].setdefault("canvas_top_px_per_chapter", []).append(canvas_top)
         labels = page.evaluate("[...document.querySelectorAll('canvas ~ div span')].map(s=>s.textContent)")
         res["checks"].setdefault("labels_per_chapter", []).append(labels)
+        res["checks"].setdefault("renderer_per_chapter", []).append(page.evaluate("(()=>{const c=document.querySelector('canvas');return c?{calls:+c.dataset.drawCalls,triangles:+c.dataset.triangles}:null})()"))
         shot(page, f"landing_ch{i + 1}")
     page.evaluate("scrollTo(0, document.body.scrollHeight)"); page.wait_for_timeout(800); shot(page, "landing_end")
     page.goto(BASE + "/", wait_until="networkidle"); shot(page, "landing_full", full=True)

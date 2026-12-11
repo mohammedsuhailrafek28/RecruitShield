@@ -228,6 +228,7 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
     if (moving || dirty) {
       apply(current);
       renderer.render(scene, camera);
+      stamp();
       dirty = false;
     }
     if (moving) raf = requestAnimationFrame(frame); // idle when settled: no continuous GPU work
@@ -244,9 +245,12 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions): En
     dirty = true; kick();
   }
 
+  // renderer counters exposed on the canvas for diagnostics and the acceptance script (no globals)
+  function stamp() { canvas.dataset.drawCalls = String(renderer.info.render.calls); canvas.dataset.triangles = String(renderer.info.render.triangles); }
   resize();
   apply(0);
   renderer.render(scene, camera);
+  stamp();
 
   return {
     setProgress(p) { target = Math.max(0, Math.min(CHAPTERS.length - 1, p)); kick(); },

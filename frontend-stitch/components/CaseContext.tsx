@@ -35,7 +35,7 @@ export function CaseProvider({ children }: { children: ReactNode }) {
       <div className="no-print mb-gutter-xl flex flex-col gap-gutter-md border-b border-light-outline-variant pb-gutter-lg">
         <div className="flex flex-wrap items-center gap-gutter-sm">
           <span className="font-mono text-mono-sm text-light-on-surface-variant">CASE {caseRef(id)}</span>
-          <span className="font-mono text-mono-sm text-light-outline">· {id}</span>
+          <span className="font-mono text-mono-sm text-light-on-surface-variant">· {id}</span>
           {inv && <span className="font-mono text-mono-sm text-light-on-surface-variant">· {fmtDate(inv.created_at)}</span>}
           {inv && <RiskBadge category={riskKey(inv)} />}
           {state.reconnecting && <Tag tone="recorded">Reconnecting to backend…</Tag>}

@@ -25,7 +25,7 @@ function Graph({ inv }: { inv: Investigation }) {
   return (
     <div className="flex flex-col gap-gutter-md">
       <div className="overflow-x-auto">
-        <svg viewBox={`0 0 ${W} ${H}`} className="min-w-[720px]" role="img" aria-label="Relationship graph of evidence, origins and verification pillars">
+        <svg viewBox={`0 0 ${W} ${H}`} className="min-w-[720px]" role="group" aria-label="Relationship graph of evidence, origins and verification pillars">
           {["Evidence items", "Independent origins", "Verification pillars"].map((t, i) => <text key={t} x={colX[i]} y={18} textAnchor="middle" className="fill-[#5A5C5A] font-mono text-[12px] uppercase">{t}</text>)}
           {edges.map((e, i) => {
             const a = pos.get(e.from)!, b = pos.get(e.to)!;

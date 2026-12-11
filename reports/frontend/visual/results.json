@@ -1,0 +1,95 @@
+{
+  "base": "http://127.0.0.1:3100",
+  "pages": {
+    "landing_load_s": 0.98
+  },
+  "checks": {
+    "chapter_headlines": [
+      "Not every path leads to opportunity.",
+      "Legitimacy is not transferable.",
+      "More sources do not always mean more proof.",
+      "The contradiction changes everything.",
+      "Follow the evidence. Question the assumptions.",
+      "Find the path that holds up."
+    ],
+    "page_height_vh": 6.14,
+    "narrative_height_vh": 4.74,
+    "canvas_present": 1,
+    "webgl_fallback_shown": false,
+    "canvas_top_px_per_chapter": [
+      56,
+      56,
+      56,
+      56,
+      56,
+      56
+    ],
+    "labels_per_chapter": [
+      [
+        "10-level limestone atrium",
+        "Nine kinetic stair assemblies"
+      ],
+      [
+        "Company existence \u00b7 supported",
+        "Vacancy existence \u00b7 supported",
+        "Recruiter identity \u00b7 unresolved",
+        "Authorization \u00b7 not reached"
+      ],
+      [
+        "3 routes, 1 upstream source",
+        "Copies count once"
+      ],
+      [
+        "Contradiction: the bridge does not reach",
+        "Recruiter identity \u00b7 contradicted"
+      ],
+      [
+        "Rules \u00b7 trained model \u00b7 evidence safeguard",
+        "Only grounded quotes can raise risk"
+      ],
+      [
+        "The path that holds up",
+        "Still unresolved"
+      ]
+    ],
+    "renderer_per_chapter": [
+      {
+        "calls": 281,
+        "triangles": 123876
+      },
+      {
+        "calls": 281,
+        "triangles": 123876
+      },
+      {
+        "calls": 263,
+        "triangles": 123660
+      },
+      {
+        "calls": 251,
+        "triangles": 122964
+      },
+      {
+        "calls": 203,
+        "triangles": 121284
+      },
+      {
+        "calls": 281,
+        "triangles": 123876
+      }
+    ],
+    "mobile_canvas_count": 0,
+    "mobile_horizontal_overflow": false,
+    "case_url": "http://127.0.0.1:3100/app/cases/fbe7b619873a4ded",
+    "archive_rows": 6,
+    "mobile_app_horizontal_overflow": false
+  },
+  "console_errors": [
+    {
+      "page": "app",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ],
+  "page_errors": [],
+  "failed_requests": []
+}

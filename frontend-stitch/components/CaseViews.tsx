@@ -7,7 +7,7 @@ import { DIMENSIONS, TONE_META, channel, dimensionTone, lifecycle, modelContribu
 import { DIMENSION_LABEL, MODE_LABEL, type Investigation, type ModelOutput } from "@/lib/types";
 
 const STAGE: Record<StageState, { icon: string; text: string; cls: string }> = {
-  waiting: { icon: "circle", text: "Waiting", cls: "text-light-outline" },
+  waiting: { icon: "circle", text: "Waiting", cls: "text-light-on-surface-variant" },
   running: { icon: "pending", text: "In progress", cls: "text-light-secondary" },
   done: { icon: "check", text: "Done", cls: "text-risk-clear" },
   skipped: { icon: "circle", text: "Skipped (not requested or not configured)", cls: "text-light-on-surface-variant" },
