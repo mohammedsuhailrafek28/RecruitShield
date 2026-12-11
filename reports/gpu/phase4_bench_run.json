@@ -1,0 +1,14 @@
+{
+  "time": "2026-12-11T22:22:02+0530",
+  "cases_requested": 10,
+  "files": {
+    "trained": "reports\\model_eval\\raw\\synthetic_trained.jsonl",
+    "base": "reports\\model_eval\\raw\\synthetic_base.jsonl"
+  },
+  "vram": {
+    "allocated_gib": 3.174,
+    "peak_allocated_gib": 3.317,
+    "peak_reserved_gib": 12.979
+  },
+  "serialization": "chat"
+}

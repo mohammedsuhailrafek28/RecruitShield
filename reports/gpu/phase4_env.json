@@ -1,0 +1,30 @@
+{
+  "time": "2026-12-11T21:22:27+0530",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.27.0",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0",
+    "bitsandbytes": "0.50.2",
+    "safetensors": "0.8.0",
+    "huggingface_hub": "2.7.0"
+  },
+  "cuda_available": true,
+  "torch_cuda": "12.8",
+  "nvidia_smi": "NVIDIA GeForce RTX 5050 Laptop GPU, 595.95, 8151 MiB, 0 MiB, 12.0",
+  "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "capability": "12.0",
+  "vram_total_gib": 7.96,
+  "vram_free_gib": 6.9,
+  "arch_list": [
+    "sm_75",
+    "sm_80",
+    "sm_86",
+    "sm_90",
+    "sm_100",
+    "sm_120"
+  ],
+  "cuda_matmul_ok": true
+}

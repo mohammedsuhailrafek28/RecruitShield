@@ -225,7 +225,8 @@ def stage_bench(adv: Any, limit: int | None) -> None:
                 continue
             g = adv.generate_with_stats(prompt, use_adapter=use)
             rec = {"case_id": c["case_id"], "prompt_sha256": h, "output": g["text"], "prompt_tokens": g["prompt_tokens"], "output_tokens": g["output_tokens"],
-                   "seconds": g["seconds"], "serialization": g["serialization"], "system": system}
+                   "seconds": g["seconds"], "serialization": g["serialization"], "system": system,
+                   "prompt_format": os.environ.get("RECRUITSHIELD_PROMPT_FORMAT", "training_aligned")}
             with files[system].open("a", encoding="utf-8") as fh:
                 fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
         el = time.time() - t_start

@@ -1,0 +1,71 @@
+{
+  "time": "2026-12-11T21:45:00+0530",
+  "base_model": "google/gemma-3-4b-pt",
+  "base_revision": null,
+  "loaded_class": "Gemma3ForCausalLM",
+  "quantization": "bnb nf4 4-bit, bf16 compute",
+  "load_seconds": 1345.89,
+  "adapter_dir": "C:\\Users\\HAIL\\Downloads\\RecruitShield_phase1\\recruitshield\\models\\adaption\\38df1a96",
+  "adapter_check": {
+    "file_tensors": 476,
+    "matched": 476,
+    "missing": [],
+    "n_missing": 0,
+    "mismatched": [],
+    "n_mismatched": 0,
+    "lora_modules_attached": 238,
+    "ok": true
+  },
+  "architecture_vs_export_config": {
+    "hidden_size": {
+      "export": 2560,
+      "loaded": 2560
+    },
+    "intermediate_size": {
+      "export": 10240,
+      "loaded": 10240
+    },
+    "num_hidden_layers": {
+      "export": 34,
+      "loaded": 34
+    },
+    "num_attention_heads": {
+      "export": 8,
+      "loaded": 8
+    },
+    "num_key_value_heads": {
+      "export": 4,
+      "loaded": 4
+    },
+    "head_dim": {
+      "export": 256,
+      "loaded": 256
+    },
+    "vocab_size": {
+      "export": 262208,
+      "loaded": 262208
+    },
+    "sliding_window": {
+      "export": 1024,
+      "loaded": 1024
+    },
+    "rms_norm_eps": {
+      "export": 1e-06,
+      "loaded": 1e-06
+    },
+    "query_pre_attn_scalar": {
+      "export": 256,
+      "loaded": 256
+    },
+    "tie_word_embeddings": {
+      "export": true,
+      "loaded": true
+    }
+  },
+  "architecture_mismatches": [],
+  "vram_after_load": {
+    "allocated_gib": 3.174,
+    "peak_allocated_gib": 3.396,
+    "peak_reserved_gib": 3.42
+  }
+}

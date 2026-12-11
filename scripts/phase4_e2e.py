@@ -25,10 +25,15 @@ os.environ.setdefault("RECRUITSHIELD_ADAPTION_4BIT", "1")
 os.environ.setdefault("RECRUITSHIELD_MODEL_TIMEOUT_S", "600")
 os.environ.pop("RECRUITSHIELD_ADAPTION_MODE", None)  # never the offline mock here
 
-OUT = ROOT / "reports" / "demo" / "phase4"
+OUT = ROOT / "reports" / "demo" / os.environ.get("RS_E2E_OUT", "phase4b")
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--with-base", action="store_true", help="also generate with the unadapted base model (comparison only; doubles GPU time)")
+    a = ap.parse_args(argv)
     from fastapi.testclient import TestClient
 
     from recruitshield.adaption.inference import configured_advisor
@@ -42,9 +47,13 @@ def main() -> int:
     adv = configured_advisor()
     if adv is None:
         raise SystemExit("Trained model not configured: RECRUITSHIELD_ADAPTION_CHECKPOINT does not point to the extracted adapter.")
+    t_load = time.perf_counter()
+    adv.ensure_loaded()  # as the server does with RECRUITSHIELD_ADAPTION_PRELOAD=1: the cold load is not charged to case 01
+    load_s = round(time.perf_counter() - t_load, 1)
+    print(f"model loaded in {load_s}s (persistent for all cases)")
     client = TestClient(app)
     status = client.get("/api/models/status").json()
-    summary = {"time": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "models_status": status, "cases": []}
+    summary = {"time": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "models_status": status, "model_load_seconds": load_s, "with_base": a.with_base, "cases": []}
     for p in sorted((ROOT / "demo" / "cases").glob("*.json")):
         case = json.loads(p.read_text(encoding="utf-8"))
         t0 = time.perf_counter()
@@ -60,17 +69,19 @@ def main() -> int:
         (OUT / f"{p.stem}.json").write_text(json.dumps(inv, indent=2, ensure_ascii=False), encoding="utf-8")
         req = InvestigationRequest.model_validate(case["request"])
         rules = run_investigation(req, use_model=False)
-        base = run_investigation(req, advisor=adv.base_view())  # type: ignore[attr-defined]
+        base = run_investigation(req, advisor=adv.base_view()) if a.with_base else None  # type: ignore[attr-defined]
         chan = {m["inference_mode"]: m for m in inv.get("models", [])}
-        base_chan = next((m for m in base.models if m.inference_mode == "base_unadapted"), None)
+        base_chan = next((m for m in base.models if m.inference_mode == "base_unadapted"), None) if base else None
         row = {"case": p.stem, "status": inv["status"], "api_seconds": api_s,
                "rules_only": rules.risk.category if rules.risk else None,
-               "emscad_baseline": (chan.get("baseline_ml") or {}).get("label"),
-               "base_model_label": base_chan.label if base_chan else None, "hybrid_with_base": base.risk.category if base.risk else None,
+               "emscad_baseline": (chan.get("baseline_ml") or {}).get("label") or ("unavailable" if not (chan.get("baseline_ml") or {}).get("available") else None),
+               "base_model_label": base_chan.label if base_chan else None, "hybrid_with_base": (base.risk.category if base.risk else None) if base else "not run",
                "trained_model_label": (chan.get("adaption_trained") or {}).get("label"),
                "trained_model_available": (chan.get("adaption_trained") or {}).get("available"),
                "final_with_trained": (inv.get("risk") or {}).get("category"), "decided_by": (inv.get("risk") or {}).get("decided_by"),
-               "model_influence": (inv.get("risk") or {}).get("model_influence"), "expected": case.get("expected"), "error": inv.get("error")}
+               "model_influence": (inv.get("risk") or {}).get("model_influence"), "expected": case.get("expected"), "error": inv.get("error"),
+               "prompt_format": os.environ.get("RECRUITSHIELD_PROMPT_FORMAT", "training_aligned"),
+               }
         summary["cases"].append(row)
         print(f"{p.stem[:40]:40s} rules={row['rules_only']} trained={row['trained_model_label']} final={row['final_with_trained']} "
               f"({row['decided_by']}) base={row['base_model_label']} {api_s}s")

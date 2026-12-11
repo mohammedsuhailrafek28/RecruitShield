@@ -1,0 +1,49 @@
+{
+  "time": "2026-12-11T21:46:54+0530",
+  "rule": "lowest mean trained-model response NLL on 24 training rows (6 per class, seed 2026); frozen benchmark not used",
+  "rows": [
+    "70df79c35a4b257c",
+    "3e127d09efe9e277",
+    "5809b63ad1e7c40c",
+    "f66b7ec12afaa97f",
+    "50be158bb1f2de7f",
+    "fdfd90fcd0237169",
+    "5bf2a845d612bf51",
+    "3e81b8b6da308579",
+    "066d2fd4b13df3db",
+    "0573340bac0ba162",
+    "a53df2d5444afabd",
+    "52edc4ffa28284c7",
+    "5b67e4301b1fa8ca",
+    "9a734693b719cedc",
+    "28635cabd618c1f2",
+    "b97ae85006f3f56e",
+    "1f63b05a170333c8",
+    "eec61770a4d5865f",
+    "8f6d7e02fe2c999e",
+    "2d65dcee4e7cf57e",
+    "2f4564a6bf1b07a7",
+    "8a0cada5f2e8439f",
+    "e59130c5168e5fed",
+    "54a1bf7e6fe5c868"
+  ],
+  "results": {
+    "chat": {
+      "trained_mean_nll": 0.01342,
+      "base_mean_nll": 0.80004
+    },
+    "chat_double_bos": {
+      "trained_mean_nll": 0.01716,
+      "base_mean_nll": 0.82279
+    },
+    "plain": {
+      "trained_mean_nll": 0.04742,
+      "base_mean_nll": 0.7878
+    },
+    "plain_nl": {
+      "trained_mean_nll": 0.03314,
+      "base_mean_nll": 0.75955
+    }
+  },
+  "selected": "chat"
+}

@@ -1,0 +1,171 @@
+{
+  "time": "2026-12-11T22:28:22+0530",
+  "models_status": {
+    "rules": {
+      "available": true,
+      "decides_risk_category": true
+    },
+    "baseline_ml": {
+      "available": false,
+      "detail": "No baseline artifact found. Acquire EMSCAD and run `python -m recruitshield_ml.emscad.run_all` to train it."
+    },
+    "adaption": {
+      "mode": "real",
+      "sdk_installed": true,
+      "api_key_configured": true,
+      "trained_model": {
+        "inference_mode": "adaption_trained",
+        "available": true,
+        "label": null,
+        "score": null,
+        "detail": "Adaption AutoScientist LoRA (r=32, alpha=64) on google/gemma-3-4b-pt: checkpoint present and local inference configured. Each investigation reports whether the model actually ran.",
+        "warnings": []
+      }
+    }
+  },
+  "cases": [
+    {
+      "case": "01_genuine_company_impersonating_recruiter",
+      "status": "completed",
+      "api_seconds": 242.34,
+      "rules_only": "review_required",
+      "emscad_baseline": null,
+      "base_model_label": null,
+      "hybrid_with_base": "review_required",
+      "trained_model_label": "high_risk_indicator",
+      "trained_model_available": true,
+      "final_with_trained": "review_required",
+      "decided_by": "rules",
+      "model_influence": [
+        "adaption_trained: 4 cited span(s) not found in the material were discarded (E1).",
+        "adaption_trained: high-risk judgement without a grounded, mechanism-bearing span — not applied (E1/E6).",
+        "adaption_trained: consulted; final category unchanged."
+      ],
+      "expected": {
+        "risk_category": "review_required",
+        "why": "company and vacancy supported; recruiter identity contradicted by the company; no payment request"
+      },
+      "error": null
+    },
+    {
+      "case": "02_copied_listings_false_corroboration",
+      "status": "completed",
+      "api_seconds": 110.48,
+      "rules_only": "insufficient_evidence",
+      "emscad_baseline": null,
+      "base_model_label": null,
+      "hybrid_with_base": "insufficient_evidence",
+      "trained_model_label": null,
+      "trained_model_available": false,
+      "final_with_trained": "insufficient_evidence",
+      "decided_by": "rules",
+      "model_influence": [
+        "adaption_trained: output could not be parsed; ignored."
+      ],
+      "expected": {
+        "risk_category": "insufficient_evidence",
+        "why": "three observations collapse to one origin; nothing else is established"
+      },
+      "error": null
+    },
+    {
+      "case": "03_financial_request",
+      "status": "completed",
+      "api_seconds": 36.75,
+      "rules_only": "high_risk_indicators",
+      "emscad_baseline": null,
+      "base_model_label": null,
+      "hybrid_with_base": "high_risk_indicators",
+      "trained_model_label": "high_risk_indicator",
+      "trained_model_available": true,
+      "final_with_trained": "high_risk_indicators",
+      "decided_by": "rules",
+      "model_influence": [
+        "adaption_trained: 1 cited span(s) not found in the material were discarded (E1).",
+        "adaption_trained: high-risk judgement without a grounded, mechanism-bearing span — not applied (E1/E6).",
+        "adaption_trained: consulted; final category unchanged."
+      ],
+      "expected": {
+        "risk_category": "high_risk_indicators",
+        "why": "candidate-directed fee before interview, quoted from the message"
+      },
+      "error": null
+    },
+    {
+      "case": "04_legitimate_unusual_process",
+      "status": "completed",
+      "api_seconds": 106.66,
+      "rules_only": "no_major_indicators_observed",
+      "emscad_baseline": null,
+      "base_model_label": null,
+      "hybrid_with_base": "no_major_indicators_observed",
+      "trained_model_label": null,
+      "trained_model_available": false,
+      "final_with_trained": "no_major_indicators_observed",
+      "decided_by": "rules",
+      "model_influence": [
+        "adaption_trained: output could not be parsed; ignored."
+      ],
+      "expected": {
+        "risk_category": "no_major_indicators_observed",
+        "why": "all four dimensions supported; high salary and speed are context only"
+      },
+      "error": null
+    },
+    {
+      "case": "05_insufficient_evidence",
+      "status": "completed",
+      "api_seconds": 43.41,
+      "rules_only": "insufficient_evidence",
+      "emscad_baseline": null,
+      "base_model_label": null,
+      "hybrid_with_base": "insufficient_evidence",
+      "trained_model_label": "unresolved",
+      "trained_model_available": true,
+      "final_with_trained": "insufficient_evidence",
+      "decided_by": "rules",
+      "model_influence": [
+        "adaption_trained: model reports unresolved; it can never lower an evidence-based category (E3), no change.",
+        "adaption_trained: consulted; final category unchanged."
+      ],
+      "expected": {
+        "risk_category": "insufficient_evidence",
+        "why": "no claims can be checked; missing evidence is not treated as fraud"
+      },
+      "error": null
+    },
+    {
+      "case": "06_model_contribution_pending",
+      "status": "completed",
+      "api_seconds": 52.88,
+      "rules_only": "insufficient_evidence",
+      "emscad_baseline": null,
+      "base_model_label": null,
+      "hybrid_with_base": "insufficient_evidence",
+      "trained_model_label": "high_risk_indicator",
+      "trained_model_available": true,
+      "final_with_trained": "high_risk_indicators",
+      "decided_by": "rules+adaption_trained",
+      "model_influence": [
+        "adaption_trained: 1 grounded span(s) describe no suspicious mechanism (or are negated) and cannot raise risk (E6).",
+        "adaption_trained: raised insufficient_evidence → high_risk_indicators using grounded span(s) (E2)."
+      ],
+      "expected": {
+        "risk_category": "pending_trained_model",
+        "why": "the rules outcome is recorded below; a trained model may only raise the category with a grounded span, capped at review under full corroboration"
+      },
+      "error": null
+    }
+  ],
+  "adapter_check": {
+    "file_tensors": 476,
+    "matched": 476,
+    "missing": [],
+    "n_missing": 0,
+    "mismatched": [],
+    "n_mismatched": 0,
+    "lora_modules_attached": 238,
+    "ok": true
+  },
+  "serialization": "chat"
+}

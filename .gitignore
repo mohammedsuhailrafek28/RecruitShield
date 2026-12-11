@@ -61,5 +61,5 @@ Thumbs.db
 *.log
 
 # Phase 4 local runtime state
-reports/demo/phase4/*.sqlite3
+reports/demo/phase4*/*.sqlite3
 models/adaption/*/rs_serialization.json

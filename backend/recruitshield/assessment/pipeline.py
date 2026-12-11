@@ -185,8 +185,15 @@ _MODEL_POOL = ThreadPoolExecutor(max_workers=1, thread_name_prefix="rs-model")  
 
 def _advise_with_timeout(advisor: Advisor, req: InvestigationRequest, summary: str) -> ModelAdvice:
     """A hung or very slow generation must not block the investigation. The worker thread cannot be killed, so a timed-out
-    generation finishes in the background; the single-worker pool keeps later calls from piling onto the GPU."""
-    return _MODEL_POOL.submit(advisor.advise, req, summary).result(timeout=MODEL_TIMEOUT_S)
+    generation is asked to stop at its next token (advisor.cancel); the single-worker pool keeps later calls from piling onto the GPU."""
+    fut = _MODEL_POOL.submit(advisor.advise, req, summary)
+    try:
+        return fut.result(timeout=MODEL_TIMEOUT_S)
+    except TimeoutError:
+        cancel = getattr(advisor, "cancel", None)
+        if callable(cancel):  # stop the GPU work at the next token instead of letting it run on behind later requests
+            cancel()
+        raise
 
 
 _CHANNEL_DETAIL = {

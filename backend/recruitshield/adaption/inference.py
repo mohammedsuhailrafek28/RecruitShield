@@ -101,12 +101,60 @@ def material_text(req: InvestigationRequest) -> str:
                                   f"Vacancy named: {req.vacancy_title}" if req.vacancy_title else ""] if x)
 
 
-def build_prompt(req: InvestigationRequest, evidence_summary: str) -> str:
-    """The single inference contract (contract.TEMPLATE) used for base and trained models alike."""
+PROMPT_FORMATS = ("training_aligned", "evidence_lines")
+TRAINING_EVIDENCE_NOTE = "Case material (facts and checks as reported in the case; not independently retrieved by the assessor):"
+_SOURCE_WORDS = {"official_website": "Official website", "official_careers_page": "Official careers page", "company_confirmation": "Company check",
+                 "job_board": "Job board listing", "job_posting_url": "Job posting", "company_registry": "Company register", "linkedin": "Professional networking profile",
+                 "news": "News report", "user_reported": "Reported by the candidate"}
+
+
+def material_training_aligned(req: InvestigationRequest) -> str:
+    """The submitted case rendered the way all 1,622 training rows were (scenarios/generate.py): a case-material note, then plain
+    text. User-reported checks become plain bullets in the material. Nothing derived by the rules engine is added: the model reads
+    only what was submitted, and the rules evidence stays in the rules channel."""
+    lines = [TRAINING_EVIDENCE_NOTE]
+    if req.job_text:
+        lines.append(f"Job description: {req.job_text}")
+    if req.recruiter_message:
+        lines.append(f"Recruiter communication: {req.recruiter_message}")
+    who = " ".join(x for x in [req.recruiter.name or "", f"<{req.recruiter.email}>" if req.recruiter.email else ""] if x)
+    if who:
+        lines.append(f"Recruiter contact: {who}")
+    if req.company_name:
+        lines.append(f"Company named: {req.company_name}" + (f" (website domain {req.company_domain})" if req.company_domain else ""))
+    if req.vacancy_title:
+        lines.append(f"Vacancy named: {req.vacancy_title}" + (f", {req.vacancy_location}" if req.vacancy_location else ""))
+    if req.salary.text:
+        lines.append(f"Salary stated: {req.salary.text}")
+    for e in req.user_evidence:
+        if e.supporting_text.strip():
+            lines.append(f"- {_SOURCE_WORDS.get(e.source_type.value, e.source_type.value.replace('_', ' ').capitalize())}: {e.supporting_text.strip()}")
+    return "\n".join(lines)
+
+
+def prompt_format() -> str:
+    fmt = os.environ.get("RECRUITSHIELD_PROMPT_FORMAT", "training_aligned")
+    if fmt not in PROMPT_FORMATS:
+        raise ValueError(f"RECRUITSHIELD_PROMPT_FORMAT must be one of {PROMPT_FORMATS}")
+    return fmt
+
+
+def build_prompt(req: InvestigationRequest, evidence_summary: str, fmt: str | None = None) -> str:
+    """The inference contract (contract.TEMPLATE) used for base and trained models alike.
+
+    training_aligned (default since Phase 4B): the input distribution the adapter was trained on.
+    evidence_lines   (Phase 4 original): rules-engine evidence lines in the <evidence> block. No training row had this
+                     format; on it the model copied tags/lines into spans (reports/model_eval/phase4b/defects_phase4_original.json).
+    """
+    fmt = fmt or prompt_format()
+    if fmt == "training_aligned":
+        return contract.render(material_training_aligned(req), "(none beyond the case material)")
     return contract.render(material_text(req), evidence_summary)
 
 
 SERIALIZATIONS = ("chat", "chat_double_bos", "plain", "plain_nl")
+# Optional (RECRUITSHIELD_JSON_PREFILL=1): every training completion starts with this text; forcing it is a format constraint only.
+PREFILL_TEXT = ' {"risk_category": "'
 
 
 def serialize(tok: Any, prompt: str, mode: str) -> list[int]:
@@ -259,6 +307,22 @@ class LocalPeftAdvisor:
         self.load_seconds: float | None = None
         self._model: Any = None
         self._tok: Any = None
+        self.device_map: dict[str, str] = {}
+        import threading
+
+        self._lock = threading.Lock()  # one generation at a time on the GPU
+        self._load_lock = threading.Lock()
+        self._cancel = threading.Event()
+        self.prefill = os.environ.get("RECRUITSHIELD_JSON_PREFILL", "0") == "1"
+
+    def ensure_loaded(self) -> None:
+        with self._load_lock:
+            if self._model is None:
+                self.load()
+
+    def cancel(self) -> None:
+        """Ask a running generation to stop at the next token (used when the pipeline's timeout expires)."""
+        self._cancel.set()
 
     def _adapter_dir(self) -> Path:
         assert self.checkpoint is not None
@@ -277,7 +341,15 @@ class LocalPeftAdvisor:
         base = self.base_model or cfg.get("base_model_name_or_path")
         if not base:
             raise ValueError("Base model unknown: set RECRUITSHIELD_ADAPTION_BASE_MODEL.")
-        kwargs: dict[str, Any] = {"device_map": "auto", "dtype": torch.bfloat16 if torch.cuda.is_available() else torch.float32}
+        if torch.cuda.is_available():
+            # Windows can back cudaMalloc with shared system RAM ("sysmem fallback"): Phase 4 saw 13 GiB reserved on an 8 GiB card.
+            # Capping the caching allocator makes it free cached blocks (or fail loudly) instead of spilling over PCIe.
+            frac = float(os.environ.get("RECRUITSHIELD_CUDA_MEM_FRACTION", "0.92"))
+            if 0 < frac < 1:
+                torch.cuda.set_per_process_memory_fraction(frac)
+        # one GPU, no silent CPU/disk offload (an offloaded layer makes every token cross PCIe)
+        kwargs: dict[str, Any] = {"device_map": {"": 0} if torch.cuda.is_available() else "auto",
+                                  "dtype": torch.bfloat16 if torch.cuda.is_available() else torch.float32}
         if self.load_in_4bit:
             from transformers import BitsAndBytesConfig
 
@@ -291,7 +363,14 @@ class LocalPeftAdvisor:
             self.adapter_check = verify_adapter_loaded(model, adir)
             if not self.adapter_check["ok"]:
                 raise RuntimeError(f"Adapter did not load completely: {self.adapter_check}")
+            if os.environ.get("RECRUITSHIELD_LORA_DTYPE", "float32") == "bfloat16":  # optional speed setting; measured, not default
+                for n, prm in model.named_parameters():
+                    if "lora_" in n:
+                        prm.data = prm.data.to(torch.bfloat16)
         self._model = model.eval()
+        self.device_map = {str(k): str(v) for k, v in (getattr(model.get_base_model() if adir else model, "hf_device_map", None) or {}).items()}
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
         if self.serialization is None:
             self.serialization = default_serialization(adir) if (adir or getattr(self._tok, "chat_template", None)) else "plain"
         self.load_seconds = round(time.perf_counter() - t0, 2)
@@ -309,32 +388,43 @@ class LocalPeftAdvisor:
         import torch
         from transformers import StoppingCriteria, StoppingCriteriaList
 
-        if self._model is None:
-            self.load()
+        self.ensure_loaded()
         use_adapter = (self.source == "adaption_trained") if use_adapter is None else use_adapter
         tok = self._tok
         assert self.serialization is not None
         ids = serialize(tok, prompt, self.serialization)
+        prefix = PREFILL_TEXT if self.prefill else ""
+        if prefix:  # identical for base and trained; the forced text is part of the returned output, never hidden
+            ids = ids + list(tok(prefix, add_special_tokens=False)["input_ids"])
         input_ids = torch.tensor([ids], device=self._model.device)
         n_in = len(ids)
+        cancel = self._cancel
+        use_stop = bool(contract.GENERATION.get("stop_after_json_object"))
 
-        class _StopAtJson(StoppingCriteria):  # identical for every system; recorded in contract.GENERATION
+        class _Stop(StoppingCriteria):  # identical for every system; recorded in contract.GENERATION
             def __call__(self, input_ids: Any, scores: Any, **kw: Any) -> Any:
-                return json_object_closed(tok.decode(input_ids[0][n_in:], skip_special_tokens=True))
+                if cancel.is_set():
+                    return True
+                if not use_stop or "}" not in tok.decode(input_ids[0][-1:]):  # cheap: full check only after a closing brace
+                    return False
+                return json_object_closed(prefix + tok.decode(input_ids[0][n_in:], skip_special_tokens=True))
 
-        stop = StoppingCriteriaList([_StopAtJson()]) if contract.GENERATION.get("stop_after_json_object") else None
-        if torch.cuda.is_available():
-            torch.cuda.synchronize()
-        t0 = time.perf_counter()
-        with torch.inference_mode(), self._ctx(use_adapter):
-            out = self._model.generate(input_ids=input_ids, attention_mask=torch.ones_like(input_ids),
-                                       max_new_tokens=max_new_tokens or self.max_new_tokens, do_sample=False,
-                                       stopping_criteria=stop, pad_token_id=tok.pad_token_id)
-        if torch.cuda.is_available():
-            torch.cuda.synchronize()
+        with self._lock:
+            cancel.clear()
+            if torch.cuda.is_available():
+                torch.cuda.synchronize()
+            t0 = time.perf_counter()
+            with torch.inference_mode(), self._ctx(use_adapter):
+                out = self._model.generate(input_ids=input_ids, attention_mask=torch.ones_like(input_ids),
+                                           max_new_tokens=max_new_tokens or self.max_new_tokens, do_sample=False,
+                                           stopping_criteria=StoppingCriteriaList([_Stop()]), pad_token_id=tok.pad_token_id)
+            if torch.cuda.is_available():
+                torch.cuda.synchronize()
+            secs = time.perf_counter() - t0
+            cancelled = cancel.is_set()
         new = out[0][n_in:]
-        return {"text": str(tok.decode(new, skip_special_tokens=True)), "prompt_tokens": n_in, "output_tokens": int(new.shape[0]),
-                "seconds": round(time.perf_counter() - t0, 3), "adapter": use_adapter, "serialization": self.serialization}
+        return {"text": prefix + str(tok.decode(new, skip_special_tokens=True)), "prompt_tokens": n_in, "output_tokens": int(new.shape[0]),
+                "seconds": round(secs, 3), "adapter": use_adapter, "serialization": self.serialization, "prefill": bool(prefix), "cancelled": cancelled}
 
     def generate(self, prompt: str) -> str:
         return str(self.generate_with_stats(prompt)["text"])
@@ -352,8 +442,7 @@ class LocalPeftAdvisor:
         """Mean negative log-likelihood of ``response`` given ``prompt`` under serialization ``mode`` (probe only)."""
         import torch
 
-        if self._model is None:
-            self.load()
+        self.ensure_loaded()
         p, t = serialize(self._tok, prompt, mode), target_ids(self._tok, response, mode)
         ids = torch.tensor([p + t], device=self._model.device)
         labels = ids.clone()
@@ -375,6 +464,9 @@ class _BaseView:
 
     def complete(self, prompt: str) -> str:
         return str(self.generate_with_stats(prompt)["text"])
+
+    def cancel(self) -> None:
+        self._p.cancel()
 
     def advise(self, req: InvestigationRequest, evidence_summary: str) -> ModelAdvice:
         return parse_model_output(self.complete(build_prompt(req, evidence_summary)), self.source)

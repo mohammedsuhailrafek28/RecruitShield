@@ -24,6 +24,22 @@ app.add_middleware(
     allow_headers=["Content-Type"],
 )
 
+@app.on_event("startup")
+def _preload_model() -> None:
+    """RECRUITSHIELD_ADAPTION_PRELOAD=1: load the trained model once, in the background, when the server starts, so the first
+    investigation does not pay the cold load (Phase 4: ~200 s of case 01's 242 s). The API is usable meanwhile; an investigation
+    that arrives during loading waits for it (bounded by RECRUITSHIELD_MODEL_TIMEOUT_S, after which the rules result stands)."""
+    if os.environ.get("RECRUITSHIELD_ADAPTION_PRELOAD") != "1":
+        return
+    import threading
+
+    from ..adaption.inference import configured_advisor
+
+    adv = configured_advisor()
+    if adv is not None and hasattr(adv, "ensure_loaded"):
+        threading.Thread(target=adv.ensure_loaded, name="model-preload", daemon=True).start()
+
+
 _store: Store | None = None
 MAX_TEXT = 50_000
 

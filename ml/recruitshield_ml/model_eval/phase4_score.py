@@ -164,7 +164,15 @@ def counterfactual(cases: list[dict[str, Any]], preds: dict[str, str | None]) ->
     return {"sensitivity[direction_matches_when_gold_changes]": {"n": sens, "of": sens_n}, "invariance[unchanged_when_gold_unchanged]": {"n": inv_ok, "of": inv_n}}
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+
+    global RAW, OUT
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--raw-dir", default=str(RAW))
+    ap.add_argument("--out-dir", default=str(OUT))
+    a = ap.parse_args(argv)
+    RAW, OUT = Path(a.raw_dir), Path(a.out_dir)
     cases = load_frozen()
     manifest = json.loads((BENCH / "MANIFEST.json").read_text(encoding="utf-8"))
     raws = {k: load_raw(k) for k in ("trained", "base")}
@@ -208,7 +216,10 @@ def main() -> int:
                                      "now_wrong_was_correct": sum(fp[c["case_id"]] not in c["gold"]["risk"] and rules_pred[c["case_id"]] in c["gold"]["risk"] for c in changes),
                                      "cases": [{"case_id": c["case_id"], "category": c["category"], "rules": rules_pred[c["case_id"]], "hybrid": fp[c["case_id"]],
                                                 "gold": c["gold"]["risk"]} for c in changes]}}
-    rep = {"benchmark": manifest["version"], "benchmark_sha256": manifest["sha256"], "cases_scored": len(sub), "cases_in_benchmark": len(cases),
+    rep = {"raw_dir": str(RAW.relative_to(REPO)) if RAW.is_relative_to(REPO) else str(RAW),
+           "prompt_formats": sorted({r.get("prompt_format", "evidence_lines") for v in raws.values() for r in v.values()}),
+           "categories_scored": sorted({c["category"] for c in sub}), "partial": len(sub) < len(cases),
+           "benchmark": manifest["version"], "benchmark_sha256": manifest["sha256"], "cases_scored": len(sub), "cases_in_benchmark": len(cases),
            "generation_complete": complete, "serialization": sorted({r.get("serialization") for v in raws.values() for r in v.values()} - {None}),
            "contract": contract.CONTRACT_VERSION, "generation": contract.GENERATION,
            "note": "Synthetic, fictional benchmark authored by the system's developer; frozen before any model was evaluated. Not comparable to EMSCAD.",
@@ -230,7 +241,9 @@ def render_md(rep: dict[str, Any]) -> str:
     S = rep["systems"]
     order = [k for k in ("rules_only", "emscad_baseline", "base_gemma", "trained_gemma", "hybrid_trained", "hybrid_base") if k in S]
     lines = [f"# RECRUIT-BENCH v1 comparison ({rep['cases_scored']}/{rep['cases_in_benchmark']} frozen cases)", "",
-             f"Benchmark sha256 `{rep['benchmark_sha256'][:16]}…`; contract {rep['contract']}; serialization {', '.join(rep['serialization']) or 'n/a'}; greedy decoding.",
+             f"Benchmark sha256 `{rep['benchmark_sha256'][:16]}…`; contract {rep['contract']}; serialization {', '.join(rep['serialization']) or 'n/a'}; "
+             f"prompt format {', '.join(rep['prompt_formats'])}; greedy decoding.",
+             ("**PARTIAL and non-representative: categories " + ", ".join(rep["categories_scored"]) + " only.**") if rep["partial"] else "Complete benchmark.",
              rep["note"], "", "| Metric | " + " | ".join(order) + " |", "|---|" + "---|" * len(order)]
 
     def row(label: str, f: Any) -> None:

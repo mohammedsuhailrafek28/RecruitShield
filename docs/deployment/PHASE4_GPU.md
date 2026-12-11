@@ -69,3 +69,24 @@ How the trained model is used:
 | `Adapter did not load completely` | Do not continue. The base model or transformers version differs; check `reports\gpu\phase4_load.json` |
 | `Base architecture differs` | Same: the served base is not the model the adapter was trained on |
 | Out of memory | Close other GPU apps; the 4-bit model needs about 3–5 GB |
+
+## Phase 4B settings (defaults in code)
+
+| Variable | Default | Effect |
+|---|---|---|
+| `RECRUITSHIELD_PROMPT_FORMAT` | `training_aligned` | Case rendered as in all 1,622 training rows. `evidence_lines` reproduces the Phase 4 prompt |
+| `RECRUITSHIELD_ADAPTION_PRELOAD` | off | `1`: load the model in the background when the server starts (no cold load on the first investigation) |
+| `RECRUITSHIELD_CUDA_MEM_FRACTION` | `0.92` | Caps PyTorch's allocator below physical VRAM so Windows cannot spill it into shared system RAM |
+| `RECRUITSHIELD_JSON_PREFILL` | off | `1`: start every completion with `{"risk_category": "` (format constraint; only if chosen on dev) |
+| `RECRUITSHIELD_LORA_DTYPE` | `float32` | `bfloat16` is an optional speed setting; not used unless measured equivalent |
+| `HF_HUB_OFFLINE` | (set by the scripts) | `1`: use the cached base model, never download |
+
+Phase 4B run: `powershell -ExecutionPolicy Bypass -File scripts\phase4b_run.ps1 -QuickDev`
+
+Server with the trained model, preloaded:
+
+```powershell
+$env:HF_HUB_OFFLINE="1"; $env:RECRUITSHIELD_ADAPTION_CHECKPOINT="models\adaption\38df1a96"; $env:RECRUITSHIELD_ADAPTION_BASE_MODEL="google/gemma-3-4b-pt"
+$env:RECRUITSHIELD_ADAPTION_4BIT="1"; $env:RECRUITSHIELD_ADAPTION_PRELOAD="1"; $env:RECRUITSHIELD_MODEL_TIMEOUT_S="300"
+powershell -ExecutionPolicy Bypass -File scripts\run-backend.ps1
+```

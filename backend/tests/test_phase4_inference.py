@@ -128,3 +128,68 @@ def test_status_reports_real_adapter_honestly(tmp_path, monkeypatch):
     out = adapter.trained_model_output()
     assert "r=32" in out.detail and "alpha=64" in out.detail
     shutil.rmtree(d)
+
+
+# ---------------------------------------------------------------- Phase 4B
+def test_training_aligned_prompt_matches_training_rows_and_keeps_submitted_facts():
+    from recruitshield.adaption.inference import TRAINING_EVIDENCE_NOTE, build_prompt
+    from recruitshield.core.schemas import InvestigationRequest
+
+    case = json.loads((ROOT / "demo" / "cases" / "01_genuine_company_impersonating_recruiter.json").read_text())
+    req = InvestigationRequest.model_validate(case["request"])
+    p = build_prompt(req, "- [official_website/user_reported] company_existence: supports — x", fmt="training_aligned")
+    assert TRAINING_EVIDENCE_NOTE in p and "(none beyond the case material)" in p
+    assert "/user_reported]" not in p and ": supports —" not in p  # no rules-engine evidence lines
+    assert "ravi.menon@harlowe-instruments-careers.example" in p and "nobody named Ravi Menon" in p
+    old = build_prompt(req, "- [official_website/user_reported] company_existence: supports — x", fmt="evidence_lines")
+    assert "/user_reported]" in old  # the Phase 4 format is still reproducible
+
+
+def test_training_rows_never_contained_evidence_lines():
+    f = ROOT / "data" / "scenarios" / "v2" / "dataset_final_train.jsonl"
+    if not f.exists():
+        pytest.skip("final dataset not present (gitignored)")
+    assert not any("- [" in json.loads(x)["instruction"] for x in f.read_text(encoding="utf-8").splitlines() if x.strip())
+
+
+@pytest.mark.skipif(not (REAL / "tokenizer.json").exists(), reason="real adapter tokenizer not present (gitignored)")
+def test_cancel_prefill_and_lock_on_tiny_model(tmp_path, monkeypatch):
+    torch = pytest.importorskip("torch")
+    pytest.importorskip("peft")
+    from peft import LoraConfig, get_peft_model
+    from transformers import Gemma3Config, Gemma3ForCausalLM, Gemma3ForConditionalGeneration
+
+    from recruitshield.adaption.inference import PREFILL_TEXT, LocalPeftAdvisor, text_only_gemma3
+
+    tc = dict(vocab_size=262208, hidden_size=32, intermediate_size=64, num_hidden_layers=2, num_attention_heads=2, num_key_value_heads=1,
+              head_dim=16, sliding_window=8, max_position_embeddings=2048, query_pre_attn_scalar=16)
+    vc = dict(hidden_size=32, intermediate_size=64, num_hidden_layers=1, num_attention_heads=2, image_size=28, patch_size=14)
+    torch.manual_seed(0)
+    cg = Gemma3ForConditionalGeneration(Gemma3Config(text_config=tc, vision_config=vc, mm_tokens_per_image=4))
+    cg.save_pretrained(tmp_path / "base")
+    ref = Gemma3ForCausalLM(cg.config.text_config)
+    ref.load_state_dict(text_only_gemma3(cg).state_dict())
+    ad = tmp_path / "adapter"
+    get_peft_model(ref, LoraConfig(r=4, lora_alpha=8, target_modules=MODS, task_type="CAUSAL_LM", init_lora_weights=False)).save_pretrained(ad)
+    for f in ("tokenizer.json", "tokenizer_config.json", "special_tokens_map.json", "chat_template.jinja"):
+        shutil.copy(REAL / f, ad / f)
+    adv = LocalPeftAdvisor(ad, str(tmp_path / "base"), serialization="chat", max_new_tokens=12)
+    a = adv.generate_with_stats("Hello")
+    assert a["output_tokens"] <= 12 and not a["cancelled"] and adv.adapter_check["ok"]
+    adv.prefill = True
+    b = adv.generate_with_stats("Hello")
+    assert b["text"].startswith(PREFILL_TEXT) and b["prefill"]
+    adv.cancel()  # a cancel requested before a call must not leak into the next generation
+    c = adv.generate_with_stats("Hello")
+    assert not c["cancelled"]
+    import threading
+    import time
+
+    stopped = {}
+    adv.prefill = False
+    t = threading.Thread(target=lambda: stopped.update(adv.generate_with_stats("Hello", max_new_tokens=1500)))
+    t.start()
+    time.sleep(1.0)
+    adv.cancel()  # what the pipeline does when RECRUITSHIELD_MODEL_TIMEOUT_S expires
+    t.join(120)
+    assert stopped["cancelled"] and stopped["output_tokens"] < 1500

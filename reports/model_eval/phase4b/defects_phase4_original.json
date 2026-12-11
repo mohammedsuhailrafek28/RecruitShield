@@ -1,0 +1,250 @@
+{
+ "_note": "Phase 4 original configuration (evidence-lines prompt, chat serialization, 384 tokens). 10 frozen-benchmark cases (all recruiter_impersonation) + 6 demo smoke cases. Diagnostic, not a result.",
+ "results": {
+  "trained": {
+   "n": 16,
+   "counts": {
+    "contract_valid": 6,
+    "explanation_unquoted": 5,
+    "invalid_status": 2,
+    "malformed_json": 3,
+    "spans_from_evidence_lines": 4,
+    "spans_not_verbatim": 6,
+    "spans_source_tags": 5,
+    "truncated": 5
+   },
+   "cases": [
+    {
+     "case_id": "IMP-001",
+     "defects": [
+      "spans_source_tags",
+      "spans_from_evidence_lines",
+      "spans_not_verbatim",
+      "explanation_unquoted",
+      "contract_valid"
+     ]
+    },
+    {
+     "case_id": "IMP-002",
+     "defects": [
+      "truncated"
+     ]
+    },
+    {
+     "case_id": "IMP-003",
+     "defects": [
+      "malformed_json"
+     ]
+    },
+    {
+     "case_id": "IMP-004",
+     "defects": [
+      "malformed_json"
+     ]
+    },
+    {
+     "case_id": "IMP-005",
+     "defects": [
+      "truncated"
+     ]
+    },
+    {
+     "case_id": "IMP-006",
+     "defects": [
+      "invalid_status:supports",
+      "invalid_status:supports",
+      "invalid_status:contradicts",
+      "spans_source_tags",
+      "spans_from_evidence_lines",
+      "spans_not_verbatim"
+     ]
+    },
+    {
+     "case_id": "IMP-007",
+     "defects": [
+      "spans_source_tags",
+      "spans_from_evidence_lines",
+      "spans_not_verbatim",
+      "explanation_unquoted",
+      "contract_valid"
+     ]
+    },
+    {
+     "case_id": "IMP-008",
+     "defects": [
+      "truncated"
+     ]
+    },
+    {
+     "case_id": "IMP-009",
+     "defects": [
+      "spans_source_tags",
+      "spans_from_evidence_lines",
+      "spans_not_verbatim",
+      "contract_valid"
+     ]
+    },
+    {
+     "case_id": "IMP-010",
+     "defects": [
+      "malformed_json"
+     ]
+    },
+    {
+     "case_id": "01_genuine_company_impersonating_recruiter",
+     "defects": [
+      "invalid_status:supports",
+      "invalid_status:supports",
+      "invalid_status:contradicts",
+      "spans_source_tags",
+      "spans_not_verbatim",
+      "explanation_unquoted"
+     ]
+    },
+    {
+     "case_id": "02_copied_listings_false_corroboration",
+     "defects": [
+      "truncated"
+     ]
+    },
+    {
+     "case_id": "03_financial_request",
+     "defects": [
+      "spans_not_verbatim",
+      "explanation_unquoted",
+      "contract_valid"
+     ]
+    },
+    {
+     "case_id": "04_legitimate_unusual_process",
+     "defects": [
+      "truncated"
+     ]
+    },
+    {
+     "case_id": "05_insufficient_evidence",
+     "defects": [
+      "explanation_unquoted",
+      "contract_valid"
+     ]
+    },
+    {
+     "case_id": "06_model_contribution_pending",
+     "defects": [
+      "contract_valid"
+     ]
+    }
+   ]
+  },
+  "base": {
+   "n": 16,
+   "counts": {
+    "empty": 12,
+    "no_json_object": 4,
+    "prompt_echo": 4
+   },
+   "cases": [
+    {
+     "case_id": "IMP-001",
+     "defects": [
+      "empty"
+     ]
+    },
+    {
+     "case_id": "IMP-002",
+     "defects": [
+      "empty"
+     ]
+    },
+    {
+     "case_id": "IMP-003",
+     "defects": [
+      "prompt_echo",
+      "no_json_object"
+     ]
+    },
+    {
+     "case_id": "IMP-004",
+     "defects": [
+      "empty"
+     ]
+    },
+    {
+     "case_id": "IMP-005",
+     "defects": [
+      "empty"
+     ]
+    },
+    {
+     "case_id": "IMP-006",
+     "defects": [
+      "empty"
+     ]
+    },
+    {
+     "case_id": "IMP-007",
+     "defects": [
+      "empty"
+     ]
+    },
+    {
+     "case_id": "IMP-008",
+     "defects": [
+      "empty"
+     ]
+    },
+    {
+     "case_id": "IMP-009",
+     "defects": [
+      "prompt_echo",
+      "no_json_object"
+     ]
+    },
+    {
+     "case_id": "IMP-010",
+     "defects": [
+      "empty"
+     ]
+    },
+    {
+     "case_id": "01_genuine_company_impersonating_recruiter",
+     "defects": [
+      "empty"
+     ]
+    },
+    {
+     "case_id": "02_copied_listings_false_corroboration",
+     "defects": [
+      "empty"
+     ]
+    },
+    {
+     "case_id": "03_financial_request",
+     "defects": [
+      "prompt_echo",
+      "no_json_object"
+     ]
+    },
+    {
+     "case_id": "04_legitimate_unusual_process",
+     "defects": [
+      "empty"
+     ]
+    },
+    {
+     "case_id": "05_insufficient_evidence",
+     "defects": [
+      "empty"
+     ]
+    },
+    {
+     "case_id": "06_model_contribution_pending",
+     "defects": [
+      "prompt_echo",
+      "no_json_object"
+     ]
+    }
+   ]
+  }
+ }
+}
