@@ -22,16 +22,25 @@ from pathlib import Path
 from . import audit_v2, enhancement
 from .audit_v2 import OUT_DATA
 
-REPORT_DIR = audit_v2.ROOT / "reports" / "adaption" / "phase3a"
+REPORT_DIR = audit_v2.ROOT / "reports" / "adaption" / "phase3b"
 
 
 def build(download: Path, with_legacy: bool = True) -> int:
     base = [json.loads(x) for x in (OUT_DATA / "dataset_v2_full.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
-    ing = enhancement.ingest(download)
+    ing = enhancement.ingest(download, report_dir=REPORT_DIR)
     cands = {r["example_id"][:-3]: r for r in
              (json.loads(x) for x in (OUT_DATA / "adaption_enhanced_candidates.jsonl").read_text(encoding="utf-8").splitlines() if x.strip())}
+    base_by_id = {r["example_id"]: r for r in base}
     merged = [cands.get(r["example_id"], r) for r in base]
-    summary = audit_v2.run(merged, prefix="dataset_final_v2part", report="audit_final")
+    reverted: dict[str, list[str]] = {}
+    for _ in range(4):  # an enhanced row that fails the FULL audit reverts to its original wording; then re-audit
+        summary = audit_v2.run(merged, prefix="dataset_final_v2part", report="audit_final")
+        rows_audit = [json.loads(x) for x in (OUT_DATA / "dataset_final_v2part_audit_rows.jsonl").read_text(encoding="utf-8").splitlines() if x]
+        failed = {a["example_id"]: a["reasons"] for a in rows_audit if a["reasons"] and a["example_id"].endswith("-ad")}
+        if not failed:
+            break
+        reverted.update(failed)
+        merged = [base_by_id[r["example_id"][:-3]] if r["example_id"] in failed else r for r in merged]
     kept = [json.loads(x) for x in (OUT_DATA / "dataset_final_v2part_full.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
     legacy = [json.loads(x) for x in (OUT_DATA / "legacy_supplement.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()] \
         if with_legacy and (OUT_DATA / "legacy_supplement.jsonl").exists() else []
@@ -48,7 +57,9 @@ def build(download: Path, with_legacy: bool = True) -> int:
     }
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     out = OUT_DATA / "dataset_final_train.jsonl"
-    rep = {"ingest": ing, "rows": {"v2_base": len(base), "enhanced_accepted_after_full_audit": enhanced_kept,
+    rep = {"ingest": ing, "reverted_after_full_audit": {"count": len(reverted), "reasons": dict(Counter(
+               z.split(":")[0] + ":" + z.split(":")[1] for v in reverted.values() for z in v)), "rows": reverted},
+           "rows": {"v2_base": len(base), "enhanced_accepted_after_full_audit": enhanced_kept,
                                    "kept_original_wording": len(kept) - enhanced_kept, "legacy": len(legacy), "final": len(final)},
            "class_distribution": dict(labels), "pairs_valid": pairs_kept, "gates": gates,
            "audit_report": "reports/adaption/phase2d/audit_final.json"}
@@ -60,7 +71,9 @@ def build(download: Path, with_legacy: bool = True) -> int:
     else:
         rep["output"] = None
     (REPORT_DIR / "final_build.json").write_text(json.dumps(rep, indent=2), encoding="utf-8")
-    print(json.dumps({k: v for k, v in rep.items() if k != "ingest"}, indent=1))
+    print(json.dumps({k: v for k, v in rep.items() if k not in ("ingest", "reverted_after_full_audit")}, indent=1))
+    print("reverted after full audit:", rep["reverted_after_full_audit"]["count"], json.dumps(rep["reverted_after_full_audit"]["reasons"]))
+    print("ingest outcomes:", json.dumps(ing.get("row_outcomes")))
     print("ingest rejections:", json.dumps(ing["rejections"]))
     return 0 if all(gates.values()) else 1
 

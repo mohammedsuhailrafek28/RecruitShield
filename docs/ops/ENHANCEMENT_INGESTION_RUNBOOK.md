@@ -13,7 +13,7 @@ Tests and dry runs used hand-made fixtures, created only inside tests or in a th
 .venv\Scripts\python -m recruitshield_ml.scenarios.build_final data\adaption\enhanced\adaption_enhanced_export.jsonl
 ```
 
-   Exit code 0 means every gate passed and `data\scenarios\v2\dataset_final_train.jsonl` was written. Exit code 1 means no file was written; read `reports\adaption\phase3a\final_build.json`.
+   Exit code 0 means every gate passed and `data\scenarios\v2\dataset_final_train.jsonl` was written. Exit code 1 means no file was written; read `reports\adaption\phase3b\final_build.json`.
 4. Re-run the tests, then commit the reports: `scripts\check.ps1`, then `git add reports\adaption && git commit`.
 5. Read 12 enhanced rows per category by hand before training, and record the review in the status report.
 

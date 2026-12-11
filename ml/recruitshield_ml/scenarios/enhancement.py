@@ -117,6 +117,27 @@ def _sentences(text: str) -> list[str]:
     return [s.strip() for s in SENT.split(text) if s.strip()]
 
 
+PERIOD_SYNONYMS = {
+    "a month": r"(?:a|per|each|every) month|monthly|/\s?month|a-month",
+    "a year": r"(?:a|per|each|every) year|annually|per annum|yearly|annual|/\s?year|a-year",
+}
+
+
+def _anchor_present(kind: str, value: str, text: str) -> bool:
+    """Exact anchor, except: salary may restate its period with an equivalent word (the amount itself must be identical),
+    and role titles compare case-insensitively. A salary with its period dropped does NOT pass."""
+    if value in text:
+        return True
+    if kind == "role":
+        return value.lower() in text.lower()
+    if kind == "salary_text":
+        for per, syn in PERIOD_SYNONYMS.items():
+            if value.endswith(" " + per):
+                amount = value[: -len(per) - 1]
+                return bool(re.search(re.escape(amount) + r"\s*(?:\(\w+\)\s*)?(?:" + syn + r")\b", text, re.I))
+    return False
+
+
 def check_enhanced(orig: dict[str, Any], new_text: str) -> tuple[list[str], dict[str, str]]:
     """Return (problems, new_slot_quotes) for one rephrased case text."""
     problems: list[str] = []
@@ -125,7 +146,7 @@ def check_enhanced(orig: dict[str, Any], new_text: str) -> tuple[list[str], dict
     sents = _sentences(new_text)
     for k in ANCHORS:  # entity anchors present in the original must survive
         v = orig["entities"].get(k)
-        if v and v in orig["case_material"] and v not in new_text:
+        if v and v in orig["case_material"] and not _anchor_present(k, v, new_text):
             problems.append(f"anchor_lost:{k}")
     # each decisive fact needs its own sentence: matching its meaning cue AND naming its own entity anchor;
     # sentences are assigned one-to-one (bipartite matching), so one sentence cannot stand in for two facts
@@ -201,9 +222,65 @@ def rebuild_row(orig: dict[str, Any], new_text: str, quotes: dict[str, str]) -> 
     return row
 
 
+# ---- Phase 3B: stricter equivalence checks for real Adaption rewrites ---------------------------------------
+NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
+DOMAIN = re.compile(r"[\w.@+-]+\.example(?:/[\w/.-]*)?", re.I)
+NEG = re.compile(r"\b(?:no|not|never|nobody|none|nothing|nowhere|cannot|without|neither|nor|yet to|absent|lacks?|fail\w*|unable|"
+                 r"den(?:y|ies|ied)|unrelated|unconnected|unaffiliated|dissolved|struck off|wound up|closed|liquidation)\b|n't\b", re.I)
+CLAIM_CUE = re.compile(r"\b(?:says?|said|claims?|claimed|according to|asserts?|states?|presents?|introduc\w*|purports?|represent\w*)\b", re.I)
+PENDING_CUE = re.compile(r"\b(?:not yet|yet to|awaiting|still waiting|pending|no (?:reply|response|confirmation)|unconfirmed)\b", re.I)
+WEBMAIL_CUE = re.compile(r"\b(?:webmail|free (?:e-?mail|mail)|personal (?:e-?mail|webmail|account|address))\b", re.I)
+
+
+def _nums(t: str) -> list[str]:
+    return sorted(x.replace(",", "").rstrip(".") for x in NUM.findall(t))
+
+
+def phase3b_checks(orig: dict[str, Any], new_text: str, quotes: dict[str, str], persona: str | None = None) -> list[str]:
+    problems: list[str] = []
+    old = orig["case_material"]
+    if _nums(old) != _nums(new_text):
+        problems.append("numbers_changed")
+    norm = lambda t: sorted({d.rstrip(".,;:").lower() for d in DOMAIN.findall(t)})  # noqa: E731
+    if norm(old) != norm(new_text):
+        problems.append("domains_or_emails_changed")
+    for slot, q in quotes.items():  # negation polarity of every decisive fact
+        src = orig["slot_sentences"].get(slot)
+        if src and slot not in ("financial", "credential") and bool(NEG.search(src)) != bool(NEG.search(q)):
+            problems.append(f"negation_changed:{slot}")
+    o = orig["observable"]
+    if o["authorization"] == "agency_claims_unconfirmed" and not any(
+            CLAIM_CUE.search(x) and PENDING_CUE.search(x) for x in _sentences(new_text)):
+        problems.append("uncertainty_changed:agency_claim_no_longer_pending")
+    if o["recruiter_identity"] == "free_email_only" and not WEBMAIL_CUE.search(new_text):
+        problems.append("uncertainty_changed:webmail_contact_lost")
+    # a recruiter's claimed affiliation must not become an asserted one unless identity is supported by evidence
+    if orig["labels"]["recruiter_identity"] != "supported":
+        e = orig["entities"]
+        rn, co = re.escape(e["recruiter"]), re.escape(e["company"])
+        affil = re.compile(rf"{rn}[^.\n]{{0,40}}\b(?:representing|on behalf of|from|of|at|with|working for|employed by)\s+{co}|"
+                           rf"{co}(?:'s)?\s+(?:recruiter|hr|talent|hiring|recruitment)[^.\n]{{0,30}}{rn}", re.I)
+        if len(affil.findall(new_text)) > len(affil.findall(old)):
+            problems.append("uncertainty_changed:recruiter_affiliation_asserted")
+    if persona:
+        toks = re.findall(r"\w+", persona.lower())
+        grams = {" ".join(toks[i:i + 6]) for i in range(len(toks) - 5)}
+        nt = " ".join(re.findall(r"\w+", new_text.lower()))
+        if any(g in nt for g in grams):
+            problems.append("persona_text_present")
+    return problems
+
+
+def similarity(a: str, b: str) -> float:
+    import difflib
+
+    ta, tb = re.findall(r"\w+", a.lower()), re.findall(r"\w+", b.lower())
+    return difflib.SequenceMatcher(None, ta, tb, autojunk=False).ratio()
+
+
 # ---- robust ingestion of the Adaption download (Phase 3A) ------------------------------------------------------
 ENHANCED_COLS = ("enhanced_prompt", "prompt_enhanced", "adapted_prompt", "rephrased_prompt", "enhanced_case_text", "new_prompt")
-ORIGINAL_COLS = ("original_prompt", "original_case_text", "source_prompt", "original_text", "input_prompt")
+ORIGINAL_COLS = ("original_prompt", "case_text", "original_case_text", "source_prompt", "original_text", "input_prompt")
 ID_COLS = ("row_ref", "original_row_ref", "metadata.row_ref", "source_row_ref", "id_row_ref")
 IGNORED_COLS = ("enhanced_completion", "completion", "original_completion", "response", "label", "labels")  # never read
 ID_LEAK = re.compile(r"\brsv2-\d{5}|\brow_ref\b|\bcase_text\b|\bfamily_id\b|\bexample_id\b|\b(?:risk_category|company_existence|"
@@ -261,12 +338,13 @@ def detect_columns(rows: list[dict[str, Any]]) -> dict[str, str | None]:
 
 
 def match_rows(dl: list[dict[str, Any]], cols: dict[str, str | None], originals: dict[str, dict[str, Any]],
-               report: Counter[str]) -> list[tuple[dict[str, Any], str]]:
+               report: Counter[str]) -> list[tuple[dict[str, Any], str, dict[str, Any]]]:
     """Return (original_row, enhanced_text) pairs. Ordering is never used. A match needs row_ref AND agreement with the
     original text (when exported) or with every entity anchor; without row_ref it needs an exact original-text match.
     Anything ambiguous (duplicate refs, one original claimed twice, ref and text disagreeing) is rejected."""
     by_text = {r["case_material"]: rid for rid, r in originals.items()}
     claims: dict[str, list[str]] = {}
+    records: dict[str, dict[str, Any]] = {}
     for d in dl:
         new = d.get(cols["enhanced"] or "")
         if not isinstance(new, str) or not new.strip():
@@ -298,13 +376,38 @@ def match_rows(dl: list[dict[str, Any]], cols: dict[str, str | None], originals:
             report["no_identifier"] += 1
             continue
         claims.setdefault(rid, []).append(new)
+        records[rid] = d
     out = []
     for rid, texts in claims.items():
         if len(set(texts)) > 1:
             report["ambiguous_multiple_enhancements_for_one_original"] += len(texts)
             continue
-        out.append((originals[rid], texts[0]))
+        out.append((originals[rid], texts[0], records[rid]))
     return out
+
+
+NEAR_IDENTICAL = 0.95  # word-level similarity at or above this is not counted as an enhancement
+
+
+def _evaluate(orig: dict[str, Any], field: Any, persona: Any) -> tuple[str, str | None, dict[str, str], float]:
+    """Extract case text from one Adaption field and run every equivalence check. Returns (reason, text, quotes, sim)."""
+    from .adaption_extract import extract_case
+
+    if not isinstance(field, str) or not field.strip():
+        return "empty_field", None, {}, 0.0
+    text, why, _ = extract_case(field)
+    if text is None:
+        return why, None, {}, 0.0
+    if ID_LEAK.search(text):
+        return "metadata_or_label_injected_into_text", None, {}, 0.0
+    sim = similarity(orig["case_material"], text)
+    if text == orig["case_material"] or sim >= NEAR_IDENTICAL:
+        return "near_identical", None, {}, sim
+    problems, quotes = check_enhanced(orig, text)
+    problems += phase3b_checks(orig, text, quotes, persona if isinstance(persona, str) else None)
+    if problems:
+        return problems[0], None, {}, sim
+    return "ok", text, quotes, sim
 
 
 def ingest(download: Path, full_path: Path = OUT_DATA / "dataset_v2_full.jsonl", out_dir: Path = OUT_DATA,
@@ -319,27 +422,44 @@ def ingest(download: Path, full_path: Path = OUT_DATA / "dataset_v2_full.jsonl",
     if cols["enhanced"] is None:
         raise SystemExit(f"No enhanced-text column found. Columns: {sorted(set().union(*(r.keys() for r in dl)))[:30]}")
     out_rows: list[dict[str, Any]] = []
-    for orig, new in match_rows(dl, cols, originals, report):
+    field_reasons: dict[str, Counter[str]] = {}
+    outcomes: Counter[str] = Counter()
+    per_row: list[dict[str, Any]] = []
+    for orig, _new, rec in match_rows(dl, cols, originals, report):
         if orig["family_id"] in paired_families:
             report["counterfactual_pair_row_not_eligible"] += 1  # pairs keep their controlled wording
             continue
-        if ID_LEAK.search(new):
-            report["metadata_or_label_injected_into_text"] += 1
+        fields = [cols["enhanced"]] + [f for f in ("enhanced_completion",) if f in rec and f != cols["enhanced"]]
+        chosen: tuple[str, str, dict[str, str], float] | None = None
+        reasons: dict[str, str] = {}
+        for f in fields:  # completions are read only as candidate TEXT; never as labels
+            why, text, quotes, sim = _evaluate(orig, rec.get(f), rec.get("persona_injection"))
+            reasons[f] = why
+            field_reasons.setdefault(f, Counter())[why.split(":")[0] + (":" + why.split(":")[1] if why.count(":") else "")] += 1
+            if why == "ok" and text is not None:
+                chosen = (f, text, quotes, sim)
+                break
+        if chosen is None:
+            outcome = "near_identical_kept_original" if any(r == "near_identical" for r in reasons.values()) else "rejected_kept_original"
+            outcomes[outcome] += 1
+            per_row.append({"row_ref": orig["example_id"], "outcome": outcome, "reasons": reasons})
             continue
-        if new == orig["case_material"]:
-            report["unchanged_text_kept_as_original"] += 1
-            continue
-        problems, quotes = check_enhanced(orig, new)
-        if problems:
-            report.update(p.split(":")[0] + ":" + p.split(":")[1] for p in problems)
-            continue
-        out_rows.append(rebuild_row(orig, new, quotes))
+        field_used, text_used, quotes_used, sim = chosen
+        row = rebuild_row(orig, text_used, quotes_used)
+        row["provenance"].update({"adaption_field": field_used, "word_similarity_to_original": round(sim, 3),
+                                  "adaption_export_sha256": hashlib.sha256(download.read_bytes()).hexdigest()})
+        out_rows.append(row)
+        outcomes[f"accepted_from_{field_used}"] += 1
+        per_row.append({"row_ref": orig["example_id"], "outcome": f"accepted_from_{field_used}", "similarity": round(sim, 3), "reasons": reasons})
+    report_dir.mkdir(parents=True, exist_ok=True)
+    (report_dir / "enhancement_rows.json").write_text(json.dumps(per_row, indent=1), encoding="utf-8")
     dest = out_dir / "adaption_enhanced_candidates.jsonl"
-    with open(dest, "w", encoding="utf-8") as f:
+    with open(dest, "w", encoding="utf-8") as fh:
         for r in out_rows:
-            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+            fh.write(json.dumps(r, ensure_ascii=False) + "\n")
     summary = {"download": str(download), "download_sha256": hashlib.sha256(download.read_bytes()).hexdigest(), "format": fmt,
                "download_rows": len(dl), "columns_used": cols, "accepted_before_full_audit": len(out_rows),
+               "row_outcomes": dict(outcomes), "field_reasons": {k: dict(v.most_common()) for k, v in field_reasons.items()},
                "rejections": dict(report.most_common())}
     report_dir.mkdir(parents=True, exist_ok=True)
     (report_dir / "enhancement_ingest.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")

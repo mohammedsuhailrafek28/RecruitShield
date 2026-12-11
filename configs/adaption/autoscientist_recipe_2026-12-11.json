@@ -13,11 +13,19 @@
     "training_type": "LoRA",
     "epochs": 4,
     "batch_size": "max",
-    "learning_rate": 0.00005,
+    "learning_rate": 5e-05,
     "lora_rank": 32,
     "lora_alpha": 64,
     "lora_dropout": 0,
-    "target_modules": ["k_proj", "up_proj", "o_proj", "q_proj", "down_proj", "v_proj", "gate_proj"],
+    "target_modules": [
+      "k_proj",
+      "up_proj",
+      "o_proj",
+      "q_proj",
+      "down_proj",
+      "v_proj",
+      "gate_proj"
+    ],
     "lr_scheduler": "cosine",
     "min_lr_ratio": 0.1,
     "scheduler_cycles": 0.5,
@@ -63,5 +71,25 @@
     "not_verified": "Whether the UI lets you attach an existing saved recipe to a different dataset (recipe cloning) was not checked; re-entering the values above in the UI is the safe path.",
     "minimum_rows": "SFT needs >= 1,000 effective rows per Adaption docs; augmented rows count toward it."
   },
-  "inference_settings_must_match": "backend/recruitshield/adaption/contract.py (rs-contract-1.1): plain prompt via render(), greedy decoding, max_new_tokens 384"
+  "inference_settings_must_match": "backend/recruitshield/adaption/contract.py (rs-contract-1.1): plain prompt via render(), greedy decoding, max_new_tokens 384",
+  "final_training_dataset_phase3b": {
+    "file": "data/scenarios/v2/dataset_final_train.jsonl",
+    "windows_path": "C:\\Users\\HAIL\\Downloads\\RecruitShield_phase1\\recruitshield\\data\\scenarios\\v2\\dataset_final_train.jsonl",
+    "sha256": "049031fbf8fcd102870ca0489f5c3582c1f0be39b8835b95ae38438c8983bcdf",
+    "rows": 1622,
+    "columns": [
+      "instruction",
+      "response"
+    ],
+    "column_mapping": {
+      "prompt": "instruction",
+      "completion": "response"
+    },
+    "recipe_change": "none: the recorded Gemma 3 4B LoRA recipe is kept unchanged (no documented technical reason to change it)",
+    "notes": [
+      "max instruction+response length about 4,200 characters (about 1,200 tokens)",
+      "train_on_inputs=false keeps the loss on the assessment JSON only",
+      "confirm in the model picker whether the base is gemma-3-4b-pt or the Instruct checkpoint; record it, because serving must use the same base"
+    ]
+  }
 }

@@ -1,0 +1,104 @@
+{
+ "_note": "Manual semantic review of Adaption-enhanced rows (Phase 3B). Reported separately from automated checks.",
+ "method": "Rows sorted by word similarity to the original (most rephrased first); the 12 most rephrased accepted rows per class read in full, with the original decisive sentences and reattached labels alongside.",
+ "rounds": [
+  {
+   "round": 1,
+   "set": "first accepted set (164 rows)",
+   "rows_read": 21,
+   "findings": [
+    "facts, amounts, negations and labels preserved in all 21",
+    "judgement labels added by Adaption: 'Salary Anomaly' (rsv2-00442), 'Salary Discrepancy' (rsv2-05594), 'Verification Discrepancies' (rsv2-01416), 'Urgency Tactics' + 'under threat' (rsv2-00450), 'Advert Consistency' (rsv2-00494)"
+   ],
+   "action": "added judgement terms (anomaly, discrepancy, inconsistency/consistency, irregular, tactics, threat, unusual, exceptional, supposed, allegedly, purported, manipulate) to the conclusion filter; 164 -> 130 rows"
+  },
+  {
+   "round": 2,
+   "set": "130-row set",
+   "rows_read": 48,
+   "findings": [
+    "labels consistent with the policy in all 48",
+    "'Contradiction:' field label (rsv2-00273) restates our label vocabulary (target leakage)",
+    "'Layla Kariuki, representing Honam Finance' (rsv2-00466) turns a claimed affiliation into an asserted one while recruiter identity is unresolved"
+   ],
+   "action": "added status vocabulary (contradict*, verified, unverified, unconfirmed, validated, authenticated, corroborat*, proven) to the filter; added an affiliation-assertion check; 130 -> 125 rows"
+  },
+  {
+   "round": 3,
+   "set": "final 125-row set",
+   "rows_read": 48,
+   "selection": {
+    "high_risk_indicator": [
+     "rsv2-00797-base-ad",
+     "rsv2-00298-base-ad",
+     "rsv2-00514-base-ad",
+     "rsv2-00785-base-ad",
+     "rsv2-00502-base-ad",
+     "rsv2-00884-base-ad",
+     "rsv2-00972-base-ad",
+     "rsv2-00616-base-ad",
+     "rsv2-00361-base-ad",
+     "rsv2-00458-base-ad",
+     "rsv2-00814-base-ad",
+     "rsv2-00384-base-ad"
+    ],
+    "review_required": [
+     "rsv2-01405-base-ad",
+     "rsv2-01794-base-ad",
+     "rsv2-02021-base-ad",
+     "rsv2-01735-base-ad",
+     "rsv2-00663-base-ad",
+     "rsv2-01104-base-ad",
+     "rsv2-01963-base-ad",
+     "rsv2-01514-base-ad",
+     "rsv2-01849-base-ad",
+     "rsv2-01329-base-ad",
+     "rsv2-01200-base-ad",
+     "rsv2-01282-base-ad"
+    ],
+    "no_major_indicators": [
+     "rsv2-02799-base-ad",
+     "rsv2-04720-base-ad",
+     "rsv2-00447-base-ad",
+     "rsv2-04554-base-ad",
+     "rsv2-06257-base-ad",
+     "rsv2-04918-base-ad",
+     "rsv2-06139-base-ad",
+     "rsv2-00662-base-ad",
+     "rsv2-03249-base-ad",
+     "rsv2-02624-base-ad",
+     "rsv2-05347-base-ad",
+     "rsv2-05879-base-ad"
+    ],
+    "unresolved": [
+     "rsv2-00338-base-ad",
+     "rsv2-00485-base-ad",
+     "rsv2-00330-base-ad",
+     "rsv2-00471-base-ad",
+     "rsv2-00563-base-ad",
+     "rsv2-00537-base-ad",
+     "rsv2-00591-base-ad",
+     "rsv2-00429-base-ad",
+     "rsv2-00390-base-ad",
+     "rsv2-00286-base-ad",
+     "rsv2-00284-base-ad",
+     "rsv2-00472-base-ad"
+    ]
+   },
+   "findings": [
+    "47 of 48 already read in round 2 and unchanged; 1 new row (rsv2-00472-base-ad) read: faithful",
+    "all 48: labels follow from the evidence; no added/removed facts; amounts, dates, domains, negations, claims and pending confirmations preserved; neutral field labels (Timeline, Salary, Company Registration, Recruiter Verification) only"
+   ],
+   "residual_observations": [
+    "some rows carry neutral meta sentences such as 'Below is the exact information gathered by the candidate' (harmless)",
+    "'significantly/substantially higher than comparable roles' restates the original 'much higher / well above / roughly double' wording"
+   ]
+  }
+ ],
+ "per_class_reviewed_in_final_set": {
+  "high_risk_indicator": 12,
+  "review_required": 12,
+  "no_major_indicators": 12,
+  "unresolved": 12
+ }
+}

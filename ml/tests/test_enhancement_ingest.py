@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pytest
 
+from recruitshield_ml.scenarios import enhancement
 from recruitshield_ml.scenarios.enhancement import ingest
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -45,7 +46,21 @@ def _accepted(out_dir):
     return [json.loads(x) for x in (out_dir / "adaption_enhanced_candidates.jsonl").read_text(encoding="utf-8").splitlines() if x]
 
 
-def test_shuffled_rows_matched_by_row_ref_and_labels_reattached(tmp_path):
+@pytest.fixture()
+def mechanics_only(monkeypatch):
+    """The fixtures' rewording is deliberately tiny; these tests check matching mechanics, so lift the
+    near-identical threshold that (correctly) refuses to count such rewording as an enhancement."""
+    monkeypatch.setattr(enhancement, "NEAR_IDENTICAL", 1.01)
+
+
+def test_near_identical_rewording_is_not_counted_as_enhancement(tmp_path):
+    singles, _ = _rows()
+    recs = [{"row_ref": r["example_id"], "original_prompt": r["case_material"], "enhanced_prompt": _reword(r["case_material"])} for r in singles]
+    rep, out = _setup(tmp_path, recs)
+    assert rep["accepted_before_full_audit"] == 0 and rep["row_outcomes"] == {"near_identical_kept_original": len(singles)}
+
+
+def test_shuffled_rows_matched_by_row_ref_and_labels_reattached(tmp_path, mechanics_only):
     singles, _ = _rows()
     recs = [{"row_ref": r["example_id"], "original_prompt": r["case_material"], "enhanced_prompt": _reword(r["case_material"]),
              "enhanced_completion": '{"risk_category": "no_major_indicators"}'} for r in singles][::-1]  # reversed order
@@ -60,7 +75,7 @@ def test_shuffled_rows_matched_by_row_ref_and_labels_reattached(tmp_path):
         assert a["provenance"]["adaption_generated"] is True and a["family_id"] == o["family_id"]
 
 
-def test_renamed_columns_and_csv_are_handled(tmp_path):
+def test_renamed_columns_and_csv_are_handled(tmp_path, mechanics_only):
     singles, _ = _rows()
     recs = [{"source_row_ref": r["example_id"], "original_text": r["case_material"], "prompt_enhanced": _reword(r["case_material"])}
             for r in singles]
@@ -88,7 +103,7 @@ def test_ambiguous_conflicting_and_unverifiable_matches_are_rejected(tmp_path):
     assert r["row_ref_not_verified_by_anchors"] == 1 and r["no_identifier"] == 1
 
 
-def test_leakage_pairs_and_changed_facts_are_rejected(tmp_path):
+def test_leakage_pairs_and_changed_facts_are_rejected(tmp_path, mechanics_only):
     singles, pair_row = _rows()
     a, b, c = singles[:3]
     first_decisive = next(iter(json.loads(c["response"])["supporting_spans"]), None)
@@ -100,8 +115,9 @@ def test_leakage_pairs_and_changed_facts_are_rejected(tmp_path):
     if first_decisive:
         recs.append({"row_ref": c["example_id"], "enhanced_prompt": _reword(c["case_material"].replace(first_decisive, ""))})  # fact removed
     rep, _ = _setup(tmp_path, recs)
-    r = rep["rejections"]
+    r, fr = rep["rejections"], rep["field_reasons"]["enhanced_prompt"]
     assert rep["accepted_before_full_audit"] == 0
-    assert r["metadata_or_label_injected_into_text"] == 2 and r["counterfactual_pair_row_not_eligible"] == 1
+    assert fr.get("metadata_or_label_injected_into_text", 0) + fr.get("conclusion_or_evaluative_language:risk_category", 0) == 2
+    assert r["counterfactual_pair_row_not_eligible"] == 1
     if first_decisive:
-        assert any(k.startswith("decisive_fact_lost") for k in r)
+        assert any(k.startswith(("decisive_fact_lost", "numbers_changed")) for k in fr)
