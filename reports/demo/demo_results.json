@@ -1,0 +1,147 @@
+{
+ "environment": {
+  "mock_mode": null,
+  "checkpoint": false
+ },
+ "results": [
+  {
+   "case": "01_genuine_company_impersonating_recruiter",
+   "status": "completed",
+   "risk": "review_required",
+   "expected": "review_required",
+   "matches_expectation": true,
+   "decided_by": "rules",
+   "identity": {
+    "company_existence": "weakly_supported (1 obs -> 1 origins)",
+    "vacancy_existence": "weakly_supported (1 obs -> 1 origins)",
+    "recruiter_identity": "contradicted (2 obs -> 2 origins)",
+    "recruiter_authorization": "insufficient_evidence (0 obs -> 0 origins)"
+   },
+   "contradictions": [
+    "lookalike_domain"
+   ],
+   "signals": [],
+   "salary": null,
+   "model_channels": {
+    "rules": "available",
+    "baseline_ml": "available",
+    "adaption_trained": "not available"
+   }
+  },
+  {
+   "case": "02_copied_listings_false_corroboration",
+   "status": "completed",
+   "risk": "insufficient_evidence",
+   "expected": "insufficient_evidence",
+   "matches_expectation": true,
+   "decided_by": "rules",
+   "identity": {
+    "company_existence": "insufficient_evidence (0 obs -> 0 origins)",
+    "vacancy_existence": "insufficient_evidence (3 obs -> 1 origins)",
+    "recruiter_identity": "insufficient_evidence (0 obs -> 0 origins)",
+    "recruiter_authorization": "insufficient_evidence (0 obs -> 0 origins)"
+   },
+   "contradictions": [],
+   "signals": [],
+   "salary": null,
+   "model_channels": {
+    "rules": "available",
+    "baseline_ml": "available",
+    "adaption_trained": "not available"
+   }
+  },
+  {
+   "case": "03_financial_request",
+   "status": "completed",
+   "risk": "high_risk_indicators",
+   "expected": "high_risk_indicators",
+   "matches_expectation": true,
+   "decided_by": "rules",
+   "identity": {
+    "company_existence": "insufficient_evidence (0 obs -> 0 origins)",
+    "vacancy_existence": "insufficient_evidence (0 obs -> 0 origins)",
+    "recruiter_identity": "insufficient_evidence (0 obs -> 0 origins)",
+    "recruiter_authorization": "weakly_contradicted (1 obs -> 1 origins)"
+   },
+   "contradictions": [],
+   "signals": [
+    "advance_fee_request",
+    "urgency_pressure"
+   ],
+   "salary": null,
+   "model_channels": {
+    "rules": "available",
+    "baseline_ml": "available",
+    "adaption_trained": "not available"
+   }
+  },
+  {
+   "case": "04_legitimate_unusual_process",
+   "status": "completed",
+   "risk": "no_major_indicators_observed",
+   "expected": "no_major_indicators_observed",
+   "matches_expectation": true,
+   "decided_by": "rules",
+   "identity": {
+    "company_existence": "weakly_supported (1 obs -> 1 origins)",
+    "vacancy_existence": "weakly_supported (1 obs -> 1 origins)",
+    "recruiter_identity": "weakly_supported (2 obs -> 2 origins)",
+    "recruiter_authorization": "weakly_supported (1 obs -> 1 origins)"
+   },
+   "contradictions": [],
+   "signals": [
+    "off_platform_channel"
+   ],
+   "salary": "above_range",
+   "model_channels": {
+    "rules": "available",
+    "baseline_ml": "available",
+    "adaption_trained": "not available"
+   }
+  },
+  {
+   "case": "05_insufficient_evidence",
+   "status": "completed",
+   "risk": "insufficient_evidence",
+   "expected": "insufficient_evidence",
+   "matches_expectation": true,
+   "decided_by": "rules",
+   "identity": {
+    "company_existence": "insufficient_evidence (0 obs -> 0 origins)",
+    "vacancy_existence": "insufficient_evidence (0 obs -> 0 origins)",
+    "recruiter_identity": "insufficient_evidence (0 obs -> 0 origins)",
+    "recruiter_authorization": "insufficient_evidence (0 obs -> 0 origins)"
+   },
+   "contradictions": [],
+   "signals": [],
+   "salary": null,
+   "model_channels": {
+    "rules": "available",
+    "baseline_ml": "available",
+    "adaption_trained": "not available"
+   }
+  },
+  {
+   "case": "06_model_contribution_pending",
+   "status": "completed",
+   "risk": "insufficient_evidence",
+   "expected": "pending_trained_model",
+   "matches_expectation": null,
+   "decided_by": "rules",
+   "identity": {
+    "company_existence": "insufficient_evidence (0 obs -> 0 origins)",
+    "vacancy_existence": "insufficient_evidence (0 obs -> 0 origins)",
+    "recruiter_identity": "insufficient_evidence (0 obs -> 0 origins)",
+    "recruiter_authorization": "insufficient_evidence (0 obs -> 0 origins)"
+   },
+   "contradictions": [],
+   "signals": [],
+   "salary": null,
+   "model_channels": {
+    "rules": "available",
+    "baseline_ml": "available",
+    "adaption_trained": "not available"
+   }
+  }
+ ]
+}

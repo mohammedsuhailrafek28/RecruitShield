@@ -6,3 +6,4 @@ transformers>=4.50          # Gemma 3 support starts at 4.50 (model card)
 peft>=0.12
 accelerate>=0.33
 bitsandbytes>=0.49        # 4-bit NF4; release notes list RTX 50 Blackwell build support; 0.49.1 reported working on sm_120
+huggingface_hub>=0.30     # metadata-only identity check (scripts/model_identity_check.py)

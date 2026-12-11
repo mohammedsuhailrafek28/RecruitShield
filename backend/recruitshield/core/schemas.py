@@ -160,7 +160,7 @@ class SalaryAssessment(BaseModel):
 
 
 class ModelOutput(BaseModel):
-    inference_mode: str  # rules | baseline_ml | adaption_trained | adaption_mock_offline
+    inference_mode: str  # rules | baseline_ml | adaption_trained | base_unadapted | adaption_mock_offline
     available: bool
     label: str | None = None
     score: float | None = None
@@ -182,8 +182,9 @@ class RiskAssessment(BaseModel):
 class ModelAdvice(BaseModel):
     """Structured output of the Adaption-trained model (or the labelled offline mock)."""
 
-    source: str  # adaption_trained | adaption_mock_offline
+    source: str  # adaption_trained | base_unadapted | adaption_mock_offline
     parse_ok: bool
+    contract_errors: list[str] = Field(default_factory=list)  # deviations from adaption/contract.py OUTPUT schema
     risk_label: str | None = None  # high_risk_indicator | review_required | unresolved
     dims: dict[str, str] = Field(default_factory=dict)
     spans: list[str] = Field(default_factory=list)

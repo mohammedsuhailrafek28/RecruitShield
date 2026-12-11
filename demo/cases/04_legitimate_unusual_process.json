@@ -1,0 +1,72 @@
+{
+ "id": "04_legitimate_unusual_process",
+ "fictional": true,
+ "note": "FICTIONAL demonstration case. All companies, people and domains are invented (.example domains never resolve). User-reported evidence is presented as reported by the user, not as live verification.",
+ "purpose": "High pay, fast timeline and a messaging-app contact, but every key point is independently supported and no payment is asked.",
+ "request": {
+  "company_name": "Orrin Labs",
+  "company_domain": "orrin-labs.example",
+  "vacancy_title": "Machine Learning Engineer",
+  "vacancy_location": "Bengaluru",
+  "job_text": "Orrin Labs is hiring a Machine Learning Engineer in Bengaluru to ship ranking models. Interviews this week; offers within days.",
+  "recruiter_message": "Hi! Saw your GitHub, would love to chat today on WhatsApp if easier. We move fast: two interviews this week. Our background check is run by our screening partner at our cost.",
+  "recruiter": {
+   "name": "Ines Costa",
+   "email": "ines.costa@orrin-labs.example"
+  },
+  "salary": {
+   "text": "60-75 LPA",
+   "location": "Bengaluru",
+   "role": "Machine Learning Engineer",
+   "experience_years": 3
+  },
+  "salary_references": [
+   {
+    "low": 2000000,
+    "high": 3500000,
+    "currency": "INR",
+    "period": "year",
+    "location": "Bengaluru",
+    "role": "Machine Learning Engineer",
+    "experience_min": 2,
+    "experience_max": 5,
+    "source_url": "https://salary-survey.example/ml-engineer-bengaluru"
+   }
+  ],
+  "user_evidence": [
+   {
+    "dimension": "company_existence",
+    "stance": "supports",
+    "source_type": "official_website",
+    "source_url": "https://orrin-labs.example/company",
+    "supporting_text": "Orrin Labs builds search and ranking systems; registered in Bengaluru."
+   },
+   {
+    "dimension": "vacancy_existence",
+    "stance": "supports",
+    "source_type": "official_careers_page",
+    "source_url": "https://orrin-labs.example/careers/ml-engineer",
+    "supporting_text": "Machine Learning Engineer, Bengaluru. Ranking and retrieval."
+   },
+   {
+    "dimension": "recruiter_identity",
+    "stance": "supports",
+    "source_type": "company_confirmation",
+    "source_url": "https://orrin-labs.example/contact",
+    "supporting_text": "Reply from people@orrin-labs.example: Ines Costa is on our recruiting team."
+   },
+   {
+    "dimension": "recruiter_authorization",
+    "stance": "supports",
+    "source_type": "company_confirmation",
+    "source_url": "https://orrin-labs.example/contact",
+    "supporting_text": "Reply from people@orrin-labs.example: Ines is running the Machine Learning Engineer search."
+   }
+  ],
+  "live_providers": false
+ },
+ "expected": {
+  "risk_category": "no_major_indicators_observed",
+  "why": "all four dimensions supported; high salary and speed are context only"
+ }
+}

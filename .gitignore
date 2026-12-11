@@ -33,3 +33,7 @@ data/scenarios/v2/*
 !data/scenarios/v2/dataset_v2_train.jsonl
 !data/scenarios/v2/generation_meta.json
 !data/scenarios/v2/adaption_enhance_upload.meta.json
+# Phase 3A runtime state (evidence reports in reports/gpu and reports/frontend_gate ARE committed)
+reports/windows/servers.json
+reports/windows/*.log
+reports/windows/*.err

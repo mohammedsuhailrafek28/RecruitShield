@@ -89,7 +89,8 @@ def parse_model_output(text: str, source: str) -> ModelAdvice:
             if isinstance(t, str):
                 spans.append(t)
     conf = _find(obj, ("confidence", "probability"))
-    return ModelAdvice(source=source, parse_ok=True, risk_label=RISK_ALIASES.get(str(risk).lower()) if risk is not None else None,
+    return ModelAdvice(source=source, parse_ok=True, contract_errors=contract.validate_output(obj),
+                       risk_label=RISK_ALIASES.get(str(risk).lower()) if risk is not None else None,
                        dims=dims, spans=spans, confidence=float(conf) if isinstance(conf, (int, float)) else None, raw=text[:2000])
 
 

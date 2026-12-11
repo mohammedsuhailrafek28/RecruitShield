@@ -1,0 +1,20 @@
+{
+ "id": "06_model_contribution_pending",
+ "fictional": true,
+ "note": "FICTIONAL demonstration case. All companies, people and domains are invented (.example domains never resolve). User-reported evidence is presented as reported by the user, not as live verification.",
+ "purpose": "Wording the rule lexicon may not flag. Shows where a trained model could add a grounded concern. TRAINED-MODEL RESULT PENDING: until an Adaption-trained adapter is loaded, the model channel reports 'not available' and the rules decide.",
+ "request": {
+  "company_name": "Calder Outfitters",
+  "vacancy_title": "Retail Associate",
+  "recruiter_message": "Welcome aboard! Before your first shift, pick up the starter kit from our partner store. The amount is adjusted in your first salary, so just keep the receipt and send a photo to me.",
+  "recruiter": {
+   "name": "Tom Weber",
+   "email": "calder.staffing@freemail.example"
+  },
+  "live_providers": false
+ },
+ "expected": {
+  "risk_category": "pending_trained_model",
+  "why": "the rules outcome is recorded below; a trained model may only raise the category with a grounded span, capped at review under full corroboration"
+ }
+}

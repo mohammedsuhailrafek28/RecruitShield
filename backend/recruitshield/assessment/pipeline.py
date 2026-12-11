@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import os
 import time
 import uuid
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 
 import httpx
 
@@ -112,7 +114,10 @@ def run_investigation(
         if advisor is not None:
             step("model", "running", advisor.source)
             try:
-                advice = advisor.advise(req, _evidence_summary(inv))
+                advice = _advise_with_timeout(advisor, req, _evidence_summary(inv))
+            except TimeoutError:
+                inv.models.append(ModelOutput(inference_mode=advisor.source, available=False,
+                                              detail=f"Model call timed out after {MODEL_TIMEOUT_S:g}s; the rules-based assessment stands."))
             except Exception as exc:  # noqa: BLE001 - model failure must not break the investigation
                 inv.models.append(ModelOutput(inference_mode=advisor.source, available=False, detail=f"Model call failed: {type(exc).__name__}: {exc}"))
             else:
@@ -174,12 +179,32 @@ def _default_advisor() -> Advisor | None:
     return configured_advisor()
 
 
+MODEL_TIMEOUT_S = float(os.environ.get("RECRUITSHIELD_MODEL_TIMEOUT_S", "120"))
+_MODEL_POOL = ThreadPoolExecutor(max_workers=1, thread_name_prefix="rs-model")  # one generation at a time
+
+
+def _advise_with_timeout(advisor: Advisor, req: InvestigationRequest, summary: str) -> ModelAdvice:
+    """A hung or very slow generation must not block the investigation. The worker thread cannot be killed, so a timed-out
+    generation finishes in the background; the single-worker pool keeps later calls from piling onto the GPU."""
+    return _MODEL_POOL.submit(advisor.advise, req, summary).result(timeout=MODEL_TIMEOUT_S)
+
+
+_CHANNEL_DETAIL = {
+    "adaption_trained": "LoRA adapter loaded from RECRUITSHIELD_ADAPTION_CHECKPOINT (must be an Adaption AutoScientist export; "
+                        "verify with scripts/verify_checkpoint.py). Advice is applied under evidence constraints (see risk.model_influence).",
+    "base_unadapted": "Unadapted base model (NOT Adaption-trained), served under the identical contract for comparison only.",
+}
+
+
 def _advice_output(advice: ModelAdvice) -> ModelOutput:
     if advice.source == adaption_mock.MOCK_MODE:
         return adaption_mock.as_output(advice)
-    return ModelOutput(inference_mode="adaption_trained", available=advice.parse_ok, label=advice.risk_label, score=advice.confidence,
-                       detail="Adaption-trained LoRA model; its advice is applied under evidence constraints (see risk.model_influence).",
-                       warnings=[] if advice.parse_ok else ["Model output could not be parsed."])
+    warnings = [] if advice.parse_ok else ["Model output could not be parsed."]
+    if advice.parse_ok and advice.contract_errors:
+        warnings.append("Output deviates from the inference contract: " + "; ".join(advice.contract_errors[:3]))
+    # the channel is named by the advisor that produced it, never assumed to be the trained model
+    return ModelOutput(inference_mode=advice.source, available=advice.parse_ok, label=advice.risk_label, score=advice.confidence,
+                       detail=_CHANNEL_DETAIL.get(advice.source, f"Model channel '{advice.source}'."), warnings=warnings)
 
 
 def _evidence_summary(inv: Investigation) -> str:

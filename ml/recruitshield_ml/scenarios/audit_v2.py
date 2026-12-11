@@ -175,7 +175,7 @@ def correlated_tokens(rows: list[dict[str, Any]], min_count: int = 40, purity: f
     return sorted(out, key=lambda d: -d["rows"])
 
 
-def run(rows: list[dict[str, Any]]) -> dict[str, Any]:
+def run(rows: list[dict[str, Any]], prefix: str = "dataset_v2", report: str = "audit_v2") -> dict[str, Any]:
     OUT_DATA.mkdir(parents=True, exist_ok=True)
     OUT_REP.mkdir(parents=True, exist_ok=True)
     reasons: dict[str, list[str]] = {r["example_id"]: [] for r in rows}
@@ -362,21 +362,21 @@ def run(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "G06_valid_counterfactual_pairs": {"value": len(valid_pairs), "pass": len(valid_pairs) >= 200},
         "G07_no_benchmark_overlap": {"pass": not any(z.startswith("benchmark") for r in kept for z in reasons[r["example_id"]])},
     }
-    with open(OUT_DATA / "audit_rows.jsonl", "w", encoding="utf-8") as f:
+    with open(OUT_DATA / f"{prefix}_audit_rows.jsonl" if prefix != "dataset_v2" else OUT_DATA / "audit_rows.jsonl", "w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps({"example_id": r["example_id"], "reasons": reasons[r["example_id"]]}) + "\n")
-    with open(OUT_DATA / "dataset_v2_full.jsonl", "w", encoding="utf-8") as f:
+    with open(OUT_DATA / f"{prefix}_full.jsonl", "w", encoding="utf-8") as f:
         for r in kept:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
-    with open(OUT_DATA / "dataset_v2_train.jsonl", "w", encoding="utf-8") as f:  # the file to upload: model input and target only
+    with open(OUT_DATA / f"{prefix}_train.jsonl", "w", encoding="utf-8") as f:  # the file to upload: model input and target only
         for r in kept:
             f.write(json.dumps({"instruction": r["instruction"], "response": r["response"]}, ensure_ascii=False) + "\n")
     summary = {"phase2c_audit_on_v2": {k: rep["canonical"][k] for k in ("examples", "rows_with_no_example")},
                "rejection_reasons": dict(reason_counts.most_common()), "distribution": dist, "counterfactuals": cf_summary, "gates": gates,
                "outputs_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in
-                                  (OUT_DATA / "dataset_v2_train.jsonl", OUT_DATA / "dataset_v2_full.jsonl")}}
-    (OUT_REP / "audit_v2.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
-    (OUT_REP / "counterfactual_integrity.json").write_text(json.dumps({"summary": cf_summary, "pairs": cf_report}, indent=1), encoding="utf-8")
+                                  (OUT_DATA / f"{prefix}_train.jsonl", OUT_DATA / f"{prefix}_full.jsonl")}}
+    (OUT_REP / f"{report}.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
+    (OUT_REP / ("counterfactual_integrity.json" if report == "audit_v2" else f"{report}_counterfactual_integrity.json")).write_text(json.dumps({"summary": cf_summary, "pairs": cf_report}, indent=1), encoding="utf-8")
     return summary
 
 

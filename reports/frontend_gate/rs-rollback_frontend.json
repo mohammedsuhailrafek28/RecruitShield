@@ -1,0 +1,32 @@
+{
+ "frontend": "/tmp/rs-rollback/frontend",
+ "pass": true,
+ "gates": {
+  "F2_lint": {
+   "pass": true,
+   "log": ""
+  },
+  "F3_typecheck": {
+   "pass": true,
+   "log": ""
+  },
+  "F4_build": {
+   "pass": true,
+   "log": ""
+  },
+  "F5_serves_root": {
+   "pass": true
+  },
+  "F6_api_proxy": {
+   "pass": true
+  },
+  "F7_contract_through_frontend": {
+   "pass": true,
+   "log": "health: {'status': 'ok', 'version': '0.1.0'}\n01_genuine_company_impersonating_recruiter.json: review_required (expected review_required)\n02_copied_listings_false_corroboration.json: insufficient_evidence (expected insufficient_evidence)\n03_financial_request.json: high_risk_indicators (expected high_risk_indicators)\n04_legitimate_unusual_process.json: no_major_indicators_observed (expected no_major_indicators_observed)\n05_insufficient_evidence.json: insufficient_evidence (expected insufficient_evidence)\n06_model_contribution_pending.json: insufficient_evidence (expected pending_trained_model)\nCONTRACT CHECK: PASS\n"
+  },
+  "F8_renders_required_fields": {
+   "pass": true,
+   "missing": []
+  }
+ }
+}

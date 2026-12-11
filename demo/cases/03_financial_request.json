@@ -1,0 +1,20 @@
+{
+ "id": "03_financial_request",
+ "fictional": true,
+ "note": "FICTIONAL demonstration case. All companies, people and domains are invented (.example domains never resolve). User-reported evidence is presented as reported by the user, not as live verification.",
+ "purpose": "A candidate-directed payment request before an interview.",
+ "request": {
+  "company_name": "Brightwell Data Services",
+  "vacancy_title": "Data Entry Associate",
+  "recruiter_message": "Congratulations, you are shortlisted for the Data Entry Associate role at Brightwell Data Services. To confirm your interview slot, pay a refundable registration fee of Rs 1,500 by UPI to the number below within 24 hours.",
+  "recruiter": {
+   "name": "Priya Nair",
+   "email": "brightwell.hiring@freemail.example"
+  },
+  "live_providers": false
+ },
+ "expected": {
+  "risk_category": "high_risk_indicators",
+  "why": "candidate-directed fee before interview, quoted from the message"
+ }
+}

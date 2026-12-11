@@ -87,7 +87,14 @@ SLOT_DETECT = {slot: "|".join([f"(?:{pat})"] + [f"(?:{v})" for k, v in SEMANTIC.
 SLOT_ANCHOR = {"company": ("company",), "vacancy": ("role",), "recruiter_identity": ("recruiter", "lookalike_domain"),
                "authorization": ("agency", "recruiter"), "company_policy": ("company", "domain"), "financial": (), "credential": ()}
 
-ANCHORS = ("company", "recruiter", "domain", "lookalike_domain", "agency", "amount", "role")
+ANCHORS = ("company", "recruiter", "domain", "lookalike_domain", "agency", "amount", "role", "salary_text")
+# non-decisive observable facts must also survive (they carry the irrelevant-feature balance the dataset was built for)
+NON_DECISIVE = {
+    "communication:messaging_app_switch": r"messaging",
+    "communication:urgency": r"within a few hours|end of the day|by tonight|urgent|pressed|hurry|quickly",
+    "sources:copies_one_origin": r"identical|same (?:advert|ad|listing|reference)|copies|copied|word for word",
+    "salary:high": r"above|higher|double|twice|well over",
+}
 SENT = re.compile(r"(?<=[.!?\"])\s+|\n+")
 
 
@@ -149,6 +156,14 @@ def check_enhanced(orig: dict[str, Any], new_text: str) -> tuple[list[str], dict
         if not assign(slot, set()):
             problems.append(f"decisive_fact_lost:{slot}")
     quotes = {slot: sents[i] for i, slot in match.items()}
+    old = _sentences(orig["case_material"])
+    for key, cue in NON_DECISIVE.items():
+        slot, val = key.split(":")
+        present = (obs.get(slot) if slot in obs else orig["context"].get(slot)) == val
+        rx = re.compile(cue, re.I)
+        # count against the original: the cue word may also occur elsewhere (e.g. "messaging" in the channel intro)
+        if present and sum(bool(rx.search(x)) for x in sents) < sum(bool(rx.search(x)) for x in old):
+            problems.append(f"fact_removed:{key}")
     # no new decisive facts: the rephrased text may not contain MORE sentences about a slot (or more requests) than the
     # original did. Counting against the original avoids flagging facts that were already there (e.g. a careers page in a
     # policy statement); splitting a sentence in two can only make this stricter.
@@ -186,32 +201,148 @@ def rebuild_row(orig: dict[str, Any], new_text: str, quotes: dict[str, str]) -> 
     return row
 
 
-def ingest(download: Path, full_path: Path = OUT_DATA / "dataset_v2_full.jsonl") -> dict[str, Any]:
-    orig = {r["case_material"]: r for r in (json.loads(x) for x in full_path.read_text(encoding="utf-8").splitlines() if x.strip())}
-    out_rows: list[dict[str, Any]] = []
+# ---- robust ingestion of the Adaption download (Phase 3A) ------------------------------------------------------
+ENHANCED_COLS = ("enhanced_prompt", "prompt_enhanced", "adapted_prompt", "rephrased_prompt", "enhanced_case_text", "new_prompt")
+ORIGINAL_COLS = ("original_prompt", "original_case_text", "source_prompt", "original_text", "input_prompt")
+ID_COLS = ("row_ref", "original_row_ref", "metadata.row_ref", "source_row_ref", "id_row_ref")
+IGNORED_COLS = ("enhanced_completion", "completion", "original_completion", "response", "label", "labels")  # never read
+ID_LEAK = re.compile(r"\brsv2-\d{5}|\brow_ref\b|\bcase_text\b|\bfamily_id\b|\bexample_id\b|\b(?:risk_category|company_existence|"
+                     r"vacancy_existence|recruiter_identity|recruiter_authorization)\b|[{}]", re.I)
+
+
+def load_download(path: Path) -> tuple[list[dict[str, Any]], str]:
+    """Read JSONL, JSON (list or {data: [...]}), CSV or Parquet into flat dicts. Nested dicts are flattened with dots."""
+    suf = path.suffix.lower()
+    if suf in (".jsonl", ".ndjson"):
+        rows = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
+    elif suf == ".json":
+        obj = json.loads(path.read_text(encoding="utf-8"))
+        rows = obj if isinstance(obj, list) else next((v for v in obj.values() if isinstance(v, list)), [])
+    elif suf in (".csv", ".parquet"):
+        import pandas as pd
+
+        try:
+            df = pd.read_csv(path, dtype=str, keep_default_na=False) if suf == ".csv" else pd.read_parquet(path)
+        except ImportError as exc:
+            raise SystemExit(f"Reading {suf} needs an extra package ({exc}). Re-download as JSONL, or pip install pyarrow.") from exc
+        rows = df.to_dict(orient="records")
+    else:
+        raise SystemExit(f"Unsupported download format {suf!r}; use JSONL, JSON, CSV or Parquet.")
+
+    def flat(d: dict[str, Any], pre: str = "") -> dict[str, Any]:
+        out: dict[str, Any] = {}
+        for k, v in d.items():
+            if isinstance(v, dict):
+                out.update(flat(v, f"{pre}{k}."))
+            else:
+                out[f"{pre}{k}"] = v
+        return out
+
+    return [flat(r) for r in rows if isinstance(r, dict)], suf
+
+
+def _pick_col(cols: set[str], candidates: tuple[str, ...]) -> str | None:
+    for c in candidates:
+        if c in cols:
+            return c
+    return None
+
+
+def detect_columns(rows: list[dict[str, Any]]) -> dict[str, str | None]:
+    cols = set().union(*(r.keys() for r in rows)) if rows else set()
+    enhanced = _pick_col(cols, ENHANCED_COLS)
+    original = _pick_col(cols, ORIGINAL_COLS)
+    if enhanced is None and original is not None and "case_text" in cols:
+        enhanced = "case_text"  # rewritten in place, original kept in original_*
+    if enhanced is None and original is not None and "prompt" in cols:
+        enhanced = "prompt"
+    return {"enhanced": enhanced, "original": original, "row_ref": _pick_col(cols, ID_COLS),
+            "ignored_present": ",".join(sorted(c for c in cols if c in IGNORED_COLS)) or None}
+
+
+def match_rows(dl: list[dict[str, Any]], cols: dict[str, str | None], originals: dict[str, dict[str, Any]],
+               report: Counter[str]) -> list[tuple[dict[str, Any], str]]:
+    """Return (original_row, enhanced_text) pairs. Ordering is never used. A match needs row_ref AND agreement with the
+    original text (when exported) or with every entity anchor; without row_ref it needs an exact original-text match.
+    Anything ambiguous (duplicate refs, one original claimed twice, ref and text disagreeing) is rejected."""
+    by_text = {r["case_material"]: rid for rid, r in originals.items()}
+    claims: dict[str, list[str]] = {}
+    for d in dl:
+        new = d.get(cols["enhanced"] or "")
+        if not isinstance(new, str) or not new.strip():
+            report["no_enhanced_text"] += 1
+            continue
+        ref = str(d.get(cols["row_ref"] or "") or "").strip() or None
+        otext = d.get(cols["original"] or "")
+        otext = otext if isinstance(otext, str) and otext.strip() else None
+        rid = None
+        if ref is not None:
+            if ref not in originals:
+                report["unknown_row_ref"] += 1
+                continue
+            if otext is not None and otext != originals[ref]["case_material"]:
+                report["row_ref_and_original_text_disagree"] += 1
+                continue
+            if otext is None:  # verify the ref independently through the entity anchors of the original
+                e = originals[ref]["entities"]
+                if not all(e[k] in new for k in ("company", "recruiter") if e.get(k) and e[k] in originals[ref]["case_material"]):
+                    report["row_ref_not_verified_by_anchors"] += 1
+                    continue
+            rid = ref
+        elif otext is not None:
+            rid = by_text.get(otext)
+            if rid is None:
+                report["original_text_not_found"] += 1
+                continue
+        else:
+            report["no_identifier"] += 1
+            continue
+        claims.setdefault(rid, []).append(new)
+    out = []
+    for rid, texts in claims.items():
+        if len(set(texts)) > 1:
+            report["ambiguous_multiple_enhancements_for_one_original"] += len(texts)
+            continue
+        out.append((originals[rid], texts[0]))
+    return out
+
+
+def ingest(download: Path, full_path: Path = OUT_DATA / "dataset_v2_full.jsonl", out_dir: Path = OUT_DATA,
+           report_dir: Path = OUT_REP) -> dict[str, Any]:
+    """Validate every enhanced row; write the accepted ones. Original rows are never modified here."""
+    originals = {r["example_id"]: r for r in (json.loads(x) for x in full_path.read_text(encoding="utf-8").splitlines() if x.strip())}
+    cf_targets = {r.get("cf_of") for r in originals.values() if r.get("cf_of")}
+    paired_families = {r["family_id"] for r in originals.values() if r["variant"] == "cf" or r.get("cf_of") or r["example_id"] in cf_targets}
+    dl, fmt = load_download(download)
+    cols = detect_columns(dl)
     report: Counter[str] = Counter()
-    for line in download.read_text(encoding="utf-8").splitlines():
-        if not line.strip():
+    if cols["enhanced"] is None:
+        raise SystemExit(f"No enhanced-text column found. Columns: {sorted(set().union(*(r.keys() for r in dl)))[:30]}")
+    out_rows: list[dict[str, Any]] = []
+    for orig, new in match_rows(dl, cols, originals, report):
+        if orig["family_id"] in paired_families:
+            report["counterfactual_pair_row_not_eligible"] += 1  # pairs keep their controlled wording
             continue
-        d = json.loads(line)
-        src = d.get("original_prompt") or d.get("case_text")
-        new = d.get("enhanced_prompt")
-        if src not in orig or not isinstance(new, str):
-            report["unjoinable_row"] += 1
+        if ID_LEAK.search(new):
+            report["metadata_or_label_injected_into_text"] += 1
             continue
-        problems, quotes = check_enhanced(orig[src], new)
+        if new == orig["case_material"]:
+            report["unchanged_text_kept_as_original"] += 1
+            continue
+        problems, quotes = check_enhanced(orig, new)
         if problems:
             report.update(p.split(":")[0] + ":" + p.split(":")[1] for p in problems)
             continue
-        out_rows.append(rebuild_row(orig[src], new, quotes))
-    dest = OUT_DATA / "adaption_enhanced_candidates.jsonl"
+        out_rows.append(rebuild_row(orig, new, quotes))
+    dest = out_dir / "adaption_enhanced_candidates.jsonl"
     with open(dest, "w", encoding="utf-8") as f:
         for r in out_rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
-    summary = {"accepted_before_phase2c_audit": len(out_rows), "rejections": dict(report),
-               "next": "python -m recruitshield_ml.scenarios.audit_v2 --in data/scenarios/v2/adaption_enhanced_candidates.jsonl "
-                       "(then replace the matching originals; counterfactual pairs are untouched)"}
-    (OUT_REP / "enhancement_ingest.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    summary = {"download": str(download), "download_sha256": hashlib.sha256(download.read_bytes()).hexdigest(), "format": fmt,
+               "download_rows": len(dl), "columns_used": cols, "accepted_before_full_audit": len(out_rows),
+               "rejections": dict(report.most_common())}
+    report_dir.mkdir(parents=True, exist_ok=True)
+    (report_dir / "enhancement_ingest.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     return summary
 
 

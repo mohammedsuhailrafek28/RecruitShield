@@ -1,0 +1,32 @@
+{
+ "_purpose": "Fields any RecruitShield frontend must be able to render (Phase 3A acceptance gate). Paths are dotted; [] fans out over lists. Checked by scripts/api_contract.py check and backend/tests/test_api_contract.py.",
+ "always": [
+  "investigation_id", "status", "progress",
+  "risk.category", "risk.decided_by", "risk.rationale", "risk.uncertainty", "risk.abstained", "risk.rules_category", "risk.model_influence", "risk.evidence_coverage",
+  "identity[].dimension", "identity[].status", "identity[].raw_observations", "identity[].independent_supporting_origins",
+  "identity[].independent_contradicting_origins", "identity[].origin_groups", "identity[].rationale",
+  "evidence[].evidence_id", "evidence[].source_type", "evidence[].stance", "evidence[].supporting_text", "evidence[].depends_on",
+  "contradictions", "signals", "salary", "models[].inference_mode", "models[].available", "models[].detail", "models[].warnings",
+  "recommended_steps", "limitations", "explanations"
+ ],
+ "checklist_mapping": {
+  "Recruitment investigation input": "POST /api/investigations (InvestigationRequest)",
+  "Risk assessment": "risk.category, risk.rationale, risk.decided_by",
+  "Four-dimensional identity verification": "identity[] (company_existence, vacancy_existence, recruiter_identity, recruiter_authorization)",
+  "Supporting evidence": "evidence[]",
+  "Contradictions": "contradictions[]",
+  "Source dependencies": "identity[].raw_observations vs independent origins, identity[].origin_groups, evidence[].depends_on",
+  "Salary assessment": "salary (null when no salary was supplied)",
+  "Uncertainty and missing-evidence states": "risk.uncertainty, risk.abstained, identity[].status == insufficient_evidence",
+  "Model inference status": "models[] and GET /api/models/status",
+  "Fictional demonstration cases": "demo/cases/*.json (request bodies)"
+ },
+ "models_status": ["rules.available", "baseline_ml.available", "adaption.mode", "adaption.trained_model.available"],
+ "risk_categories": ["high_risk_indicators", "review_required", "insufficient_evidence", "no_major_indicators_observed"],
+ "inference_modes": ["rules", "baseline_ml", "adaption_trained", "base_unadapted", "adaption_mock_offline"],
+ "honesty_rules": [
+  "adaption_mock_offline must be shown as a mock, never as a trained model",
+  "base_unadapted must never be shown as Adaption-trained",
+  "when models[adaption_trained].available is false, the UI must say the trained model is not available"
+ ]
+}

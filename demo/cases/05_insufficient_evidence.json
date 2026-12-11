@@ -1,0 +1,14 @@
+{
+ "id": "05_insufficient_evidence",
+ "fictional": true,
+ "note": "FICTIONAL demonstration case. All companies, people and domains are invented (.example domains never resolve). User-reported evidence is presented as reported by the user, not as live verification.",
+ "purpose": "A single vague message and nothing to check it against: the system must abstain.",
+ "request": {
+  "recruiter_message": "Hello, we have an opening that suits your profile. Are you available for a quick chat this week?",
+  "live_providers": false
+ },
+ "expected": {
+  "risk_category": "insufficient_evidence",
+  "why": "no claims can be checked; missing evidence is not treated as fraud"
+ }
+}

@@ -124,7 +124,8 @@ def test_enhancement_accepts_faithful_rephrase():
            "Velquor Foods Ltd is registered in the national register and has been active since 2003. "
            "The Data Analyst vacancy appears on the careers page at velquor.example. "
            "Ana Mensah is listed in the staff directory at velquor.example. "
-           "Ana Mensah told the candidate to pay £180 for compulsory training before starting.")
+           "Ana Mensah told the candidate to pay £180 for compulsory training before starting. "
+           "The salary on offer is £32,000 a year.")
     problems, quotes = check_enhanced(row, new)
     assert problems == [], problems
     assert set(quotes) >= {"company", "vacancy", "recruiter_identity", "financial"}

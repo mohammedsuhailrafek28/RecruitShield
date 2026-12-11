@@ -1,0 +1,40 @@
+{
+ "id": "02_copied_listings_false_corroboration",
+ "fictional": true,
+ "note": "FICTIONAL demonstration case. All companies, people and domains are invented (.example domains never resolve). User-reported evidence is presented as reported by the user, not as live verification.",
+ "purpose": "Three job-board copies of one advert look like three confirmations but share one origin.",
+ "request": {
+  "company_name": "Tamsin Ridge Logistics",
+  "vacancy_title": "Warehouse Supervisor",
+  "vacancy_location": "Leeds",
+  "job_text": "Tamsin Ridge Logistics is hiring a Warehouse Supervisor in Leeds. Lead a team of twelve on rotating shifts. Reference TRL-2291.",
+  "user_evidence": [
+   {
+    "dimension": "vacancy_existence",
+    "stance": "supports",
+    "source_type": "job_board",
+    "source_url": "https://jobs-alpha.example/listing/5512",
+    "supporting_text": "Tamsin Ridge Logistics is hiring a Warehouse Supervisor in Leeds. Lead a team of twelve on rotating shifts. Reference TRL-2291."
+   },
+   {
+    "dimension": "vacancy_existence",
+    "stance": "supports",
+    "source_type": "job_board",
+    "source_url": "https://careers-hub.example/jobs/88341",
+    "supporting_text": "Posted 2 days ago. Tamsin Ridge Logistics is hiring a Warehouse Supervisor in Leeds. Lead a team of twelve on rotating shifts. Reference TRL-2291."
+   },
+   {
+    "dimension": "vacancy_existence",
+    "stance": "supports",
+    "source_type": "job_board",
+    "source_url": "https://workfinder.example/v/tamsin-warehouse",
+    "supporting_text": "Tamsin Ridge Logistics is hiring a Warehouse Supervisor in Leeds. Lead a team of twelve on rotating shifts. Reference TRL-2291. Apply today."
+   }
+  ],
+  "live_providers": false
+ },
+ "expected": {
+  "risk_category": "insufficient_evidence",
+  "why": "three observations collapse to one origin; nothing else is established"
+ }
+}

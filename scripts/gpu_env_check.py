@@ -33,11 +33,13 @@ for mod in ("transformers", "peft", "bitsandbytes", "accelerate"):
 if "--load" in sys.argv:
     base = sys.argv[sys.argv.index("--load") + 1]
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
-    from recruitshield.adaption.inference import LocalPeftAdvisor, build_prompt
+    from recruitshield.adaption.inference import LocalPeftAdvisor, build_prompt, parse_model_output
     from recruitshield.core.schemas import InvestigationRequest
 
+    adapter = Path(sys.argv[sys.argv.index("--adapter") + 1]) if "--adapter" in sys.argv else None
+    out["base_model"], out["adapter"], out["quantization"] = base, str(adapter) if adapter else None, "nf4-4bit" if "--4bit" in sys.argv else "bf16"
     t0 = time.time()
-    adv = LocalPeftAdvisor(None, base, load_in_4bit="--4bit" in sys.argv)
+    adv = LocalPeftAdvisor(adapter, base, load_in_4bit="--4bit" in sys.argv)
     adv.load()
     out["load_seconds"] = round(time.time() - t0, 1)
     import torch
@@ -45,8 +47,16 @@ if "--load" in sys.argv:
     out["vram_allocated_gib_after_load"] = round(torch.cuda.memory_allocated() / 2**30, 2) if torch.cuda.is_available() else None
     prompt = build_prompt(InvestigationRequest(recruiter_message="Please pay a refundable deposit of Rs 2,000 to confirm your interview slot."), "")
     t0 = time.time()
-    out["sample_output"] = adv.complete(prompt)[:800]
+    sample = adv.complete(prompt)
+    out["sample_output"] = sample[:800]
     out["generate_seconds"] = round(time.time() - t0, 1)
+    if torch.cuda.is_available():
+        out["vram_peak_gib"] = round(torch.cuda.max_memory_allocated() / 2**30, 2)
+    parsed = parse_model_output(sample, adv.source)
+    out["json_parse_ok"], out["contract_errors"], out["channel"] = parsed.parse_ok, parsed.contract_errors, adv.source
+    if adapter is None:
+        out["note"] = ("Unadapted base model: valid contract JSON is NOT expected from a pretrained checkpoint; this run checks "
+                       "loading, memory and speed only. It is never reported as the Adaption-trained model.")
 
 dest = Path(__file__).resolve().parents[1] / "reports" / "gpu"
 dest.mkdir(parents=True, exist_ok=True)

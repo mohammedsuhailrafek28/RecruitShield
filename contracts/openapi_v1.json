@@ -1,0 +1,1421 @@
+{
+ "components": {
+  "schemas": {
+   "Claim": {
+    "description": "An assertion made by the material under investigation.",
+    "properties": {
+     "claim_id": {
+      "title": "Claim Id",
+      "type": "string"
+     },
+     "dimension": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Dimension"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "kind": {
+      "title": "Kind",
+      "type": "string"
+     },
+     "source": {
+      "$ref": "#/components/schemas/SourceType"
+     },
+     "span": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/TextSpan"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "value": {
+      "title": "Value",
+      "type": "string"
+     }
+    },
+    "required": [
+     "claim_id",
+     "kind",
+     "value",
+     "source"
+    ],
+    "title": "Claim",
+    "type": "object"
+   },
+   "Contradiction": {
+    "properties": {
+     "description": {
+      "title": "Description",
+      "type": "string"
+     },
+     "dimension": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Dimension"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "evidence_ids": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+     },
+     "kind": {
+      "title": "Kind",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kind",
+     "description",
+     "evidence_ids"
+    ],
+    "title": "Contradiction",
+    "type": "object"
+   },
+   "Dimension": {
+    "description": "M02 recruitment identity decomposition dimensions.",
+    "enum": [
+     "company_existence",
+     "vacancy_existence",
+     "recruiter_identity",
+     "recruiter_authorization"
+    ],
+    "title": "Dimension",
+    "type": "string"
+   },
+   "DimensionAssessment": {
+    "properties": {
+     "contradiction_weight": {
+      "title": "Contradiction Weight",
+      "type": "number"
+     },
+     "dimension": {
+      "$ref": "#/components/schemas/Dimension"
+     },
+     "independent_contradicting_origins": {
+      "title": "Independent Contradicting Origins",
+      "type": "integer"
+     },
+     "independent_supporting_origins": {
+      "title": "Independent Supporting Origins",
+      "type": "integer"
+     },
+     "origin_groups": {
+      "items": {
+       "$ref": "#/components/schemas/OriginGroup"
+      },
+      "title": "Origin Groups",
+      "type": "array"
+     },
+     "rationale": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Rationale",
+      "type": "array"
+     },
+     "raw_observations": {
+      "title": "Raw Observations",
+      "type": "integer"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "support_weight": {
+      "title": "Support Weight",
+      "type": "number"
+     }
+    },
+    "required": [
+     "dimension",
+     "status",
+     "support_weight",
+     "contradiction_weight",
+     "independent_supporting_origins",
+     "independent_contradicting_origins",
+     "raw_observations",
+     "origin_groups",
+     "rationale"
+    ],
+    "title": "DimensionAssessment",
+    "type": "object"
+   },
+   "Evidence": {
+    "properties": {
+     "attributes": {
+      "additionalProperties": true,
+      "title": "Attributes",
+      "type": "object"
+     },
+     "claim_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Claim Id"
+     },
+     "depends_on": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Depends On",
+      "type": "array"
+     },
+     "dimension": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Dimension"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "entity_match_confidence": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Entity Match Confidence"
+     },
+     "evidence_id": {
+      "title": "Evidence Id",
+      "type": "string"
+     },
+     "provider": {
+      "title": "Provider",
+      "type": "string"
+     },
+     "retrieval_timestamp": {
+      "title": "Retrieval Timestamp",
+      "type": "string"
+     },
+     "source_type": {
+      "$ref": "#/components/schemas/SourceType"
+     },
+     "source_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Source Url"
+     },
+     "stance": {
+      "$ref": "#/components/schemas/Stance",
+      "default": "neutral"
+     },
+     "supporting_text": {
+      "default": "",
+      "title": "Supporting Text",
+      "type": "string"
+     },
+     "upstream_source_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Upstream Source Id"
+     },
+     "verification_status": {
+      "$ref": "#/components/schemas/VerificationStatus"
+     }
+    },
+    "required": [
+     "evidence_id",
+     "source_type",
+     "provider",
+     "verification_status"
+    ],
+    "title": "Evidence",
+    "type": "object"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "title": "Detail",
+      "type": "array"
+     }
+    },
+    "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "Investigation": {
+    "properties": {
+     "claims": {
+      "items": {
+       "$ref": "#/components/schemas/Claim"
+      },
+      "title": "Claims",
+      "type": "array"
+     },
+     "contradictions": {
+      "items": {
+       "$ref": "#/components/schemas/Contradiction"
+      },
+      "title": "Contradictions",
+      "type": "array"
+     },
+     "created_at": {
+      "title": "Created At",
+      "type": "string"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     },
+     "evidence": {
+      "items": {
+       "$ref": "#/components/schemas/Evidence"
+      },
+      "title": "Evidence",
+      "type": "array"
+     },
+     "explanations": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Explanations",
+      "type": "array"
+     },
+     "identity": {
+      "items": {
+       "$ref": "#/components/schemas/DimensionAssessment"
+      },
+      "title": "Identity",
+      "type": "array"
+     },
+     "investigation_id": {
+      "title": "Investigation Id",
+      "type": "string"
+     },
+     "limitations": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+     },
+     "models": {
+      "items": {
+       "$ref": "#/components/schemas/ModelOutput"
+      },
+      "title": "Models",
+      "type": "array"
+     },
+     "progress": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Progress",
+      "type": "array"
+     },
+     "provider_runs": {
+      "items": {
+       "$ref": "#/components/schemas/ProviderRun"
+      },
+      "title": "Provider Runs",
+      "type": "array"
+     },
+     "recommended_steps": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Recommended Steps",
+      "type": "array"
+     },
+     "risk": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/RiskAssessment"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "salary": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SalaryAssessment"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "signals": {
+      "items": {
+       "$ref": "#/components/schemas/Signal"
+      },
+      "title": "Signals",
+      "type": "array"
+     },
+     "status": {
+      "default": "pending",
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "investigation_id"
+    ],
+    "title": "Investigation",
+    "type": "object"
+   },
+   "InvestigationRequest": {
+    "properties": {
+     "company_domain": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Company Domain"
+     },
+     "company_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Company Name"
+     },
+     "greenhouse_board": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Greenhouse Board"
+     },
+     "job_text": {
+      "default": "",
+      "title": "Job Text",
+      "type": "string"
+     },
+     "job_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Job Url"
+     },
+     "lever_company": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lever Company"
+     },
+     "live_providers": {
+      "default": false,
+      "title": "Live Providers",
+      "type": "boolean"
+     },
+     "recruiter": {
+      "$ref": "#/components/schemas/RecruiterInput"
+     },
+     "recruiter_message": {
+      "default": "",
+      "title": "Recruiter Message",
+      "type": "string"
+     },
+     "salary": {
+      "$ref": "#/components/schemas/SalaryInput"
+     },
+     "salary_references": {
+      "items": {
+       "$ref": "#/components/schemas/SalaryReferenceInput"
+      },
+      "title": "Salary References",
+      "type": "array"
+     },
+     "user_evidence": {
+      "items": {
+       "$ref": "#/components/schemas/UserEvidenceInput"
+      },
+      "title": "User Evidence",
+      "type": "array"
+     },
+     "vacancy_location": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Vacancy Location"
+     },
+     "vacancy_title": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Vacancy Title"
+     }
+    },
+    "title": "InvestigationRequest",
+    "type": "object"
+   },
+   "ModelOutput": {
+    "properties": {
+     "available": {
+      "title": "Available",
+      "type": "boolean"
+     },
+     "detail": {
+      "default": "",
+      "title": "Detail",
+      "type": "string"
+     },
+     "inference_mode": {
+      "title": "Inference Mode",
+      "type": "string"
+     },
+     "label": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Label"
+     },
+     "score": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Score"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+     }
+    },
+    "required": [
+     "inference_mode",
+     "available"
+    ],
+    "title": "ModelOutput",
+    "type": "object"
+   },
+   "OriginGroup": {
+    "properties": {
+     "authority": {
+      "title": "Authority",
+      "type": "number"
+     },
+     "evidence_ids": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+     },
+     "origin_id": {
+      "title": "Origin Id",
+      "type": "string"
+     },
+     "reasons": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Reasons",
+      "type": "array"
+     }
+    },
+    "required": [
+     "origin_id",
+     "evidence_ids",
+     "reasons",
+     "authority"
+    ],
+    "title": "OriginGroup",
+    "type": "object"
+   },
+   "ProviderRun": {
+    "properties": {
+     "detail": {
+      "default": "",
+      "title": "Detail",
+      "type": "string"
+     },
+     "duration_ms": {
+      "default": 0,
+      "title": "Duration Ms",
+      "type": "integer"
+     },
+     "evidence_ids": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+     },
+     "provider": {
+      "title": "Provider",
+      "type": "string"
+     },
+     "requests": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Requests",
+      "type": "array"
+     },
+     "started_at": {
+      "title": "Started At",
+      "type": "string"
+     },
+     "status": {
+      "$ref": "#/components/schemas/ProviderStatus"
+     }
+    },
+    "required": [
+     "provider",
+     "status"
+    ],
+    "title": "ProviderRun",
+    "type": "object"
+   },
+   "ProviderStatus": {
+    "description": "Every provider call must resolve to exactly one of these.",
+    "enum": [
+     "success",
+     "no_evidence",
+     "unavailable",
+     "access_restricted",
+     "not_configured",
+     "skipped",
+     "error"
+    ],
+    "title": "ProviderStatus",
+    "type": "string"
+   },
+   "RecruiterInput": {
+    "properties": {
+     "email": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Email"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "phone": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Phone"
+     },
+     "profile_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Profile Url"
+     }
+    },
+    "title": "RecruiterInput",
+    "type": "object"
+   },
+   "RiskAssessment": {
+    "properties": {
+     "abstained": {
+      "title": "Abstained",
+      "type": "boolean"
+     },
+     "category": {
+      "title": "Category",
+      "type": "string"
+     },
+     "decided_by": {
+      "default": "rules",
+      "title": "Decided By",
+      "type": "string"
+     },
+     "evidence_coverage": {
+      "title": "Evidence Coverage",
+      "type": "number"
+     },
+     "model_influence": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Model Influence",
+      "type": "array"
+     },
+     "rationale": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Rationale",
+      "type": "array"
+     },
+     "rules_category": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rules Category"
+     },
+     "uncertainty": {
+      "title": "Uncertainty",
+      "type": "string"
+     }
+    },
+    "required": [
+     "category",
+     "abstained",
+     "evidence_coverage",
+     "uncertainty",
+     "rationale"
+    ],
+    "title": "RiskAssessment",
+    "type": "object"
+   },
+   "SalaryAssessment": {
+    "properties": {
+     "assumptions": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+     },
+     "currency": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Currency"
+     },
+     "deviation_ratio": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Deviation Ratio"
+     },
+     "note": {
+      "default": "Salary anomalies are contextual indicators only and never establish fraud on their own.",
+      "title": "Note",
+      "type": "string"
+     },
+     "offer_monthly": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Offer Monthly"
+     },
+     "reasons": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Reasons",
+      "type": "array"
+     },
+     "reference_high_monthly": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reference High Monthly"
+     },
+     "reference_low_monthly": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reference Low Monthly"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "status"
+    ],
+    "title": "SalaryAssessment",
+    "type": "object"
+   },
+   "SalaryInput": {
+    "properties": {
+     "amount_max": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Amount Max"
+     },
+     "amount_min": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Amount Min"
+     },
+     "currency": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Currency"
+     },
+     "employment_type": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Employment Type"
+     },
+     "experience_years": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Experience Years"
+     },
+     "location": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Location"
+     },
+     "period": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Period"
+     },
+     "role": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Role"
+     },
+     "text": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Text"
+     }
+    },
+    "title": "SalaryInput",
+    "type": "object"
+   },
+   "SalaryReferenceInput": {
+    "description": "A public salary data point the user (or a provider) supplies, with its source.",
+    "properties": {
+     "currency": {
+      "title": "Currency",
+      "type": "string"
+     },
+     "employment_type": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Employment Type"
+     },
+     "experience_max": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Experience Max"
+     },
+     "experience_min": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Experience Min"
+     },
+     "high": {
+      "title": "High",
+      "type": "number"
+     },
+     "location": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Location"
+     },
+     "low": {
+      "title": "Low",
+      "type": "number"
+     },
+     "period": {
+      "title": "Period",
+      "type": "string"
+     },
+     "role": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Role"
+     },
+     "source_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Source Name"
+     },
+     "source_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Source Url"
+     }
+    },
+    "required": [
+     "low",
+     "high",
+     "currency",
+     "period"
+    ],
+    "title": "SalaryReferenceInput",
+    "type": "object"
+   },
+   "Signal": {
+    "description": "A content-level risk indicator found in the material.",
+    "properties": {
+     "explanation": {
+      "title": "Explanation",
+      "type": "string"
+     },
+     "kind": {
+      "title": "Kind",
+      "type": "string"
+     },
+     "quote": {
+      "title": "Quote",
+      "type": "string"
+     },
+     "severity": {
+      "title": "Severity",
+      "type": "string"
+     },
+     "source": {
+      "$ref": "#/components/schemas/SourceType"
+     },
+     "span": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/TextSpan"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "kind",
+     "severity",
+     "quote",
+     "source",
+     "explanation"
+    ],
+    "title": "Signal",
+    "type": "object"
+   },
+   "SourceType": {
+    "enum": [
+     "official_website",
+     "official_careers_page",
+     "ats_board",
+     "job_board",
+     "search_result",
+     "rdap",
+     "dns",
+     "salary_reference",
+     "recruiter_message",
+     "user_submission",
+     "user_reported",
+     "company_confirmation"
+    ],
+    "title": "SourceType",
+    "type": "string"
+   },
+   "Stance": {
+    "enum": [
+     "supports",
+     "contradicts",
+     "neutral"
+    ],
+    "title": "Stance",
+    "type": "string"
+   },
+   "TextSpan": {
+    "properties": {
+     "end": {
+      "title": "End",
+      "type": "integer"
+     },
+     "start": {
+      "title": "Start",
+      "type": "integer"
+     },
+     "text": {
+      "title": "Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "start",
+     "end",
+     "text"
+    ],
+    "title": "TextSpan",
+    "type": "object"
+   },
+   "UserEvidenceInput": {
+    "properties": {
+     "dimension": {
+      "$ref": "#/components/schemas/Dimension"
+     },
+     "source_type": {
+      "$ref": "#/components/schemas/SourceType",
+      "default": "user_reported"
+     },
+     "source_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Source Url"
+     },
+     "stance": {
+      "$ref": "#/components/schemas/Stance"
+     },
+     "supporting_text": {
+      "default": "",
+      "title": "Supporting Text",
+      "type": "string"
+     },
+     "upstream_source_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Upstream Source Id"
+     }
+    },
+    "required": [
+     "dimension",
+     "stance"
+    ],
+    "title": "UserEvidenceInput",
+    "type": "object"
+   },
+   "ValidationError": {
+    "properties": {
+     "ctx": {
+      "title": "Context",
+      "type": "object"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "title": "Location",
+      "type": "array"
+     },
+     "msg": {
+      "title": "Message",
+      "type": "string"
+     },
+     "type": {
+      "title": "Error Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError",
+    "type": "object"
+   },
+   "VerificationStatus": {
+    "enum": [
+     "retrieved",
+     "user_reported",
+     "self_asserted",
+     "derived"
+    ],
+    "title": "VerificationStatus",
+    "type": "string"
+   }
+  }
+ },
+ "info": {
+  "title": "RecruitShield API",
+  "version": "contract-v1"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/api/health": {
+   "get": {
+    "operationId": "health_api_health_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "type": "string"
+         },
+         "title": "Response Health Api Health Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Health"
+   }
+  },
+  "/api/investigations": {
+   "get": {
+    "operationId": "list_investigations_api_investigations_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "additionalProperties": {
+           "type": "string"
+          },
+          "type": "object"
+         },
+         "title": "Response List Investigations Api Investigations Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "List Investigations"
+   },
+   "post": {
+    "operationId": "create_investigation_api_investigations_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/InvestigationRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "type": "string"
+         },
+         "title": "Response Create Investigation Api Investigations Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Investigation"
+   }
+  },
+  "/api/investigations/{investigation_id}": {
+   "get": {
+    "operationId": "get_investigation_api_investigations__investigation_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "investigation_id",
+      "required": true,
+      "schema": {
+       "title": "Investigation Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Investigation"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Investigation"
+   }
+  },
+  "/api/models/status": {
+   "get": {
+    "operationId": "models_status_api_models_status_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Models Status Api Models Status Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Models Status"
+   }
+  }
+ }
+}

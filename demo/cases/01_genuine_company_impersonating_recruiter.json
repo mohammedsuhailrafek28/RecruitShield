@@ -1,0 +1,46 @@
+{
+ "id": "01_genuine_company_impersonating_recruiter",
+ "fictional": true,
+ "note": "FICTIONAL demonstration case. All companies, people and domains are invented (.example domains never resolve). User-reported evidence is presented as reported by the user, not as live verification.",
+ "purpose": "A real-looking, well-evidenced company and vacancy, contacted by someone the company says does not work there.",
+ "request": {
+  "company_name": "Harlowe Instruments",
+  "company_domain": "harlowe-instruments.example",
+  "vacancy_title": "QA Engineer",
+  "vacancy_location": "Pune",
+  "job_text": "Harlowe Instruments is hiring a QA Engineer in Pune to test embedded measurement firmware. Two years of experience with test automation required.",
+  "recruiter_message": "Hello, I am Ravi Menon from the Harlowe Instruments talent team. Your profile is a great fit for our QA Engineer role. Please reply from your personal email so we can schedule a call.",
+  "recruiter": {
+   "name": "Ravi Menon",
+   "email": "ravi.menon@harlowe-instruments-careers.example"
+  },
+  "user_evidence": [
+   {
+    "dimension": "company_existence",
+    "stance": "supports",
+    "source_type": "official_website",
+    "source_url": "https://harlowe-instruments.example/about",
+    "supporting_text": "Harlowe Instruments designs precision measurement equipment and has offices in Pune and Lyon."
+   },
+   {
+    "dimension": "vacancy_existence",
+    "stance": "supports",
+    "source_type": "official_careers_page",
+    "source_url": "https://harlowe-instruments.example/careers/qa-engineer-pune",
+    "supporting_text": "QA Engineer, Pune. Join our firmware quality team."
+   },
+   {
+    "dimension": "recruiter_identity",
+    "stance": "contradicts",
+    "source_type": "company_confirmation",
+    "source_url": "https://harlowe-instruments.example/contact",
+    "supporting_text": "Reply from hr@harlowe-instruments.example: nobody named Ravi Menon works in our recruitment team, and we only email candidates from harlowe-instruments.example."
+   }
+  ],
+  "live_providers": false
+ },
+ "expected": {
+  "risk_category": "review_required",
+  "why": "company and vacancy supported; recruiter identity contradicted by the company; no payment request"
+ }
+}

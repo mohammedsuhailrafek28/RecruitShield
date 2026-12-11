@@ -35,3 +35,29 @@ The second command downloads about 8 GB. To use an adapter inside RecruitShield,
 - `generate()` applies the tokenizer's chat template when the tokenizer has one. Adaption does not document whether training
   wrapped prompts in a chat template. Check the run's metadata or tokenizer files in the adapter archive before comparing results.
 - If the platform trains on "Gemma 3 4B Instruct" rather than PT, the base model downloaded here must change to match.
+
+## Phase 3A update: verification order and status
+
+**Execution status: nothing on this page has been run on the RTX 5050.** My Linux workspace has no GPU, and computer use
+cannot type into Windows terminals. `reports\gpu\*.json` written by the scripts below is the only evidence that counts.
+
+Order (each step reads before it downloads):
+1. `scripts\gpu_check.ps1`: runs `nvidia-smi` (driver, CUDA version, VRAM, compute capability 12.0 expected), PyTorch and library versions with sm_120 kernel presence, then `model_identity_check.py` (metadata and `config.json` only: a few KB, **no weights**).
+2. Confirm the base model **before** any large download. Read the exported adapter's `adapter_config.json` with `scripts\verify_checkpoint.py`; its `base_model_name_or_path` decides which checkpoint is served. Until an adapter exists, the AutoScientist UI recipe says `google/gemma-3-4b-pt`.
+3. `scripts\gpu_check.ps1 -LoadModel` (downloads about 8.6 GB once; 4-bit NF4 load, one generation, records peak VRAM, JSON parse and contract validity), then `-LoadModel -Adapter <dir>` once a checkpoint exists.
+
+| Checkpoint | Revision (Hugging Face API, stored copy 2026-10-01) | Gated | Architecture | Chat template |
+|---|---|---|---|---|
+| `google/gemma-3-4b-pt` (pretrained base) | `cc012e0a6d0787b4adcc0fa2c4da74402494554d` | manual approval | `Gemma3ForConditionalGeneration` (multimodal) | **none** |
+| `google/gemma-3-4b-it` (instruction-tuned) | `093f9f388b31de276ce2de164bdc2081324b9767` | manual approval | `Gemma3ForConditionalGeneration` | `chat_template.json` |
+
+PT and IT are different models. Serving an adapter on the other one is a silent error. `model_identity_check.py` and `verify_checkpoint.py` both report the difference, and `generate()` applies a chat template only if the tokenizer has one.
+
+**Memory estimate (not measured):** about 4.3B parameters including the vision tower, so 4-bit weights are about 2.6–3.2 GB. With activations and KV cache for a roughly 1.5k-token prompt and 384 new tokens, expect about 4–5 GB on an 8 GB card. bf16 (about 8.6 GB of weights) will **not** fit. The real number is `vram_peak_gib` in `reports\gpu\env_check.json`.
+
+**Timeouts and failures in the app:**
+- `RECRUITSHIELD_MODEL_TIMEOUT_S` (default 120 s): on timeout, the trained channel shows "timed out" and the rules assessment stands.
+- Unparseable output: the channel shows "not available".
+- Contract deviations: shown as warnings.
+
+All three behaviours are tested in `backend/tests/test_phase3a_reliability.py`.
