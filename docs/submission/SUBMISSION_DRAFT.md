@@ -1,7 +1,7 @@
 # RecruitShield — submission draft (AI BuildFest 2026, Track 01, PS01)
 
-> DRAFT. Every number below comes from a committed report (paths given). **Trained-model results: PENDING**, no
-> Adaption-trained model has been evaluated yet.
+> DRAFT. Every number below comes from a committed report (paths given). The Adaption-trained model **exists and has run on
+> the RTX 5050** (Phase 4). Its benchmark results are **PARTIAL** (10 of 132 frozen cases, one category); see section 8.
 
 ## 1. Problem
 
@@ -46,8 +46,10 @@ often read as fraud, or as legitimacy.
 | Use | Status | Provenance |
 |---|---|---|
 | Invent-a-Dataset (V1) | done; audited; NO-GO for direct training | dataset f799cb80…, export sha256 23fd8fc7…; 22 reviewed rows retained as `adaption_generated: true` |
-| Adaptive Data prompt rephrasing of 1,120 V2 rows | **launched (12 credits)**; export pending | labels re-attached locally only after fact-equivalence checks (`docs/ops/ENHANCEMENT_INGESTION_RUNBOOK.md`) |
-| AutoScientist SFT/LoRA training (Gemma 3 4B) | **PENDING** (recipe recorded, not launched) | `configs/adaption/autoscientist_recipe_2026-12-11.json` |
+| Adaptive Data prompt rephrasing of 1,120 V2 rows | done (12 credits); 125 enhanced rows accepted after audits | export sha256 f97fab22…; `reports/adaption/phase3b/` |
+| Raw upload of the final dataset | done | dataset `043ad70a-a9f0-40c9-8d05-c36c559609b6`, 1,622 rows, sha256 049031fb… (`reports/adaption/phase3c/upload_result.json`) |
+| AutoScientist SFT/LoRA training (Gemma 3 4B PT) | **done** (0 credits quoted) | model `adaption_gemma_3_4b_pt_recruitshield_final_v2_0_38df1a96`. The exported adapter is LoRA r32/α64 with dropout 0.05 on 7 projections × 34 layers, trained for 4 epochs at peak LR 1e-4. This is AutoScientist's best iteration and differs from the launch inputs (r16, 1 epoch). Export sha256 cadca82a…; all 476 tensors verified (`configs/adaption/model_provenance_38df1a96.json`) |
+| Platform evaluation | base 2% vs adapted 98% win rate (reported gain 97.7%) | A preference metric on Adaption's small internal holdout of our own data. **Not detection accuracy** (`docs/adaption/AUTOSCIENTIST_EVALUATION.md`) |
 
 Locally generated rows are never labelled as Adaption output.
 
@@ -71,7 +73,13 @@ The same model A on a random split reaches test PR-AUC 0.950 and F1 0.915. That 
 
 - RECRUIT-BENCH v1: 132 fictional, developer-authored cases, frozen (sha256 93504857…) before any score was inspected; separate from training data and never used for generation.
 - Rules engine v0.1: 110/132 (83.3 %), and **0 of 20 on unseen mechanisms**. Post-hoc v0.3: 111/132. The post-hoc result is reported as such, not as held-out performance.
-- Trained-model evaluation: the same frozen benchmark and the same inference contract (`rs-contract-1.1`, greedy decoding) for the unadapted base model and the trained adapter. **Results: PENDING.**
+- **Trained-model evaluation:** the base model and the trained adapter are served from one loaded copy of the weights (adapter on or off), with identical prompt, 4-bit NF4 quantization and greedy decoding. Invalid outputs count as wrong and stay in every denominator.
+  - **Phase 4 (RTX 5050, first prompt format), PARTIAL: 10/132 cases, all recruiter impersonation.** Rules-only 10/10; hybrid 10/10; trained model alone 3/10 (valid JSON 3/10); base 0/10 (empty or prompt echo). Accuracy 95% CI for 10/10 is [0.72, 1.0], so this subset cannot separate the systems (`reports/model_eval/phase4b/partial_10_original/`).
+  - **Diagnosis:** the first prompt put rules-engine evidence lines into the input, and none of the 1,622 training rows had that format. The model copied them into its quotes. A training-aligned prompt and optional schema-guided decoding are implemented. **Their effect is pending the next GPU run**, using a configuration chosen on development cases only.
+  - **Live demo (genuine inference):**
+    - Case 06 escalated from "insufficient evidence" to "high-risk indicators" on a grounded quote ("The amount is adjusted in your first salary, so just keep the receipt and send a photo to me.").
+    - Case 01: a model claim of a money request not present in the case was **blocked** by the guard.
+- Unseen mechanisms: rules 0/20, EMSCAD 1/20; **trained model: not yet measured**.
 - Demo cases (`demo/cases/`) are separate, fictional, and illustrative only.
 
 ## 9. Security safeguards
@@ -81,15 +89,21 @@ The same model A on a random split reaches test PR-AUC 0.950 and F1 0.915. That 
   - fetched text sanitised and flagged when it looks like instructions.
 - **Access restrictions:** no LinkedIn or Naukri bypass, and no CAPTCHA or authentication circumvention.
 - **Secrets** come only from environment variables.
-- **Model output** is grounded: spans must exist in the material, the output is checked against the contract, and timeouts fall back to the rules assessment.
+- **Model output** is grounded: spans must exist in the material, the output is checked against the contract, and timeouts fall back to the rules assessment and stop the GPU work.
+- **Model input:** user text is tokenized so that strings such as `<eos>` can never act as control tokens (ENDGAME fix).
+- **Requests:** request sizes are bounded (413), concurrent investigations are capped (429), error messages carry no file paths, and retention is configurable. See `docs/security/ENDGAME_SECURITY_REVIEW.md`.
 
 ## 10. Limitations
 
-- **Trained model:** none exists yet.
+- **Trained model:**
+  - Structured-output validity was 6/16 under the first prompt.
+  - Generation ran at about 3.4–3.9 tokens/s on the RTX 5050 (memory spill suspected; profiling pending).
+  - No representative benchmark result yet.
+  - The base checkpoint named in the adapter (`togethercomputer/gemma-3-4b-pt`) is not public. We serve `google/gemma-3-4b-pt` after an exact architecture match, but weight-level equivalence is not proven.
 - **Data:** V2 is synthetic and template-based; the policy is conservative (registry-only company existence; networking profiles never count).
 - **Benchmark:** synthetic and developer-authored.
 - **Scope:** the rules fail on unseen mechanisms, and the EMSCAD baseline sees only posting text.
-- **Not executed:** GPU inference has not been run, and the Windows launch scripts have not been run on Windows.
+- **Not executed:** the Phase 4B GPU run (prompt comparison, unseen and hard-negative frozen subsets) and the full 132-case model benchmark.
 
 ## 11. Reproduction
 
