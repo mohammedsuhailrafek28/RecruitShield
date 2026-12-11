@@ -1,0 +1,4 @@
+node_modules/
+.next/
+lib/generated/
+tsconfig.tsbuildinfo

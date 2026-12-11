@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource/manrope/400.css";
+@import "@fontsource/manrope/500.css";
+@import "@fontsource/manrope/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+/* RECRUITSHIELD Editorial Intelligence — tokens transcribed 1:1 from recruitshield_design_system.md (Stitch export).
+   Token names match the Stitch Tailwind config so approved class strings carry over unchanged. */
+@theme {
+  --color-risk-high: #93000A;
+  --color-on-risk-high: #FFFFFF;
+  --color-risk-high-container: #FFEDEA;
+  --color-on-risk-high-container: #690005;
+  --color-risk-review: #9A5B13;
+  --color-on-risk-review: #FFFFFF;
+  --color-risk-review-container: #FEF3C7;
+  --color-on-risk-review-container: #78350F;
+  --color-risk-clear: #006963;
+  --color-on-risk-clear: #FFFFFF;
+  --color-risk-clear-container: #E6F4F1;
+  --color-on-risk-clear-container: #003733;
+  --color-risk-unresolved: #5A5C5A;
+  --color-on-risk-unresolved: #FFFFFF;
+  --color-risk-unresolved-container: #EAEAE6;
+  --color-on-risk-unresolved-container: #2D2F2E;
+  --color-light-primary: #59112A;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #741B39;
+  --color-light-on-primary-container: #FFFFFF;
+  --color-light-secondary: #006963;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #E6F4F1;
+  --color-light-on-secondary-container: #003733;
+  --color-light-tertiary: #2D2F2E;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-error: #93000A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFEDEA;
+  --color-light-on-error-container: #690005;
+  --color-light-background: #F6F4EF;
+  --color-light-on-background: #2D2F2E;
+  --color-light-surface: #F6F4EF;
+  --color-light-surface-dim: #DCDAD3;
+  --color-light-surface-bright: #FFFFFF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F1EFE9;
+  --color-light-surface-container: #EAEAE6;
+  --color-light-surface-container-high: #E2E1DC;
+  --color-light-surface-container-highest: #D9D8D2;
+  --color-light-on-surface: #2D2F2E;
+  --color-light-surface-variant: #EAEAE6;
+  --color-light-on-surface-variant: #5A5C5A;
+  --color-light-outline: #727370;
+  --color-light-outline-variant: #DCDAD3;
+  --color-light-inverse-surface: #2D2F2E;
+  --color-light-inverse-on-surface: #F6F4EF;
+  --color-light-inverse-primary: #FFB2BC;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-headline: "Instrument Serif", Georgia, serif;
+  --font-title: "Manrope", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --font-label: "Manrope", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --text-display-xl: 64px;
+  --text-display-xl--line-height: 68px;
+  --text-display-xl--letter-spacing: -0.02em;
+  --text-display-xl-mobile: 32px;
+  --text-display-xl-mobile--line-height: 36px;
+  --text-display-xl-mobile--letter-spacing: -0.015em;
+  --text-display-md: 36px;
+  --text-display-md--line-height: 42px;
+  --text-display-md--letter-spacing: -0.015em;
+  --text-display-md-mobile: 28px;
+  --text-display-md-mobile--line-height: 34px;
+  --text-display-md-mobile--letter-spacing: -0.015em;
+  --text-headline-lg: 28px;
+  --text-headline-lg--line-height: 34px;
+  --text-headline-lg--letter-spacing: -0.01em;
+  --text-headline-md: 22px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: -0.005em;
+  --text-title-md: 15px;
+  --text-title-md--line-height: 20px;
+  --text-title-md--letter-spacing: -0.005em;
+  --text-title-md--font-weight: 600;
+  --text-title-sm: 13px;
+  --text-title-sm--line-height: 18px;
+  --text-title-sm--letter-spacing: 0em;
+  --text-title-sm--font-weight: 600;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 21px;
+  --text-body-md--letter-spacing: 0em;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 19px;
+  --text-body-sm--letter-spacing: 0em;
+  --text-label-lg: 13px;
+  --text-label-lg--line-height: 18px;
+  --text-label-lg--letter-spacing: 0.01em;
+  --text-label-lg--font-weight: 500;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.04em;
+  --text-label-sm--font-weight: 600;
+  --text-mono-md: 13px;
+  --text-mono-md--line-height: 18px;
+  --text-mono-md--letter-spacing: 0em;
+  --text-mono-md--font-weight: 500;
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 16px;
+  --text-mono-sm--letter-spacing: 0.01em;
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 24px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --ease-state-change: ease-out;
+  --ease-panel-expand: cubic-bezier(0.2, 0, 0, 1);
+}
+
+html { background: var(--color-light-surface); color: var(--color-light-on-surface); }
+body { font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+.tabular { font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--color-light-secondary); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+
+/* Print: reports print as clean editorial documents (no app chrome). */
+@media print {
+  @page { size: A4; margin: 16mm 14mm; }
+  html, body { background: #fff !important; }
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  .print-break-avoid { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
+.print-only { display: none; }
