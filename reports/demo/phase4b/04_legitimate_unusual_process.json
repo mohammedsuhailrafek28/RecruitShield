@@ -1,0 +1,630 @@
+{
+  "investigation_id": "b6b5d799f47147d6",
+  "created_at": "2026-12-11T22:18:24+00:00",
+  "status": "failed",
+  "progress": [
+    {
+      "step": "claims",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T22:18:24+00:00"
+    },
+    {
+      "step": "claims",
+      "state": "done",
+      "detail": "8 claims, 1 content signals",
+      "at": "2026-12-11T22:18:24+00:00"
+    },
+    {
+      "step": "provider:user_reported_evidence",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T22:18:24+00:00"
+    },
+    {
+      "step": "provider:user_reported_evidence",
+      "state": "success",
+      "detail": "4 user-reported item(s); not independently fetched.",
+      "at": "2026-12-11T22:18:24+00:00"
+    },
+    {
+      "step": "provider:public_salary_reference",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T22:18:24+00:00"
+    },
+    {
+      "step": "provider:public_salary_reference",
+      "state": "success",
+      "detail": "1 salary reference(s) supplied.",
+      "at": "2026-12-11T22:18:24+00:00"
+    },
+    {
+      "step": "provider:job_posting_url",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T22:18:24+00:00"
+    },
+    {
+      "step": "provider:job_posting_url",
+      "state": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "at": "2026-12-11T22:18:24+00:00"
+    },
+    {
+      "step": "provider:official_website",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T22:18:24+00:00"
+    },
+    {
+      "step": "provider:official_website",
+      "state": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "at": "2026-12-11T22:18:24+00:00"
+    },
+    {
+      "step": "provider:official_careers_page",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T22:18:24+00:00"
+    },
+    {
+      "step": "provider:official_careers_page",
+      "state": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "at": "2026-12-11T22:18:24+00:00"
+    },
+    {
+      "step": "provider:greenhouse_board",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T22:18:24+00:00"
+    },
+    {
+      "step": "provider:greenhouse_board",
+      "state": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "at": "2026-12-11T22:18:24+00:00"
+    },
+    {
+      "step": "provider:lever_postings",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T22:18:24+00:00"
+    },
+    {
+      "step": "provider:lever_postings",
+      "state": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "at": "2026-12-11T22:18:24+00:00"
+    },
+    {
+      "step": "provider:rdap",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T22:18:24+00:00"
+    },
+    {
+      "step": "provider:rdap",
+      "state": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "at": "2026-12-11T22:18:24+00:00"
+    },
+    {
+      "step": "provider:dns",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T22:18:24+00:00"
+    },
+    {
+      "step": "provider:dns",
+      "state": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "at": "2026-12-11T22:18:24+00:00"
+    },
+    {
+      "step": "provider:web_search",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T22:18:24+00:00"
+    },
+    {
+      "step": "provider:web_search",
+      "state": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "at": "2026-12-11T22:18:24+00:00"
+    },
+    {
+      "step": "provider:linkedin",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T22:18:24+00:00"
+    },
+    {
+      "step": "provider:linkedin",
+      "state": "access_restricted",
+      "detail": "LinkedIn prohibits automated access without an authorized partner API; RecruitShield does not scrape it, log in, or bypass CAPTCHAs. Check the profile/posting manually and add what you observe as user-reported evidence.",
+      "at": "2026-12-11T22:18:24+00:00"
+    },
+    {
+      "step": "provider:naukri",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T22:18:25+00:00"
+    },
+    {
+      "step": "provider:naukri",
+      "state": "access_restricted",
+      "detail": "Naukri prohibits automated access without an authorized partner API; RecruitShield does not scrape it, log in, or bypass CAPTCHAs. Check the profile/posting manually and add what you observe as user-reported evidence.",
+      "at": "2026-12-11T22:18:25+00:00"
+    },
+    {
+      "step": "fusion",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T22:18:25+00:00"
+    },
+    {
+      "step": "fusion",
+      "state": "done",
+      "detail": "",
+      "at": "2026-12-11T22:18:25+00:00"
+    },
+    {
+      "step": "assessment",
+      "state": "failed",
+      "detail": "ModuleNotFoundError: No module named 'pandas'",
+      "at": "2026-12-11T22:18:25+00:00"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "clm_9edbbf269bfd",
+      "dimension": "company_existence",
+      "kind": "company_name",
+      "value": "Orrin Labs",
+      "source": "user_submission",
+      "span": {
+        "start": 0,
+        "end": 10,
+        "text": "Orrin Labs"
+      }
+    },
+    {
+      "claim_id": "clm_689dd2ea6519",
+      "dimension": "company_existence",
+      "kind": "company_domain",
+      "value": "orrin-labs.example",
+      "source": "user_submission",
+      "span": null
+    },
+    {
+      "claim_id": "clm_d5d8acc69358",
+      "dimension": "vacancy_existence",
+      "kind": "vacancy_title",
+      "value": "Machine Learning Engineer",
+      "source": "user_submission",
+      "span": {
+        "start": 23,
+        "end": 48,
+        "text": "Machine Learning Engineer"
+      }
+    },
+    {
+      "claim_id": "clm_5c3c6fd2d257",
+      "dimension": "vacancy_existence",
+      "kind": "vacancy_location",
+      "value": "Bengaluru",
+      "source": "user_submission",
+      "span": {
+        "start": 52,
+        "end": 61,
+        "text": "Bengaluru"
+      }
+    },
+    {
+      "claim_id": "clm_14cee008a2b1",
+      "dimension": "recruiter_identity",
+      "kind": "recruiter_name",
+      "value": "Ines Costa",
+      "source": "recruiter_message",
+      "span": null
+    },
+    {
+      "claim_id": "clm_8c3facaea007",
+      "dimension": "recruiter_identity",
+      "kind": "recruiter_email",
+      "value": "ines.costa@orrin-labs.example",
+      "source": "recruiter_message",
+      "span": null
+    },
+    {
+      "claim_id": "clm_6ee11239c8a5",
+      "dimension": "recruiter_authorization",
+      "kind": "claimed_authorization",
+      "value": "Recruiter claims to recruit for Machine Learning Engineer at Orrin Labs",
+      "source": "recruiter_message",
+      "span": null
+    },
+    {
+      "claim_id": "clm_aeb00168495a",
+      "dimension": null,
+      "kind": "salary_offer",
+      "value": "60-75 LPA",
+      "source": "user_submission",
+      "span": null
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev_df1490d424bc",
+      "claim_id": "clm_9edbbf269bfd",
+      "dimension": "company_existence",
+      "stance": "supports",
+      "source_url": "https://orrin-labs.example/company",
+      "source_type": "official_website",
+      "provider": "user_reported_evidence",
+      "upstream_source_id": null,
+      "retrieval_timestamp": "2026-12-11T22:18:24+00:00",
+      "supporting_text": "Orrin Labs builds search and ranking systems; registered in Bengaluru.",
+      "verification_status": "user_reported",
+      "depends_on": [],
+      "entity_match_confidence": null,
+      "attributes": {}
+    },
+    {
+      "evidence_id": "ev_c23a7bfa7b8b",
+      "claim_id": "clm_d5d8acc69358",
+      "dimension": "vacancy_existence",
+      "stance": "supports",
+      "source_url": "https://orrin-labs.example/careers/ml-engineer",
+      "source_type": "official_careers_page",
+      "provider": "user_reported_evidence",
+      "upstream_source_id": null,
+      "retrieval_timestamp": "2026-12-11T22:18:24+00:00",
+      "supporting_text": "Machine Learning Engineer, Bengaluru. Ranking and retrieval.",
+      "verification_status": "user_reported",
+      "depends_on": [],
+      "entity_match_confidence": null,
+      "attributes": {}
+    },
+    {
+      "evidence_id": "ev_b45cb9092cce",
+      "claim_id": "clm_14cee008a2b1",
+      "dimension": "recruiter_identity",
+      "stance": "supports",
+      "source_url": "https://orrin-labs.example/contact",
+      "source_type": "company_confirmation",
+      "provider": "user_reported_evidence",
+      "upstream_source_id": null,
+      "retrieval_timestamp": "2026-12-11T22:18:24+00:00",
+      "supporting_text": "Reply from people@orrin-labs.example: Ines Costa is on our recruiting team.",
+      "verification_status": "user_reported",
+      "depends_on": [],
+      "entity_match_confidence": null,
+      "attributes": {}
+    },
+    {
+      "evidence_id": "ev_1f4071829665",
+      "claim_id": "clm_6ee11239c8a5",
+      "dimension": "recruiter_authorization",
+      "stance": "supports",
+      "source_url": "https://orrin-labs.example/contact",
+      "source_type": "company_confirmation",
+      "provider": "user_reported_evidence",
+      "upstream_source_id": null,
+      "retrieval_timestamp": "2026-12-11T22:18:24+00:00",
+      "supporting_text": "Reply from people@orrin-labs.example: Ines is running the Machine Learning Engineer search.",
+      "verification_status": "user_reported",
+      "depends_on": [],
+      "entity_match_confidence": null,
+      "attributes": {}
+    },
+    {
+      "evidence_id": "ev_347a2854cf12",
+      "claim_id": null,
+      "dimension": null,
+      "stance": "neutral",
+      "source_url": "https://salary-survey.example/ml-engineer-bengaluru",
+      "source_type": "salary_reference",
+      "provider": "public_salary_reference",
+      "upstream_source_id": "https://salary-survey.example/ml-engineer-bengaluru",
+      "retrieval_timestamp": "2026-12-11T22:18:24+00:00",
+      "supporting_text": "Reference: 2e+06-3.5e+06 INR/year for Machine Learning Engineer in Bengaluru.",
+      "verification_status": "user_reported",
+      "depends_on": [],
+      "entity_match_confidence": null,
+      "attributes": {
+        "low": 2000000.0,
+        "high": 3500000.0,
+        "currency": "INR",
+        "period": "year",
+        "location": "Bengaluru",
+        "role": "Machine Learning Engineer",
+        "experience_min": 2.0,
+        "experience_max": 5.0,
+        "employment_type": null,
+        "source_url": "https://salary-survey.example/ml-engineer-bengaluru",
+        "source_name": null
+      }
+    },
+    {
+      "evidence_id": "ev_f9edf4a91376",
+      "claim_id": "clm_14cee008a2b1",
+      "dimension": "recruiter_identity",
+      "stance": "supports",
+      "source_url": null,
+      "source_type": "recruiter_message",
+      "provider": "derived_analysis",
+      "upstream_source_id": "derived:same:orrin-labs.example",
+      "retrieval_timestamp": "2026-12-11T22:18:25+00:00",
+      "supporting_text": "Recruiter address ines.costa@orrin-labs.example uses the company domain orrin-labs.example. Sender addresses can be spoofed; confirm through an independently found company channel.",
+      "verification_status": "derived",
+      "depends_on": [],
+      "entity_match_confidence": null,
+      "attributes": {
+        "authority": 0.2,
+        "domain": "orrin-labs.example"
+      }
+    }
+  ],
+  "provider_runs": [
+    {
+      "provider": "user_reported_evidence",
+      "status": "success",
+      "detail": "4 user-reported item(s); not independently fetched.",
+      "started_at": "2026-12-11T22:18:24+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [
+        "ev_df1490d424bc",
+        "ev_c23a7bfa7b8b",
+        "ev_b45cb9092cce",
+        "ev_1f4071829665"
+      ],
+      "requests": []
+    },
+    {
+      "provider": "public_salary_reference",
+      "status": "success",
+      "detail": "1 salary reference(s) supplied.",
+      "started_at": "2026-12-11T22:18:24+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [
+        "ev_347a2854cf12"
+      ],
+      "requests": []
+    },
+    {
+      "provider": "job_posting_url",
+      "status": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "started_at": "2026-12-11T22:18:24+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "official_website",
+      "status": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "started_at": "2026-12-11T22:18:24+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "official_careers_page",
+      "status": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "started_at": "2026-12-11T22:18:24+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "greenhouse_board",
+      "status": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "started_at": "2026-12-11T22:18:24+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "lever_postings",
+      "status": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "started_at": "2026-12-11T22:18:24+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "rdap",
+      "status": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "started_at": "2026-12-11T22:18:24+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "dns",
+      "status": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "started_at": "2026-12-11T22:18:24+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "web_search",
+      "status": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "started_at": "2026-12-11T22:18:24+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "linkedin",
+      "status": "access_restricted",
+      "detail": "LinkedIn prohibits automated access without an authorized partner API; RecruitShield does not scrape it, log in, or bypass CAPTCHAs. Check the profile/posting manually and add what you observe as user-reported evidence.",
+      "started_at": "2026-12-11T22:18:24+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "naukri",
+      "status": "access_restricted",
+      "detail": "Naukri prohibits automated access without an authorized partner API; RecruitShield does not scrape it, log in, or bypass CAPTCHAs. Check the profile/posting manually and add what you observe as user-reported evidence.",
+      "started_at": "2026-12-11T22:18:25+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    }
+  ],
+  "signals": [
+    {
+      "kind": "off_platform_channel",
+      "severity": "low",
+      "quote": "WhatsApp",
+      "span": {
+        "start": 49,
+        "end": 57,
+        "text": "WhatsApp"
+      },
+      "source": "recruiter_message",
+      "explanation": "Moving hiring conversations to messaging apps is common in scams but also used by some legitimate recruiters; context only."
+    }
+  ],
+  "identity": [
+    {
+      "dimension": "company_existence",
+      "status": "weakly_supported",
+      "support_weight": 0.54,
+      "contradiction_weight": 0.0,
+      "independent_supporting_origins": 1,
+      "independent_contradicting_origins": 0,
+      "raw_observations": 1,
+      "origin_groups": [
+        {
+          "origin_id": "org_1535c714f173",
+          "evidence_ids": [
+            "ev_df1490d424bc"
+          ],
+          "reasons": [
+            "single observation"
+          ],
+          "authority": 0.54
+        }
+      ],
+      "rationale": []
+    },
+    {
+      "dimension": "vacancy_existence",
+      "status": "weakly_supported",
+      "support_weight": 0.57,
+      "contradiction_weight": 0.0,
+      "independent_supporting_origins": 1,
+      "independent_contradicting_origins": 0,
+      "raw_observations": 1,
+      "origin_groups": [
+        {
+          "origin_id": "org_b92cbe454847",
+          "evidence_ids": [
+            "ev_c23a7bfa7b8b"
+          ],
+          "reasons": [
+            "single observation"
+          ],
+          "authority": 0.57
+        }
+      ],
+      "rationale": []
+    },
+    {
+      "dimension": "recruiter_identity",
+      "status": "weakly_supported",
+      "support_weight": 0.656,
+      "contradiction_weight": 0.0,
+      "independent_supporting_origins": 2,
+      "independent_contradicting_origins": 0,
+      "raw_observations": 2,
+      "origin_groups": [
+        {
+          "origin_id": "org_c87ae6a542d9",
+          "evidence_ids": [
+            "ev_b45cb9092cce"
+          ],
+          "reasons": [
+            "single observation"
+          ],
+          "authority": 0.57
+        },
+        {
+          "origin_id": "org_5a9d211621cf",
+          "evidence_ids": [
+            "ev_f9edf4a91376"
+          ],
+          "reasons": [
+            "single observation"
+          ],
+          "authority": 0.2
+        }
+      ],
+      "rationale": [
+        "Company and vacancy evidence are not transferred to this dimension."
+      ]
+    },
+    {
+      "dimension": "recruiter_authorization",
+      "status": "weakly_supported",
+      "support_weight": 0.57,
+      "contradiction_weight": 0.0,
+      "independent_supporting_origins": 1,
+      "independent_contradicting_origins": 0,
+      "raw_observations": 1,
+      "origin_groups": [
+        {
+          "origin_id": "org_0890b75c1c59",
+          "evidence_ids": [
+            "ev_1f4071829665"
+          ],
+          "reasons": [
+            "single observation"
+          ],
+          "authority": 0.57
+        }
+      ],
+      "rationale": [
+        "Company and vacancy evidence are not transferred to this dimension."
+      ]
+    }
+  ],
+  "contradictions": [],
+  "salary": {
+    "status": "above_range",
+    "offer_monthly": 562500.0,
+    "currency": "INR",
+    "reference_low_monthly": 166666.67,
+    "reference_high_monthly": 291666.67,
+    "deviation_ratio": 1.929,
+    "assumptions": [
+      "Applied 'lpa' multiplier to both ends of the range."
+    ],
+    "reasons": [
+      "Compared against 1 comparable reference(s): https://salary-survey.example/ml-engineer-bengaluru.",
+      "Offer is markedly above comparable references; this warrants verification but is not evidence of fraud."
+    ],
+    "note": "Salary anomalies are contextual indicators only and never establish fraud on their own."
+  },
+  "models": [],
+  "risk": null,
+  "explanations": [],
+  "recommended_steps": [],
+  "limitations": [],
+  "error": "ModuleNotFoundError: No module named 'pandas'"
+}

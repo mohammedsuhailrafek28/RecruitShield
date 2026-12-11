@@ -1,0 +1,124 @@
+{
+  "time": "2026-12-12T02:18:38+0530",
+  "load": {
+    "time": "2026-12-12T02:18:25+0530",
+    "load_seconds": 36.19,
+    "serialization": "chat",
+    "device_map_values": [],
+    "offloaded_modules": {},
+    "mem_after_load": {
+      "allocated_gib": 3.164,
+      "reserved_gib": 3.205,
+      "peak_reserved_gib": 3.205,
+      "device_free_gib": 3.684,
+      "device_total_gib": 7.96,
+      "windows": {
+        "gpu_dedicated_gib": 3.299,
+        "gpu_shared_gib": 1.276,
+        "cpu_pct": 18.4,
+        "note": "max over GPU adapters; shared = system RAM used by the GPU"
+      }
+    },
+    "gpu_during_load": {
+      "samples": 61,
+      "gpu_util_pct": {
+        "median": 0.0,
+        "max": 38.0
+      },
+      "mem_used_mib": {
+        "median": 3118.0,
+        "max": 3572.0
+      },
+      "power_w": {
+        "median": 8.69,
+        "max": 9.3
+      },
+      "sm_clock_mhz": {
+        "median": 1425.0,
+        "max": 48765.0
+      },
+      "pstates": [
+        "P0",
+        "P4",
+        "P5",
+        "P8"
+      ]
+    },
+    "adapter_ok": true,
+    "cuda_mem_fraction": "0.92",
+    "lora_dtype": "float32"
+  },
+  "prompt_tokens": 335,
+  "prefill_plus_1_token_s": {
+    "trained": 0.458,
+    "base": 0.452
+  },
+  "decode_64_trained_lora_fp32": {
+    "tokens": 64,
+    "seconds": 19.736,
+    "tokens_per_s": 3.24,
+    "gpu": {
+      "samples": 34,
+      "gpu_util_pct": {
+        "median": 9.0,
+        "max": 35.0
+      },
+      "mem_used_mib": {
+        "median": 3526.0,
+        "max": 3526.0
+      },
+      "power_w": {
+        "median": 22.32,
+        "max": 37.57
+      },
+      "sm_clock_mhz": {
+        "median": 2835.0,
+        "max": 2835.0
+      },
+      "pstates": [
+        "P4"
+      ]
+    }
+  },
+  "decode_64_base_adapter_disabled": {
+    "tokens": 64,
+    "seconds": 11.166,
+    "tokens_per_s": 5.73,
+    "gpu": {
+      "samples": 19,
+      "gpu_util_pct": {
+        "median": 14.0,
+        "max": 22.0
+      },
+      "mem_used_mib": {
+        "median": 3526.0,
+        "max": 3526.0
+      },
+      "power_w": {
+        "median": 24.81,
+        "max": 31.87
+      },
+      "sm_clock_mhz": {
+        "median": 2827.0,
+        "max": 2835.0
+      },
+      "pstates": [
+        "P4"
+      ]
+    }
+  },
+  "mem_after_decode": {
+    "allocated_gib": 3.172,
+    "reserved_gib": 3.342,
+    "peak_reserved_gib": 3.342,
+    "device_free_gib": 3.535,
+    "device_total_gib": 7.96,
+    "windows": {
+      "gpu_dedicated_gib": 3.447,
+      "gpu_shared_gib": 1.311,
+      "cpu_pct": 28.2,
+      "note": "max over GPU adapters; shared = system RAM used by the GPU"
+    }
+  },
+  "lora_overhead_pct": 43.5
+}

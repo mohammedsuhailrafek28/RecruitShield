@@ -37,6 +37,17 @@ def _load() -> tuple[Any, dict[str, Any]] | None:
 
 
 def predict(job_text: str) -> ModelOutput:
+    """Research-only channel. It must never be able to fail an investigation: any error (missing optional dependency such as
+    pandas/scikit-learn, an unreadable or version-incompatible artifact) is reported as an unavailable channel instead.
+    Phase 4B defect: on a machine with the artifact but without pandas, every investigation with job text failed."""
+    try:
+        return _predict(job_text)
+    except Exception as exc:  # noqa: BLE001
+        return ModelOutput(inference_mode="baseline_ml", available=False,
+                           detail=f"Baseline unavailable on this machine ({type(exc).__name__}). Install the ML extras: pip install -e \"backend[ml]\".")
+
+
+def _predict(job_text: str) -> ModelOutput:
     loaded = _load()
     if loaded is None:
         return ModelOutput(

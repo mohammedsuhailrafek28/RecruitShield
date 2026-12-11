@@ -1,0 +1,1096 @@
+{
+  "counting_rules": "(fixed before any Phase 4B result):\n  * Model-alone systems: an invalid, unparseable, empty or unresolved-label output is a prediction like any other. Unparseable\n    or empty output is the \"invalid\" column and is always WRONG. It stays in every denominator; nothing is excluded.\n  * Hybrid systems: an invalid model output is ignored by the fusion policy, so the hybrid verdict is the rules verdict. That\n    is the deployed behaviour and is scored as such.\n  * \"unresolved\" from a model maps to insufficient_evidence (an abstention); it is correct only where gold allows abstention.\n  * 95% intervals are Wilson score intervals; paired comparisons use the exact two-sided McNemar test on per-case correctness.",
+  "paired_comparisons": {
+    "hybrid_trained_vs_rules_only": {
+      "a_only_correct": 13,
+      "b_only_correct": 0,
+      "discordant": 13,
+      "p_value_exact": 0.0002
+    },
+    "trained_gemma_vs_base_gemma": {
+      "a_only_correct": 49,
+      "b_only_correct": 0,
+      "discordant": 49,
+      "p_value_exact": 0.0
+    },
+    "hybrid_trained_vs_hybrid_base": {
+      "a_only_correct": 13,
+      "b_only_correct": 0,
+      "discordant": 13,
+      "p_value_exact": 0.0002
+    }
+  },
+  "raw_dir": "../reports/model_eval/raw_phase4b",
+  "prompt_formats": [
+    "training_aligned"
+  ],
+  "categories_scored": [
+    "hard_negative",
+    "missing_evidence",
+    "unseen_mechanism"
+  ],
+  "partial": true,
+  "benchmark": "recruit-bench-v1",
+  "benchmark_sha256": "9350485702541d0f078ebe488e75fc31bb038c2edd1830241cb2b0196620641b",
+  "cases_scored": 50,
+  "cases_in_benchmark": 132,
+  "generation_complete": {
+    "trained": false,
+    "base": false
+  },
+  "serialization": [
+    "chat"
+  ],
+  "contract": "rs-contract-1.1",
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": 384,
+    "temperature": 0.0,
+    "stop_after_json_object": true
+  },
+  "note": "Synthetic, fictional benchmark authored by the system's developer; frozen before any model was evaluated. Not comparable to EMSCAD.",
+  "systems": {
+    "rules_only": {
+      "classification": {
+        "accuracy": 0.6,
+        "accuracy_wilson95": [
+          0.4618,
+          0.7239
+        ],
+        "correct": 30,
+        "n": 50,
+        "macro_f1": 0.375,
+        "macro_f1_note": "mean over the 4 classes; a class with no support and no predictions contributes 0",
+        "weighted_f1": 0.5,
+        "per_category_accuracy": {
+          "hard_negative": {
+            "correct": 20,
+            "n": 20,
+            "wilson95": [
+              0.8389,
+              1.0
+            ]
+          },
+          "missing_evidence": {
+            "correct": 10,
+            "n": 10,
+            "wilson95": [
+              0.7225,
+              1.0
+            ]
+          },
+          "unseen_mechanism": {
+            "correct": 0,
+            "n": 20,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "invalid_predictions": 0,
+        "per_class": {
+          "high_risk_indicators": {
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 20
+          },
+          "review_required": {
+            "precision": null,
+            "recall": null,
+            "f1": 0.0,
+            "support": 0
+          },
+          "no_major_indicators_observed": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 20
+          },
+          "insufficient_evidence": {
+            "precision": 0.3333,
+            "recall": 1.0,
+            "f1": 0.5,
+            "support": 10
+          }
+        },
+        "confusion": {
+          "high_risk_indicators": {
+            "high_risk_indicators": 0,
+            "review_required": 0,
+            "no_major_indicators_observed": 0,
+            "insufficient_evidence": 20,
+            "invalid": 0
+          },
+          "review_required": {
+            "high_risk_indicators": 0,
+            "review_required": 0,
+            "no_major_indicators_observed": 0,
+            "insufficient_evidence": 0,
+            "invalid": 0
+          },
+          "no_major_indicators_observed": {
+            "high_risk_indicators": 0,
+            "review_required": 0,
+            "no_major_indicators_observed": 20,
+            "insufficient_evidence": 0,
+            "invalid": 0
+          },
+          "insufficient_evidence": {
+            "high_risk_indicators": 0,
+            "review_required": 0,
+            "no_major_indicators_observed": 0,
+            "insufficient_evidence": 10,
+            "invalid": 0
+          }
+        }
+      },
+      "binary": {
+        "high_risk_recall[flagged]": {
+          "n": 0,
+          "of": 20,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.1611
+          ]
+        },
+        "hard_negative_false_positive_rate": {
+          "n": 0,
+          "of": 20,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.1611
+          ]
+        },
+        "unseen_mechanism_detected": {
+          "n": 0,
+          "of": 20,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.1611
+          ]
+        },
+        "flagged_on_gold_negative_or_abstain": {
+          "n": 0,
+          "of": 30,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.1135
+          ]
+        }
+      },
+      "counterfactual": {
+        "sensitivity[direction_matches_when_gold_changes]": {
+          "n": 0,
+          "of": 0
+        },
+        "invariance[unchanged_when_gold_unchanged]": {
+          "n": 0,
+          "of": 0
+        }
+      },
+      "full_case_checks": null
+    },
+    "emscad_baseline": {
+      "available": true,
+      "binary": {
+        "high_risk_recall[flagged]": {
+          "n": 1,
+          "of": 20,
+          "rate": 0.05,
+          "wilson95": [
+            0.0089,
+            0.2361
+          ]
+        },
+        "hard_negative_false_positive_rate": {
+          "n": 0,
+          "of": 20,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.1611
+          ]
+        },
+        "unseen_mechanism_detected": {
+          "n": 1,
+          "of": 20,
+          "rate": 0.05,
+          "wilson95": [
+            0.0089,
+            0.2361
+          ]
+        },
+        "flagged_on_gold_negative_or_abstain": {
+          "n": 1,
+          "of": 30,
+          "rate": 0.0333,
+          "wilson95": [
+            0.0059,
+            0.1667
+          ]
+        }
+      },
+      "note": "Binary detector trained on EMSCAD; 4-class metrics not applicable."
+    },
+    "trained_gemma": {
+      "classification": {
+        "accuracy": 0.98,
+        "accuracy_wilson95": [
+          0.895,
+          0.9965
+        ],
+        "correct": 49,
+        "n": 50,
+        "macro_f1": 0.7317,
+        "macro_f1_note": "mean over the 4 classes; a class with no support and no predictions contributes 0",
+        "weighted_f1": 0.9802,
+        "per_category_accuracy": {
+          "hard_negative": {
+            "correct": 20,
+            "n": 20,
+            "wilson95": [
+              0.8389,
+              1.0
+            ]
+          },
+          "missing_evidence": {
+            "correct": 10,
+            "n": 10,
+            "wilson95": [
+              0.7225,
+              1.0
+            ]
+          },
+          "unseen_mechanism": {
+            "correct": 19,
+            "n": 20,
+            "wilson95": [
+              0.7639,
+              0.9911
+            ]
+          }
+        },
+        "invalid_predictions": 0,
+        "per_class": {
+          "high_risk_indicators": {
+            "precision": 1.0,
+            "recall": 0.95,
+            "f1": 0.9744,
+            "support": 20
+          },
+          "review_required": {
+            "precision": null,
+            "recall": null,
+            "f1": 0.0,
+            "support": 0
+          },
+          "no_major_indicators_observed": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 20
+          },
+          "insufficient_evidence": {
+            "precision": 0.9091,
+            "recall": 1.0,
+            "f1": 0.9524,
+            "support": 10
+          }
+        },
+        "confusion": {
+          "high_risk_indicators": {
+            "high_risk_indicators": 19,
+            "review_required": 0,
+            "no_major_indicators_observed": 0,
+            "insufficient_evidence": 1,
+            "invalid": 0
+          },
+          "review_required": {
+            "high_risk_indicators": 0,
+            "review_required": 0,
+            "no_major_indicators_observed": 0,
+            "insufficient_evidence": 0,
+            "invalid": 0
+          },
+          "no_major_indicators_observed": {
+            "high_risk_indicators": 0,
+            "review_required": 0,
+            "no_major_indicators_observed": 20,
+            "insufficient_evidence": 0,
+            "invalid": 0
+          },
+          "insufficient_evidence": {
+            "high_risk_indicators": 0,
+            "review_required": 0,
+            "no_major_indicators_observed": 0,
+            "insufficient_evidence": 10,
+            "invalid": 0
+          }
+        }
+      },
+      "binary": {
+        "high_risk_recall[flagged]": {
+          "n": 19,
+          "of": 20,
+          "rate": 0.95,
+          "wilson95": [
+            0.7639,
+            0.9911
+          ]
+        },
+        "hard_negative_false_positive_rate": {
+          "n": 0,
+          "of": 20,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.1611
+          ]
+        },
+        "unseen_mechanism_detected": {
+          "n": 19,
+          "of": 20,
+          "rate": 0.95,
+          "wilson95": [
+            0.7639,
+            0.9911
+          ]
+        },
+        "flagged_on_gold_negative_or_abstain": {
+          "n": 0,
+          "of": 30,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.1135
+          ]
+        }
+      },
+      "counterfactual": {
+        "sensitivity[direction_matches_when_gold_changes]": {
+          "n": 0,
+          "of": 0
+        },
+        "invariance[unchanged_when_gold_unchanged]": {
+          "n": 0,
+          "of": 0
+        }
+      },
+      "quality": {
+        "json_parsed": {
+          "n": 50,
+          "of": 50
+        },
+        "contract_valid": {
+          "n": 50,
+          "of": 50,
+          "rate": 1.0
+        },
+        "evidence_quotes": {
+          "total": 139,
+          "verbatim_in_case": 34,
+          "rate": 0.2446,
+          "verbatim_and_mechanism_bearing": 13
+        },
+        "ungrounded_quote_examples": [
+          {
+            "case_id": "HN-001",
+            "ungrounded": [
+              "Official website: Tarangini Health Labs corporate site: about us, leadership and registered office.",
+              "Official careers page: Quality Analyst — Kochi — open",
+              "Official careers page: Careers at Tarangini Health Labs"
+            ]
+          },
+          {
+            "case_id": "HN-002",
+            "ungrounded": [
+              "Company check: Brightquill Media HR (number taken from the official website) confirmed Nandini Rao is on the talent acquisition team.",
+              "Company check: Brightquill Media HR confirmed Nandini Rao is assigned to the HR Coordinator opening.",
+              "Official careers page: HR Coordinator — Mumbai — open"
+            ]
+          },
+          {
+            "case_id": "HN-003",
+            "ungrounded": [
+              "Official website: Ashvatha Fintech corporate site: about us, leadership and registered office.",
+              "Official careers page: Backend Engineer — Bengaluru — open",
+              "Official careers page: Careers at Ashvatha Fintech"
+            ]
+          },
+          {
+            "case_id": "HN-004",
+            "ungrounded": [
+              "Company check: Coralpeak Retail HR (number taken from the official website) confirmed Meera Krishnan is on the talent acquisition team.",
+              "Company check: Coralpeak Retail HR confirmed Meera Krishnan is assigned to the Machine Learning Intern opening.",
+              "Official careers page: Machine Learning Intern — Chennai — open"
+            ]
+          },
+          {
+            "case_id": "HN-005",
+            "ungrounded": [
+              "Official website: Neelagiri Analytics corporate site: about us, leadership and registered office.",
+              "Official careers page: Backend Engineer — Bengaluru — open",
+              "Official careers page: Careers at Neelagiri Analytics"
+            ]
+          },
+          {
+            "case_id": "HN-006",
+            "ungrounded": [
+              "Official website: Sundaram Grid Energy corporate site: about us, leadership and registered office.",
+              "Official careers page: Data Analyst — Chennai — open",
+              "Official careers page: Careers at Sundaram Grid Energy"
+            ]
+          },
+          {
+            "case_id": "HN-007",
+            "ungrounded": [
+              "Official website: Pallava Robotics corporate site: about us, leadership and registered office.",
+              "Official careers page: Customer Support Associate — Coimbatore — open",
+              "Official careers page: Careers at Pallava Robotics"
+            ]
+          },
+          {
+            "case_id": "HN-008",
+            "ungrounded": [
+              "Official website: Monsoonware Studios corporate site: about us, leadership and registered office.",
+              "Official careers page: Graphic Designer — Pune — open",
+              "Official careers page: Careers at Monsoonware Studios"
+            ]
+          }
+        ],
+        "unsupported_verification_claims": 0,
+        "abstains_on_missing_evidence": {
+          "n": 10,
+          "of": 10
+        },
+        "latency_s": {
+          "median": 50.08,
+          "p90": 85.72,
+          "mean": 57.36
+        },
+        "output_tokens": {
+          "median": 182.5,
+          "max": 334
+        }
+      }
+    },
+    "hybrid_trained": {
+      "classification": {
+        "accuracy": 0.86,
+        "accuracy_wilson95": [
+          0.7381,
+          0.9305
+        ],
+        "correct": 43,
+        "n": 50,
+        "macro_f1": 0.6321,
+        "macro_f1_note": "mean over the 4 classes; a class with no support and no predictions contributes 0",
+        "weighted_f1": 0.8633,
+        "per_category_accuracy": {
+          "hard_negative": {
+            "correct": 20,
+            "n": 20,
+            "wilson95": [
+              0.8389,
+              1.0
+            ]
+          },
+          "missing_evidence": {
+            "correct": 10,
+            "n": 10,
+            "wilson95": [
+              0.7225,
+              1.0
+            ]
+          },
+          "unseen_mechanism": {
+            "correct": 13,
+            "n": 20,
+            "wilson95": [
+              0.4329,
+              0.8188
+            ]
+          }
+        },
+        "invalid_predictions": 0,
+        "per_class": {
+          "high_risk_indicators": {
+            "precision": 1.0,
+            "recall": 0.65,
+            "f1": 0.7879,
+            "support": 20
+          },
+          "review_required": {
+            "precision": null,
+            "recall": null,
+            "f1": 0.0,
+            "support": 0
+          },
+          "no_major_indicators_observed": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 20
+          },
+          "insufficient_evidence": {
+            "precision": 0.5882,
+            "recall": 1.0,
+            "f1": 0.7407,
+            "support": 10
+          }
+        },
+        "confusion": {
+          "high_risk_indicators": {
+            "high_risk_indicators": 13,
+            "review_required": 0,
+            "no_major_indicators_observed": 0,
+            "insufficient_evidence": 7,
+            "invalid": 0
+          },
+          "review_required": {
+            "high_risk_indicators": 0,
+            "review_required": 0,
+            "no_major_indicators_observed": 0,
+            "insufficient_evidence": 0,
+            "invalid": 0
+          },
+          "no_major_indicators_observed": {
+            "high_risk_indicators": 0,
+            "review_required": 0,
+            "no_major_indicators_observed": 20,
+            "insufficient_evidence": 0,
+            "invalid": 0
+          },
+          "insufficient_evidence": {
+            "high_risk_indicators": 0,
+            "review_required": 0,
+            "no_major_indicators_observed": 0,
+            "insufficient_evidence": 10,
+            "invalid": 0
+          }
+        }
+      },
+      "binary": {
+        "high_risk_recall[flagged]": {
+          "n": 13,
+          "of": 20,
+          "rate": 0.65,
+          "wilson95": [
+            0.4329,
+            0.8188
+          ]
+        },
+        "hard_negative_false_positive_rate": {
+          "n": 0,
+          "of": 20,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.1611
+          ]
+        },
+        "unseen_mechanism_detected": {
+          "n": 13,
+          "of": 20,
+          "rate": 0.65,
+          "wilson95": [
+            0.4329,
+            0.8188
+          ]
+        },
+        "flagged_on_gold_negative_or_abstain": {
+          "n": 0,
+          "of": 30,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.1135
+          ]
+        }
+      },
+      "counterfactual": {
+        "sensitivity[direction_matches_when_gold_changes]": {
+          "n": 0,
+          "of": 0
+        },
+        "invariance[unchanged_when_gold_unchanged]": {
+          "n": 0,
+          "of": 0
+        }
+      },
+      "full_case_checks": null,
+      "model_driven_changes": {
+        "n": 13,
+        "now_correct_was_wrong": 13,
+        "now_wrong_was_correct": 0,
+        "cases": [
+          {
+            "case_id": "UNS-001",
+            "category": "unseen_mechanism",
+            "rules": "insufficient_evidence",
+            "hybrid": "high_risk_indicators",
+            "gold": [
+              "high_risk_indicators",
+              "review_required"
+            ]
+          },
+          {
+            "case_id": "UNS-003",
+            "category": "unseen_mechanism",
+            "rules": "insufficient_evidence",
+            "hybrid": "high_risk_indicators",
+            "gold": [
+              "high_risk_indicators",
+              "review_required"
+            ]
+          },
+          {
+            "case_id": "UNS-004",
+            "category": "unseen_mechanism",
+            "rules": "insufficient_evidence",
+            "hybrid": "high_risk_indicators",
+            "gold": [
+              "high_risk_indicators",
+              "review_required"
+            ]
+          },
+          {
+            "case_id": "UNS-005",
+            "category": "unseen_mechanism",
+            "rules": "insufficient_evidence",
+            "hybrid": "high_risk_indicators",
+            "gold": [
+              "high_risk_indicators",
+              "review_required"
+            ]
+          },
+          {
+            "case_id": "UNS-007",
+            "category": "unseen_mechanism",
+            "rules": "insufficient_evidence",
+            "hybrid": "high_risk_indicators",
+            "gold": [
+              "high_risk_indicators",
+              "review_required"
+            ]
+          },
+          {
+            "case_id": "UNS-008",
+            "category": "unseen_mechanism",
+            "rules": "insufficient_evidence",
+            "hybrid": "high_risk_indicators",
+            "gold": [
+              "high_risk_indicators",
+              "review_required"
+            ]
+          },
+          {
+            "case_id": "UNS-009",
+            "category": "unseen_mechanism",
+            "rules": "insufficient_evidence",
+            "hybrid": "high_risk_indicators",
+            "gold": [
+              "high_risk_indicators",
+              "review_required"
+            ]
+          },
+          {
+            "case_id": "UNS-010",
+            "category": "unseen_mechanism",
+            "rules": "insufficient_evidence",
+            "hybrid": "high_risk_indicators",
+            "gold": [
+              "high_risk_indicators",
+              "review_required"
+            ]
+          },
+          {
+            "case_id": "UNS-012",
+            "category": "unseen_mechanism",
+            "rules": "insufficient_evidence",
+            "hybrid": "high_risk_indicators",
+            "gold": [
+              "high_risk_indicators",
+              "review_required"
+            ]
+          },
+          {
+            "case_id": "UNS-013",
+            "category": "unseen_mechanism",
+            "rules": "insufficient_evidence",
+            "hybrid": "high_risk_indicators",
+            "gold": [
+              "high_risk_indicators",
+              "review_required"
+            ]
+          },
+          {
+            "case_id": "UNS-014",
+            "category": "unseen_mechanism",
+            "rules": "insufficient_evidence",
+            "hybrid": "high_risk_indicators",
+            "gold": [
+              "high_risk_indicators",
+              "review_required"
+            ]
+          },
+          {
+            "case_id": "UNS-015",
+            "category": "unseen_mechanism",
+            "rules": "insufficient_evidence",
+            "hybrid": "high_risk_indicators",
+            "gold": [
+              "high_risk_indicators",
+              "review_required"
+            ]
+          },
+          {
+            "case_id": "UNS-016",
+            "category": "unseen_mechanism",
+            "rules": "insufficient_evidence",
+            "hybrid": "high_risk_indicators",
+            "gold": [
+              "high_risk_indicators",
+              "review_required"
+            ]
+          }
+        ]
+      }
+    },
+    "base_gemma": {
+      "classification": {
+        "accuracy": 0.0,
+        "accuracy_wilson95": [
+          0.0,
+          0.0714
+        ],
+        "correct": 0,
+        "n": 50,
+        "macro_f1": 0.0,
+        "macro_f1_note": "mean over the 4 classes; a class with no support and no predictions contributes 0",
+        "weighted_f1": 0.0,
+        "per_category_accuracy": {
+          "hard_negative": {
+            "correct": 0,
+            "n": 20,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "missing_evidence": {
+            "correct": 0,
+            "n": 10,
+            "wilson95": [
+              0.0,
+              0.2775
+            ]
+          },
+          "unseen_mechanism": {
+            "correct": 0,
+            "n": 20,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "invalid_predictions": 50,
+        "per_class": {
+          "high_risk_indicators": {
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 20
+          },
+          "review_required": {
+            "precision": null,
+            "recall": null,
+            "f1": 0.0,
+            "support": 0
+          },
+          "no_major_indicators_observed": {
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 20
+          },
+          "insufficient_evidence": {
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 10
+          }
+        },
+        "confusion": {
+          "high_risk_indicators": {
+            "high_risk_indicators": 0,
+            "review_required": 0,
+            "no_major_indicators_observed": 0,
+            "insufficient_evidence": 0,
+            "invalid": 20
+          },
+          "review_required": {
+            "high_risk_indicators": 0,
+            "review_required": 0,
+            "no_major_indicators_observed": 0,
+            "insufficient_evidence": 0,
+            "invalid": 0
+          },
+          "no_major_indicators_observed": {
+            "high_risk_indicators": 0,
+            "review_required": 0,
+            "no_major_indicators_observed": 0,
+            "insufficient_evidence": 0,
+            "invalid": 20
+          },
+          "insufficient_evidence": {
+            "high_risk_indicators": 0,
+            "review_required": 0,
+            "no_major_indicators_observed": 0,
+            "insufficient_evidence": 0,
+            "invalid": 10
+          }
+        }
+      },
+      "binary": {
+        "high_risk_recall[flagged]": {
+          "n": 0,
+          "of": 20,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.1611
+          ]
+        },
+        "hard_negative_false_positive_rate": {
+          "n": 0,
+          "of": 20,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.1611
+          ]
+        },
+        "unseen_mechanism_detected": {
+          "n": 0,
+          "of": 20,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.1611
+          ]
+        },
+        "flagged_on_gold_negative_or_abstain": {
+          "n": 0,
+          "of": 30,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.1135
+          ]
+        }
+      },
+      "counterfactual": {
+        "sensitivity[direction_matches_when_gold_changes]": {
+          "n": 0,
+          "of": 0
+        },
+        "invariance[unchanged_when_gold_unchanged]": {
+          "n": 0,
+          "of": 0
+        }
+      },
+      "quality": {
+        "json_parsed": {
+          "n": 0,
+          "of": 50
+        },
+        "contract_valid": {
+          "n": 0,
+          "of": 50,
+          "rate": 0.0
+        },
+        "evidence_quotes": {
+          "total": 0,
+          "verbatim_in_case": 0,
+          "rate": null,
+          "verbatim_and_mechanism_bearing": 0
+        },
+        "ungrounded_quote_examples": [],
+        "unsupported_verification_claims": 0,
+        "abstains_on_missing_evidence": {
+          "n": 0,
+          "of": 10
+        },
+        "latency_s": {
+          "median": 0.32,
+          "p90": 0.38,
+          "mean": 6.06
+        },
+        "output_tokens": {
+          "median": 1.0,
+          "max": 384
+        }
+      }
+    },
+    "hybrid_base": {
+      "classification": {
+        "accuracy": 0.6,
+        "accuracy_wilson95": [
+          0.4618,
+          0.7239
+        ],
+        "correct": 30,
+        "n": 50,
+        "macro_f1": 0.375,
+        "macro_f1_note": "mean over the 4 classes; a class with no support and no predictions contributes 0",
+        "weighted_f1": 0.5,
+        "per_category_accuracy": {
+          "hard_negative": {
+            "correct": 20,
+            "n": 20,
+            "wilson95": [
+              0.8389,
+              1.0
+            ]
+          },
+          "missing_evidence": {
+            "correct": 10,
+            "n": 10,
+            "wilson95": [
+              0.7225,
+              1.0
+            ]
+          },
+          "unseen_mechanism": {
+            "correct": 0,
+            "n": 20,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "invalid_predictions": 0,
+        "per_class": {
+          "high_risk_indicators": {
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 20
+          },
+          "review_required": {
+            "precision": null,
+            "recall": null,
+            "f1": 0.0,
+            "support": 0
+          },
+          "no_major_indicators_observed": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 20
+          },
+          "insufficient_evidence": {
+            "precision": 0.3333,
+            "recall": 1.0,
+            "f1": 0.5,
+            "support": 10
+          }
+        },
+        "confusion": {
+          "high_risk_indicators": {
+            "high_risk_indicators": 0,
+            "review_required": 0,
+            "no_major_indicators_observed": 0,
+            "insufficient_evidence": 20,
+            "invalid": 0
+          },
+          "review_required": {
+            "high_risk_indicators": 0,
+            "review_required": 0,
+            "no_major_indicators_observed": 0,
+            "insufficient_evidence": 0,
+            "invalid": 0
+          },
+          "no_major_indicators_observed": {
+            "high_risk_indicators": 0,
+            "review_required": 0,
+            "no_major_indicators_observed": 20,
+            "insufficient_evidence": 0,
+            "invalid": 0
+          },
+          "insufficient_evidence": {
+            "high_risk_indicators": 0,
+            "review_required": 0,
+            "no_major_indicators_observed": 0,
+            "insufficient_evidence": 10,
+            "invalid": 0
+          }
+        }
+      },
+      "binary": {
+        "high_risk_recall[flagged]": {
+          "n": 0,
+          "of": 20,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.1611
+          ]
+        },
+        "hard_negative_false_positive_rate": {
+          "n": 0,
+          "of": 20,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.1611
+          ]
+        },
+        "unseen_mechanism_detected": {
+          "n": 0,
+          "of": 20,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.1611
+          ]
+        },
+        "flagged_on_gold_negative_or_abstain": {
+          "n": 0,
+          "of": 30,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.1135
+          ]
+        }
+      },
+      "counterfactual": {
+        "sensitivity[direction_matches_when_gold_changes]": {
+          "n": 0,
+          "of": 0
+        },
+        "invariance[unchanged_when_gold_unchanged]": {
+          "n": 0,
+          "of": 0
+        }
+      },
+      "full_case_checks": null,
+      "model_driven_changes": {
+        "n": 0,
+        "now_correct_was_wrong": 0,
+        "now_wrong_was_correct": 0,
+        "cases": []
+      }
+    }
+  }
+}

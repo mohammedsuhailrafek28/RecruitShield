@@ -1,0 +1,35 @@
+{
+  "time": "2026-12-12T03:46:22+0530",
+  "categories": [
+    "unseen_mechanism",
+    "hard_negative",
+    "missing_evidence"
+  ],
+  "prompt_format": "training_aligned",
+  "prefill": false,
+  "n_cases": 50,
+  "with_base": true,
+  "schema": false,
+  "mem": {
+    "allocated_gib": 3.172,
+    "reserved_gib": 3.451,
+    "peak_reserved_gib": 3.451,
+    "device_free_gib": 3.426,
+    "device_total_gib": 7.96,
+    "windows": {
+      "gpu_dedicated_gib": 3.556,
+      "gpu_shared_gib": 2.33,
+      "cpu_pct": 16.3,
+      "note": "max over GPU adapters; shared = system RAM used by the GPU"
+    }
+  },
+  "choice": {
+    "rule": "Pre-registered (written before any dev result existed): choose the dev configuration with the most contract-valid outputs; ties -> fewer model-driven verdict changes that became wrong; ties -> training_aligned with free decoding. (Schema-guided decoding was added to the candidate list on 2026-12-12, before any dev result existed.)",
+    "ranking": [
+      "training_aligned",
+      "training_aligned+schema",
+      "evidence_lines"
+    ],
+    "chosen": "training_aligned"
+  }
+}

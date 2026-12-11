@@ -1,0 +1,470 @@
+{
+  "investigation_id": "40a833cef87c4cb8",
+  "created_at": "2026-12-11T22:18:54+00:00",
+  "status": "completed",
+  "progress": [
+    {
+      "step": "claims",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T22:18:54+00:00"
+    },
+    {
+      "step": "claims",
+      "state": "done",
+      "detail": "5 claims, 0 content signals",
+      "at": "2026-12-11T22:18:54+00:00"
+    },
+    {
+      "step": "provider:user_reported_evidence",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T22:18:54+00:00"
+    },
+    {
+      "step": "provider:user_reported_evidence",
+      "state": "no_evidence",
+      "detail": "No user-reported evidence.",
+      "at": "2026-12-11T22:18:54+00:00"
+    },
+    {
+      "step": "provider:public_salary_reference",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T22:18:54+00:00"
+    },
+    {
+      "step": "provider:public_salary_reference",
+      "state": "not_configured",
+      "detail": "No public salary data source is bundled; supply references (with source URLs) to enable comparison.",
+      "at": "2026-12-11T22:18:54+00:00"
+    },
+    {
+      "step": "provider:job_posting_url",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T22:18:54+00:00"
+    },
+    {
+      "step": "provider:job_posting_url",
+      "state": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "at": "2026-12-11T22:18:54+00:00"
+    },
+    {
+      "step": "provider:official_website",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T22:18:54+00:00"
+    },
+    {
+      "step": "provider:official_website",
+      "state": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "at": "2026-12-11T22:18:54+00:00"
+    },
+    {
+      "step": "provider:official_careers_page",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T22:18:54+00:00"
+    },
+    {
+      "step": "provider:official_careers_page",
+      "state": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "at": "2026-12-11T22:18:54+00:00"
+    },
+    {
+      "step": "provider:greenhouse_board",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T22:18:54+00:00"
+    },
+    {
+      "step": "provider:greenhouse_board",
+      "state": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "at": "2026-12-11T22:18:54+00:00"
+    },
+    {
+      "step": "provider:lever_postings",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T22:18:54+00:00"
+    },
+    {
+      "step": "provider:lever_postings",
+      "state": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "at": "2026-12-11T22:18:54+00:00"
+    },
+    {
+      "step": "provider:rdap",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T22:18:54+00:00"
+    },
+    {
+      "step": "provider:rdap",
+      "state": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "at": "2026-12-11T22:18:55+00:00"
+    },
+    {
+      "step": "provider:dns",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T22:18:55+00:00"
+    },
+    {
+      "step": "provider:dns",
+      "state": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "at": "2026-12-11T22:18:55+00:00"
+    },
+    {
+      "step": "provider:web_search",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T22:18:55+00:00"
+    },
+    {
+      "step": "provider:web_search",
+      "state": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "at": "2026-12-11T22:18:55+00:00"
+    },
+    {
+      "step": "provider:linkedin",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T22:18:55+00:00"
+    },
+    {
+      "step": "provider:linkedin",
+      "state": "access_restricted",
+      "detail": "LinkedIn prohibits automated access without an authorized partner API; RecruitShield does not scrape it, log in, or bypass CAPTCHAs. Check the profile/posting manually and add what you observe as user-reported evidence.",
+      "at": "2026-12-11T22:18:55+00:00"
+    },
+    {
+      "step": "provider:naukri",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T22:18:55+00:00"
+    },
+    {
+      "step": "provider:naukri",
+      "state": "access_restricted",
+      "detail": "Naukri prohibits automated access without an authorized partner API; RecruitShield does not scrape it, log in, or bypass CAPTCHAs. Check the profile/posting manually and add what you observe as user-reported evidence.",
+      "at": "2026-12-11T22:18:55+00:00"
+    },
+    {
+      "step": "fusion",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T22:18:55+00:00"
+    },
+    {
+      "step": "fusion",
+      "state": "done",
+      "detail": "",
+      "at": "2026-12-11T22:18:55+00:00"
+    },
+    {
+      "step": "model",
+      "state": "running",
+      "detail": "adaption_trained",
+      "at": "2026-12-11T22:18:55+00:00"
+    },
+    {
+      "step": "model",
+      "state": "done",
+      "detail": "adaption_trained",
+      "at": "2026-12-11T22:19:36+00:00"
+    },
+    {
+      "step": "assessment",
+      "state": "done",
+      "detail": "insufficient_evidence",
+      "at": "2026-12-11T22:19:36+00:00"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "clm_bf50e5e62545",
+      "dimension": "company_existence",
+      "kind": "company_name",
+      "value": "Calder Outfitters",
+      "source": "user_submission",
+      "span": null
+    },
+    {
+      "claim_id": "clm_751bb3c27476",
+      "dimension": "vacancy_existence",
+      "kind": "vacancy_title",
+      "value": "Retail Associate",
+      "source": "user_submission",
+      "span": null
+    },
+    {
+      "claim_id": "clm_d6eb6edcabec",
+      "dimension": "recruiter_identity",
+      "kind": "recruiter_name",
+      "value": "Tom Weber",
+      "source": "recruiter_message",
+      "span": null
+    },
+    {
+      "claim_id": "clm_91dd1028223f",
+      "dimension": "recruiter_identity",
+      "kind": "recruiter_email",
+      "value": "calder.staffing@freemail.example",
+      "source": "recruiter_message",
+      "span": null
+    },
+    {
+      "claim_id": "clm_20377df99dd4",
+      "dimension": "recruiter_authorization",
+      "kind": "claimed_authorization",
+      "value": "Recruiter claims to recruit for Retail Associate at Calder Outfitters",
+      "source": "recruiter_message",
+      "span": null
+    }
+  ],
+  "evidence": [],
+  "provider_runs": [
+    {
+      "provider": "user_reported_evidence",
+      "status": "no_evidence",
+      "detail": "No user-reported evidence.",
+      "started_at": "2026-12-11T22:18:54+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "public_salary_reference",
+      "status": "not_configured",
+      "detail": "No public salary data source is bundled; supply references (with source URLs) to enable comparison.",
+      "started_at": "2026-12-11T22:18:54+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "job_posting_url",
+      "status": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "started_at": "2026-12-11T22:18:54+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "official_website",
+      "status": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "started_at": "2026-12-11T22:18:54+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "official_careers_page",
+      "status": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "started_at": "2026-12-11T22:18:54+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "greenhouse_board",
+      "status": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "started_at": "2026-12-11T22:18:54+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "lever_postings",
+      "status": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "started_at": "2026-12-11T22:18:54+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "rdap",
+      "status": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "started_at": "2026-12-11T22:18:55+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "dns",
+      "status": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "started_at": "2026-12-11T22:18:55+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "web_search",
+      "status": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "started_at": "2026-12-11T22:18:55+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "linkedin",
+      "status": "access_restricted",
+      "detail": "LinkedIn prohibits automated access without an authorized partner API; RecruitShield does not scrape it, log in, or bypass CAPTCHAs. Check the profile/posting manually and add what you observe as user-reported evidence.",
+      "started_at": "2026-12-11T22:18:55+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "naukri",
+      "status": "access_restricted",
+      "detail": "Naukri prohibits automated access without an authorized partner API; RecruitShield does not scrape it, log in, or bypass CAPTCHAs. Check the profile/posting manually and add what you observe as user-reported evidence.",
+      "started_at": "2026-12-11T22:18:55+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    }
+  ],
+  "signals": [],
+  "identity": [
+    {
+      "dimension": "company_existence",
+      "status": "insufficient_evidence",
+      "support_weight": 0.0,
+      "contradiction_weight": 0.0,
+      "independent_supporting_origins": 0,
+      "independent_contradicting_origins": 0,
+      "raw_observations": 0,
+      "origin_groups": [],
+      "rationale": [
+        "Missing evidence is treated as unknown, not as support or contradiction."
+      ]
+    },
+    {
+      "dimension": "vacancy_existence",
+      "status": "insufficient_evidence",
+      "support_weight": 0.0,
+      "contradiction_weight": 0.0,
+      "independent_supporting_origins": 0,
+      "independent_contradicting_origins": 0,
+      "raw_observations": 0,
+      "origin_groups": [],
+      "rationale": [
+        "Missing evidence is treated as unknown, not as support or contradiction."
+      ]
+    },
+    {
+      "dimension": "recruiter_identity",
+      "status": "insufficient_evidence",
+      "support_weight": 0.0,
+      "contradiction_weight": 0.0,
+      "independent_supporting_origins": 0,
+      "independent_contradicting_origins": 0,
+      "raw_observations": 0,
+      "origin_groups": [],
+      "rationale": [
+        "Company and vacancy evidence are not transferred to this dimension.",
+        "Missing evidence is treated as unknown, not as support or contradiction."
+      ]
+    },
+    {
+      "dimension": "recruiter_authorization",
+      "status": "insufficient_evidence",
+      "support_weight": 0.0,
+      "contradiction_weight": 0.0,
+      "independent_supporting_origins": 0,
+      "independent_contradicting_origins": 0,
+      "raw_observations": 0,
+      "origin_groups": [],
+      "rationale": [
+        "Company and vacancy evidence are not transferred to this dimension.",
+        "Missing evidence is treated as unknown, not as support or contradiction."
+      ]
+    }
+  ],
+  "contradictions": [],
+  "salary": null,
+  "models": [
+    {
+      "inference_mode": "rules",
+      "available": true,
+      "label": null,
+      "score": null,
+      "detail": "Deterministic rules and evidence fusion (0 content signal(s)). Decides the risk category.",
+      "warnings": []
+    },
+    {
+      "inference_mode": "baseline_ml",
+      "available": true,
+      "label": null,
+      "score": null,
+      "detail": "No job text supplied to score.",
+      "warnings": []
+    },
+    {
+      "inference_mode": "adaption_trained",
+      "available": true,
+      "label": "high_risk_indicator",
+      "score": null,
+      "detail": "LoRA adapter loaded from RECRUITSHIELD_ADAPTION_CHECKPOINT (must be an Adaption AutoScientist export; verify with scripts/verify_checkpoint.py). Advice is applied under evidence constraints (see risk.model_influence).",
+      "warnings": []
+    }
+  ],
+  "risk": {
+    "category": "insufficient_evidence",
+    "abstained": true,
+    "evidence_coverage": 0.0,
+    "uncertainty": "High: too little independent evidence to assess.",
+    "rationale": [
+      "Only 0 of 4 identity dimensions have resolvable evidence (coverage 0.0).",
+      "Abstaining: missing evidence is not treated as proof of fraud or of legitimacy."
+    ],
+    "decided_by": "rules",
+    "rules_category": "insufficient_evidence",
+    "model_influence": [
+      "adaption_trained: 3 grounded span(s) describe no suspicious mechanism (or are negated) and cannot raise risk (E6).",
+      "adaption_trained: high-risk judgement without a grounded, mechanism-bearing span — not applied (E1/E6).",
+      "adaption_trained: consulted; final category unchanged."
+    ]
+  },
+  "explanations": [
+    "company existence: insufficient evidence — no authoritative evidence.",
+    "vacancy existence: insufficient evidence — no authoritative evidence.",
+    "recruiter identity: insufficient evidence — no authoritative evidence.",
+    "recruiter authorization: insufficient evidence — no authoritative evidence."
+  ],
+  "recommended_steps": [
+    "Confirm the company through an official registry (e.g. MCA for Indian companies) and its official website found independently, not via links in the message.",
+    "Find the same vacancy on the company's official careers page or its public ATS board (Greenhouse/Lever/etc.).",
+    "Look up the recruiter on the company's official channels; contact the company's HR using details you find yourself, not those in the message.",
+    "Ask the company (via an independently obtained contact) to confirm this recruiter or agency is authorized for this specific vacancy."
+  ],
+  "limitations": [
+    "RecruitShield reports indicators and evidence; it does not determine that any real company or recruiter is fraudulent.",
+    "Company domains are supplied by the user; the system does not independently establish which domain is official.",
+    "LinkedIn and Naukri are not accessed automatically (platform terms); their evidence must be entered manually.",
+    "User-reported evidence is not independently fetched and is down-weighted.",
+    "Domain/near-duplicate heuristics can miss paraphrased syndication or merge unrelated boilerplate.",
+    "Authority weights are documented design priors, not calibrated probabilities.",
+    "Live lookups were disabled: only submitted material and user-reported evidence were assessed."
+  ],
+  "error": null
+}

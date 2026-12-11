@@ -163,3 +163,27 @@ def test_server_startup_runs_recovery(tmp_path):
     main.set_store(s)
     with TestClient(main.app) as c:  # lifespan startup
         assert c.get("/api/investigations/zzz").json()["status"] == "failed"
+
+
+def test_missing_optional_dependency_in_baseline_never_fails_the_investigation(monkeypatch):
+    """Phase 4B laptop defect: the EMSCAD artifact was present but pandas was not installed; every investigation with job
+    text failed with ModuleNotFoundError. The research-only channel must degrade to 'unavailable' instead."""
+    import builtins
+    import sys
+
+    from recruitshield.ml import baseline
+
+    real_import = builtins.__import__
+
+    def no_pandas(name, *a, **k):
+        if name == "pandas" or name.startswith("pandas."):
+            raise ModuleNotFoundError("No module named 'pandas'")
+        return real_import(name, *a, **k)
+
+    monkeypatch.delitem(sys.modules, "pandas", raising=False)
+    monkeypatch.setattr(builtins, "__import__", no_pandas)
+    monkeypatch.setattr(baseline, "_load", lambda: (object(), {"threshold": 0.5}))  # artifact present
+    inv = pipeline.run_investigation(InvestigationRequest.model_validate(GOOD), use_model=False)
+    assert inv.status == "completed" and inv.risk is not None
+    ch = next(m for m in inv.models if m.inference_mode == "baseline_ml")
+    assert not ch.available and "ModuleNotFoundError" in ch.detail and ch.label is None
