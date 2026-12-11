@@ -6,8 +6,10 @@ Synthetic, fictional benchmark authored by the system's developer; frozen before
 
 | Metric | rules_only | emscad_baseline | base_gemma | trained_gemma | hybrid_trained | hybrid_base |
 |---|---|---|---|---|---|---|
-| Risk accuracy | 1.000 | n/a | 0.000 | 0.300 | 1.000 | 1.000 |
+| Risk accuracy [95% CI] | 1.000 [0.7225, 1.0] | n/a | 0.000 [0.0, 0.2775] | 0.300 [0.1078, 0.6032] | 1.000 [0.7225, 1.0] | 1.000 [0.7225, 1.0] |
 | Macro F1 (4 classes) | 0.750 | n/a | 0.000 | 0.150 | 0.750 | 0.750 |
+| Weighted F1 | 1.000 | n/a | 0.000 | 0.420 | 1.000 | 1.000 |
+| Invalid model predictions | 0 | n/a | 10 | 6 | 0 | 0 |
 | High-risk recall (flagged) | 1/1 | 0/1 | 0/1 | 0/1 | 1/1 | 1/1 |
 | Hard-negative false positives | n/a | n/a | n/a | n/a | n/a | n/a |
 | Unseen mechanisms detected | n/a | n/a | n/a | n/a | n/a | n/a |
@@ -20,6 +22,21 @@ Synthetic, fictional benchmark authored by the system's developer; frozen before
 | Median latency (s) | n/a | n/a | 0.34 | 97.76 | n/a | n/a |
 | Full case checks passed | n/a | n/a | n/a | n/a | n/a | n/a |
 | Model-driven verdict changes (better/worse) | n/a | n/a | n/a | n/a | 0 (0/0) | 0 (0/0) |
+
+## Paired comparisons (exact McNemar on per-case correctness)
+
+- hybrid_trained_vs_rules_only: A-only correct 0, B-only correct 0, p = 1.0
+- trained_gemma_vs_base_gemma: A-only correct 3, B-only correct 0, p = 0.25
+- hybrid_trained_vs_hybrid_base: A-only correct 0, B-only correct 0, p = 1.0
+
+## Accuracy by category
+
+| Category | rules_only | base_gemma | trained_gemma | hybrid_trained | hybrid_base |
+|---|---|---|---|---|---|
+| recruiter_impersonation | 10/10 | 0/10 | 3/10 | 10/10 | 10/10 |
+
+Counting rules: invalid model outputs stay in every denominator and count as wrong; hybrid systems fall back to rules on invalid output.
+
 
 ## Per-class precision / recall
 

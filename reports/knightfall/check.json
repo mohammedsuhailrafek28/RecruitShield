@@ -1,0 +1,129 @@
+{
+  "time": "2026-12-12T01:08:28+0530",
+  "results": {
+    "B_model_load_failure": {
+      "ok": true,
+      "status": "completed",
+      "decided_by": "rules",
+      "trained_channel": {
+        "inference_mode": "adaption_trained",
+        "available": false,
+        "label": null,
+        "score": null,
+        "detail": "Model call failed: ModuleNotFoundError: No module named 'torch'",
+        "warnings": []
+      },
+      "seconds": 2.36
+    },
+    "C_rules_only_mode": {
+      "ok": true,
+      "status_detail": "The Adaption-trained model is not configured on this server (set RECRUITSHIELD_ADAPTION_CHECKPOINT to the extracted adapter folder).",
+      "decided_by": "rules",
+      "category": "review_required",
+      "seconds": 0.18
+    },
+    "D_short_live_case": {
+      "ok": true,
+      "prompt_words": 172,
+      "rules_only_category": "insufficient_evidence",
+      "recorded_trained_result": "reports/demo/phase4/summary.json (case 06: rules insufficient_evidence -> hybrid high_risk_indicators)",
+      "seconds": 0.01
+    },
+    "E_offline": {
+      "ok": true,
+      "cases": [
+        {
+          "case": "01_genuine_company_impersonating_recruiter",
+          "status": "completed",
+          "category": "review_required",
+          "same_as_offline_mode": true,
+          "provider_statuses": [
+            "access_restricted",
+            "not_configured",
+            "skipped",
+            "success",
+            "unavailable"
+          ]
+        },
+        {
+          "case": "02_copied_listings_false_corroboration",
+          "status": "completed",
+          "category": "insufficient_evidence",
+          "same_as_offline_mode": true,
+          "provider_statuses": [
+            "access_restricted",
+            "not_configured",
+            "skipped",
+            "success"
+          ]
+        },
+        {
+          "case": "03_financial_request",
+          "status": "completed",
+          "category": "high_risk_indicators",
+          "same_as_offline_mode": true,
+          "provider_statuses": [
+            "access_restricted",
+            "no_evidence",
+            "not_configured",
+            "skipped",
+            "unavailable"
+          ]
+        },
+        {
+          "case": "04_legitimate_unusual_process",
+          "status": "completed",
+          "category": "no_major_indicators_observed",
+          "same_as_offline_mode": true,
+          "provider_statuses": [
+            "access_restricted",
+            "not_configured",
+            "skipped",
+            "success",
+            "unavailable"
+          ]
+        },
+        {
+          "case": "05_insufficient_evidence",
+          "status": "completed",
+          "category": "insufficient_evidence",
+          "same_as_offline_mode": true,
+          "provider_statuses": [
+            "access_restricted",
+            "no_evidence",
+            "not_configured",
+            "skipped"
+          ]
+        },
+        {
+          "case": "06_model_contribution_pending",
+          "status": "completed",
+          "category": "insufficient_evidence",
+          "same_as_offline_mode": true,
+          "provider_statuses": [
+            "access_restricted",
+            "no_evidence",
+            "not_configured",
+            "skipped",
+            "unavailable"
+          ]
+        }
+      ],
+      "seconds": 0.18
+    },
+    "F_release_tags": {
+      "ok": true,
+      "tags": {
+        "stable-fallback-v0.2": "78baa23",
+        "v0.3.0": "b93e404",
+        "dataset-final-049031fb": "390fbff"
+      },
+      "seconds": 0.01
+    },
+    "H_recovery_manifest": {
+      "ok": true,
+      "path": "docs/status/RECOVERY_MANIFEST.md",
+      "seconds": 0.0
+    }
+  }
+}

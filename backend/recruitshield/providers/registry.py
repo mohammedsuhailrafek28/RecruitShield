@@ -89,6 +89,27 @@ class DnsProvider:
         except dns.exception.DNSException as exc:
             return ProviderStatus.ERROR, [], str(exc)
 
+    def _resolver_trustworthy(self) -> tuple[bool, str]:
+        """An NXDOMAIN only means "this domain does not exist" if the resolver can see the real DNS. Offline machines,
+        filtering DNS and captive portals answer NXDOMAIN for everything (seen in the ENDGAME offline check, where it turned
+        a legitimate recruiter into a contradiction). Canary: a domain that must exist (default iana.org) has to resolve."""
+        import os
+
+        try:
+            import dns.exception
+            import dns.resolver
+        except ImportError:
+            return False, "dnspython not installed"
+        canary = os.environ.get("RECRUITSHIELD_DNS_CANARY", "iana.org")
+        resolver = self._resolver or dns.resolver.Resolver()
+        try:
+            resolver.resolve(canary, "MX", lifetime=5.0)
+            return True, ""
+        except dns.resolver.NoAnswer:
+            return True, ""  # the name exists; the resolver is answering truthfully
+        except (dns.exception.DNSException, OSError) as exc:
+            return False, f"resolver cannot see public DNS (canary {canary}: {type(exc).__name__})"
+
     def run(self, ctx: InvestigationContext) -> ProviderOutput:
         t0 = time.perf_counter()
         company = ctx.claim("company_domain")
@@ -98,8 +119,13 @@ class DnsProvider:
         if not targets:
             return finish(self.name, ProviderStatus.SKIPPED, "No domains to resolve.", t0)
         evidence, details, statuses = [], [], []
+        trusted: tuple[bool, str] | None = None
         for d in targets:
             st, mx, why = self._mx(d)
+            if why == "NXDOMAIN":
+                trusted = trusted or self._resolver_trustworthy()
+                if not trusted[0]:  # cannot distinguish "does not exist" from "cannot look it up": no evidence either way
+                    st, why = ProviderStatus.UNAVAILABLE, trusted[1]
             statuses.append(st)
             details.append(f"{d}: {st.value}{' ' + why if why else ''}")
             if st == ProviderStatus.SUCCESS:

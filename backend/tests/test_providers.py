@@ -202,3 +202,17 @@ def test_real_careers_page_with_ats_link_accepted_without_apply_wording():
     c = ctx(site({f"{DOM}/careers": (200, html)}))
     out = CareersPageProvider().run(c)
     assert out.run.status == ProviderStatus.SUCCESS and "northwind" in c.discovered["greenhouse"]
+
+
+def test_dns_nxdomain_from_a_blind_resolver_is_not_evidence():
+    """ENDGAME defect: offline/filtering resolvers answer NXDOMAIN for everything; that must not contradict the recruiter."""
+    c = ctx(site({}), recruiter=RecruiterInput(email="hr@nw-fake-mail.example"))
+    out = DnsProvider(FakeResolver({DOM: "NX", "nw-fake-mail.example": "NX", "iana.org": "NX"})).run(c)
+    assert not any(e.stance == Stance.CONTRADICTS for e in out.evidence)
+    assert out.run.status == ProviderStatus.UNAVAILABLE and "cannot see public DNS" in out.run.detail
+
+
+def test_dns_nxdomain_with_healthy_resolver_still_contradicts():
+    c = ctx(site({}), recruiter=RecruiterInput(email="hr@nw-fake-mail.example"))
+    out = DnsProvider(FakeResolver({DOM: ["mx1." + DOM], "nw-fake-mail.example": "NX", "iana.org": ["mx.iana.org"]})).run(c)
+    assert any(e.attributes.get("contradiction_kind") == "nonexistent_email_domain" for e in out.evidence)

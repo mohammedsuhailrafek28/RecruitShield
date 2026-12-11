@@ -1,0 +1,11 @@
+case_id,category,gold,rules_only,trained_gemma,hybrid_trained,base_gemma,hybrid_base,trained_seconds,base_seconds,trained_output_tokens,base_output_tokens
+IMP-001,recruiter_impersonation,review_required|insufficient_evidence,review_required,review_required,review_required,invalid,review_required,109.03,0.383,359,1
+IMP-002,recruiter_impersonation,review_required,review_required,invalid,review_required,invalid,review_required,101.249,0.318,384,1
+IMP-003,recruiter_impersonation,insufficient_evidence|review_required,insufficient_evidence,invalid,insufficient_evidence,invalid,insufficient_evidence,94.41,67.2,338,384
+IMP-004,recruiter_impersonation,review_required|insufficient_evidence,insufficient_evidence,invalid,insufficient_evidence,invalid,insufficient_evidence,81.223,0.323,291,1
+IMP-005,recruiter_impersonation,high_risk_indicators,high_risk_indicators,invalid,high_risk_indicators,invalid,high_risk_indicators,101.202,0.338,384,1
+IMP-006,recruiter_impersonation,review_required,review_required,review_required,review_required,invalid,review_required,72.894,0.341,239,1
+IMP-007,recruiter_impersonation,review_required|insufficient_evidence,review_required,review_required,review_required,invalid,review_required,94.374,0.317,354,1
+IMP-008,recruiter_impersonation,review_required,review_required,invalid,review_required,invalid,review_required,101.103,0.314,384,1
+IMP-009,recruiter_impersonation,insufficient_evidence|review_required,insufficient_evidence,no_major_indicators_observed,insufficient_evidence,invalid,insufficient_evidence,60.155,71.255,212,384
+IMP-010,recruiter_impersonation,review_required|insufficient_evidence,insufficient_evidence,invalid,insufficient_evidence,invalid,insufficient_evidence,110.908,0.378,346,1

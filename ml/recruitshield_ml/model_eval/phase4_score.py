@@ -13,6 +13,14 @@ Systems (same 132 frozen cases, same prompts for both LLM systems):
   5. hybrid_trained    full RecruitShield: rules + trained model under the guarded fusion policy (E1-E6)
      (hybrid_base is also reported, as a control for what the fusion policy does with an untrained model)
 
+Counting rules (fixed before any Phase 4B result):
+  * Model-alone systems: an invalid, unparseable, empty or unresolved-label output is a prediction like any other. Unparseable
+    or empty output is the "invalid" column and is always WRONG. It stays in every denominator; nothing is excluded.
+  * Hybrid systems: an invalid model output is ignored by the fusion policy, so the hybrid verdict is the rules verdict. That
+    is the deployed behaviour and is scored as such.
+  * "unresolved" from a model maps to insufficient_evidence (an abstention); it is correct only where gold allows abstention.
+  * 95% intervals are Wilson score intervals; paired comparisons use the exact two-sided McNemar test on per-case correctness.
+
 Gold risk can be a set of acceptable categories. A prediction is correct if it is in the set. For confusion
 matrices and per-class precision/recall, a correct prediction counts as its own class, and an incorrect one is
 charged to the first listed gold class. The benchmark files are hash-checked and read-only.
@@ -41,6 +49,23 @@ TO_GOLD = {"high_risk_indicator": "high_risk_indicators", "review_required": "re
            "no_major_indicators": "no_major_indicators_observed", "unresolved": "insufficient_evidence"}
 FLAG = {"high_risk_indicators", "review_required"}
 POSITIVE_STATUS = {"supported", "verified", "genuine", "confirmed", "weakly_supported"}
+
+
+_ADVICE: dict[str, dict[str, ModelAdvice]] = {}
+_FUSED: dict[str, dict[str, str | None]] = {}
+
+
+def _write_cases_csv(sub: list[dict[str, Any]], preds: dict[str, dict[str, str | None]], raws: dict[str, dict[str, dict[str, Any]]]) -> None:
+    import csv
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    cols = list(preds)
+    with (OUT / "cases.csv").open("w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["case_id", "category", "gold", *cols, *[f"{k}_seconds" for k in raws if raws[k]], *[f"{k}_output_tokens" for k in raws if raws[k]]])
+        for c in sub:
+            w.writerow([c["case_id"], c["category"], "|".join(c["gold"]["risk"]), *[preds[k].get(c["case_id"]) or "invalid" for k in cols],
+                        *[raws[k][c["case_id"]].get("seconds") for k in raws if raws[k]], *[raws[k][c["case_id"]].get("output_tokens") for k in raws if raws[k]]])
 
 
 class _Fixed:
@@ -82,8 +107,40 @@ def classification(cases: list[dict[str, Any]], preds: dict[str, str | None]) ->
         rec = tp / (tp + fn) if tp + fn else None
         f1 = 2 * prec * rec / (prec + rec) if prec and rec else 0.0
         per[k] = {"precision": None if prec is None else round(prec, 4), "recall": None if rec is None else round(rec, 4), "f1": round(f1, 4), "support": tp + fn}
-    return {"accuracy": round(correct / len(cases), 4), "correct": correct, "n": len(cases),
-            "macro_f1": round(sum(v["f1"] for v in per.values()) / len(CLASSES), 4), "per_class": per, "confusion": cm}
+    sup = sum(v["support"] for v in per.values())
+    by_cat: dict[str, list[int]] = {}
+    for c in cases:
+        by_cat.setdefault(c["category"], [0, 0])
+        by_cat[c["category"]][0] += preds.get(c["case_id"]) in c["gold"]["risk"]
+        by_cat[c["category"]][1] += 1
+    return {"accuracy": round(correct / len(cases), 4), "accuracy_wilson95": wilson(correct, len(cases)), "correct": correct, "n": len(cases),
+            "macro_f1": round(sum(v["f1"] for v in per.values()) / len(CLASSES), 4),
+            "macro_f1_note": "mean over the 4 classes; a class with no support and no predictions contributes 0",
+            "weighted_f1": round(sum(v["f1"] * v["support"] for v in per.values()) / sup, 4) if sup else None,
+            "per_category_accuracy": {k: {"correct": v[0], "n": v[1], "wilson95": wilson(v[0], v[1])} for k, v in sorted(by_cat.items())},
+            "invalid_predictions": sum(1 for c in cases if preds.get(c["case_id"]) not in CLASSES),
+            "per_class": per, "confusion": cm}
+
+
+def wilson(k: int, n: int, z: float = 1.96) -> list[float] | None:
+    if n == 0:
+        return None
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / d
+    return [round(max(0.0, c - h), 4), round(min(1.0, c + h), 4)]
+
+
+def mcnemar(a_correct: list[bool], b_correct: list[bool]) -> dict[str, Any]:
+    """Exact two-sided McNemar test: b = A right & B wrong, c = A wrong & B right."""
+    from math import comb
+
+    b = sum(x and not y for x, y in zip(a_correct, b_correct, strict=True))
+    c = sum(y and not x for x, y in zip(a_correct, b_correct, strict=True))
+    n = b + c
+    p = 1.0 if n == 0 else min(1.0, 2 * sum(comb(n, i) for i in range(0, min(b, c) + 1)) / 2**n)
+    return {"a_only_correct": b, "b_only_correct": c, "discordant": n, "p_value_exact": round(p, 4)}
 
 
 def binary(cases: list[dict[str, Any]], flagged: dict[str, bool]) -> dict[str, Any]:
@@ -93,7 +150,7 @@ def binary(cases: list[dict[str, Any]], flagged: dict[str, bool]) -> dict[str, A
     neg = [c for c in cases if set(c["gold"]["risk"]) <= {"no_major_indicators_observed", "insufficient_evidence"}]
 
     def r(n: int, d: int) -> dict[str, Any]:
-        return {"n": n, "of": d, "rate": round(n / d, 4) if d else None}
+        return {"n": n, "of": d, "rate": round(n / d, 4) if d else None, "wilson95": wilson(n, d)}
 
     return {"high_risk_recall[flagged]": r(sum(flagged[c["case_id"]] for c in pos), len(pos)),
             "hard_negative_false_positive_rate": r(sum(flagged[c["case_id"]] for c in hn), len(hn)),
@@ -206,6 +263,7 @@ def main(argv: list[str] | None = None) -> int:
                                     "counterfactual": counterfactual(sub, mp), "quality": q}
         fused = {c["case_id"]: run_investigation(InvestigationRequest.model_validate(c["request"]), advisor=_Fixed(advice[c["case_id"]])) for c in sub}
         fp = {k: v.risk.category if v.risk else None for k, v in fused.items()}
+        _ADVICE[name], _FUSED[name] = advice, fp
         fs = [score_case(c, fused[c["case_id"]]) for c in sub]
         changes = [c for c in sub if fp[c["case_id"]] != rules_pred[c["case_id"]]]
         systems[f"hybrid_{name}"] = {
@@ -216,7 +274,18 @@ def main(argv: list[str] | None = None) -> int:
                                      "now_wrong_was_correct": sum(fp[c["case_id"]] not in c["gold"]["risk"] and rules_pred[c["case_id"]] in c["gold"]["risk"] for c in changes),
                                      "cases": [{"case_id": c["case_id"], "category": c["category"], "rules": rules_pred[c["case_id"]], "hybrid": fp[c["case_id"]],
                                                 "gold": c["gold"]["risk"]} for c in changes]}}
-    rep = {"raw_dir": str(RAW.relative_to(REPO)) if RAW.is_relative_to(REPO) else str(RAW),
+    preds_by_system = {"rules_only": rules_pred}
+    for name in ("trained", "base"):
+        if f"{name}_gemma" in systems:
+            preds_by_system[f"{name}_gemma"] = {k: TO_GOLD.get(a.risk_label or "") for k, a in _ADVICE[name].items()}
+            preds_by_system[f"hybrid_{name}"] = _FUSED[name]
+    ok = {k: [v.get(c["case_id"]) in c["gold"]["risk"] for c in sub] for k, v in preds_by_system.items()}
+    pairs = [("hybrid_trained", "rules_only"), ("trained_gemma", "base_gemma"), ("hybrid_trained", "hybrid_base")]
+    paired = {f"{a}_vs_{b}": mcnemar(ok[a], ok[b]) for a, b in pairs if a in ok and b in ok}
+    _write_cases_csv(sub, preds_by_system, raws)
+    rep = {"counting_rules": __doc__.split("Counting rules")[1].split("Gold risk")[0].strip() if __doc__ else None,
+           "paired_comparisons": paired,
+           "raw_dir": str(RAW.relative_to(REPO)) if RAW.is_relative_to(REPO) else str(RAW),
            "prompt_formats": sorted({r.get("prompt_format", "evidence_lines") for v in raws.values() for r in v.values()}),
            "categories_scored": sorted({c["category"] for c in sub}), "partial": len(sub) < len(cases),
            "benchmark": manifest["version"], "benchmark_sha256": manifest["sha256"], "cases_scored": len(sub), "cases_in_benchmark": len(cases),
@@ -256,8 +325,10 @@ def render_md(rep: dict[str, Any]) -> str:
             vals.append(str(v))
         lines.append(f"| {label} | " + " | ".join(vals) + " |")
 
-    row("Risk accuracy", lambda s: f"{s['classification']['accuracy']:.3f}")
+    row("Risk accuracy [95% CI]", lambda s: f"{s['classification']['accuracy']:.3f} {s['classification']['accuracy_wilson95']}")
     row("Macro F1 (4 classes)", lambda s: f"{s['classification']['macro_f1']:.3f}")
+    row("Weighted F1", lambda s: f"{s['classification']['weighted_f1']:.3f}")
+    row("Invalid model predictions", lambda s: s["classification"]["invalid_predictions"])
     row("High-risk recall (flagged)", lambda s: _pct(s["binary"]["high_risk_recall[flagged]"]))
     row("Hard-negative false positives", lambda s: _pct(s["binary"]["hard_negative_false_positive_rate"]))
     row("Unseen mechanisms detected", lambda s: _pct(s["binary"]["unseen_mechanism_detected"]))
@@ -270,6 +341,15 @@ def render_md(rep: dict[str, Any]) -> str:
     row("Median latency (s)", lambda s: s["quality"]["latency_s"]["median"])
     row("Full case checks passed", lambda s: _pct(s["full_case_checks"]["overall_case_pass"]))
     row("Model-driven verdict changes (better/worse)", lambda s: f"{s['model_driven_changes']['n']} ({s['model_driven_changes']['now_correct_was_wrong']}/{s['model_driven_changes']['now_wrong_was_correct']})")
+    lines += ["", "## Paired comparisons (exact McNemar on per-case correctness)", ""]
+    lines += [f"- {k}: A-only correct {v['a_only_correct']}, B-only correct {v['b_only_correct']}, p = {v['p_value_exact']}" for k, v in rep.get("paired_comparisons", {}).items()]
+    lines += ["", "## Accuracy by category", ""]
+    cats = sorted({c for k in order if "classification" in S[k] for c in S[k]["classification"]["per_category_accuracy"]})
+    lines += ["| Category | " + " | ".join(k for k in order if "classification" in S[k]) + " |", "|---|" + "---|" * sum("classification" in S[k] for k in order)]
+    for cat in cats:
+        lines.append(f"| {cat} | " + " | ".join(f"{S[k]['classification']['per_category_accuracy'][cat]['correct']}/{S[k]['classification']['per_category_accuracy'][cat]['n']}"
+                                                 for k in order if "classification" in S[k]) + " |")
+    lines += ["", "Counting rules: invalid model outputs stay in every denominator and count as wrong; hybrid systems fall back to rules on invalid output.", ""]
     lines += ["", "## Per-class precision / recall", ""]
     for k in order:
         if "classification" not in S[k]:

@@ -1,4 +1,25 @@
 {
+  "counting_rules": "(fixed before any Phase 4B result):\n  * Model-alone systems: an invalid, unparseable, empty or unresolved-label output is a prediction like any other. Unparseable\n    or empty output is the \"invalid\" column and is always WRONG. It stays in every denominator; nothing is excluded.\n  * Hybrid systems: an invalid model output is ignored by the fusion policy, so the hybrid verdict is the rules verdict. That\n    is the deployed behaviour and is scored as such.\n  * \"unresolved\" from a model maps to insufficient_evidence (an abstention); it is correct only where gold allows abstention.\n  * 95% intervals are Wilson score intervals; paired comparisons use the exact two-sided McNemar test on per-case correctness.",
+  "paired_comparisons": {
+    "hybrid_trained_vs_rules_only": {
+      "a_only_correct": 0,
+      "b_only_correct": 0,
+      "discordant": 0,
+      "p_value_exact": 1.0
+    },
+    "trained_gemma_vs_base_gemma": {
+      "a_only_correct": 3,
+      "b_only_correct": 0,
+      "discordant": 3,
+      "p_value_exact": 0.25
+    },
+    "hybrid_trained_vs_hybrid_base": {
+      "a_only_correct": 0,
+      "b_only_correct": 0,
+      "discordant": 0,
+      "p_value_exact": 1.0
+    }
+  },
   "raw_dir": "reports/model_eval/raw",
   "prompt_formats": [
     "evidence_lines"
@@ -30,9 +51,26 @@
     "rules_only": {
       "classification": {
         "accuracy": 1.0,
+        "accuracy_wilson95": [
+          0.7225,
+          1.0
+        ],
         "correct": 10,
         "n": 10,
         "macro_f1": 0.75,
+        "macro_f1_note": "mean over the 4 classes; a class with no support and no predictions contributes 0",
+        "weighted_f1": 1.0,
+        "per_category_accuracy": {
+          "recruiter_impersonation": {
+            "correct": 10,
+            "n": 10,
+            "wilson95": [
+              0.7225,
+              1.0
+            ]
+          }
+        },
+        "invalid_predictions": 0,
         "per_class": {
           "high_risk_indicators": {
             "precision": 1.0,
@@ -94,22 +132,29 @@
         "high_risk_recall[flagged]": {
           "n": 1,
           "of": 1,
-          "rate": 1.0
+          "rate": 1.0,
+          "wilson95": [
+            0.2065,
+            1.0
+          ]
         },
         "hard_negative_false_positive_rate": {
           "n": 0,
           "of": 0,
-          "rate": null
+          "rate": null,
+          "wilson95": null
         },
         "unseen_mechanism_detected": {
           "n": 0,
           "of": 0,
-          "rate": null
+          "rate": null,
+          "wilson95": null
         },
         "flagged_on_gold_negative_or_abstain": {
           "n": 0,
           "of": 0,
-          "rate": null
+          "rate": null,
+          "wilson95": null
         }
       },
       "counterfactual": {
@@ -130,22 +175,29 @@
         "high_risk_recall[flagged]": {
           "n": 0,
           "of": 1,
-          "rate": 0.0
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.7935
+          ]
         },
         "hard_negative_false_positive_rate": {
           "n": 0,
           "of": 0,
-          "rate": null
+          "rate": null,
+          "wilson95": null
         },
         "unseen_mechanism_detected": {
           "n": 0,
           "of": 0,
-          "rate": null
+          "rate": null,
+          "wilson95": null
         },
         "flagged_on_gold_negative_or_abstain": {
           "n": 0,
           "of": 0,
-          "rate": null
+          "rate": null,
+          "wilson95": null
         }
       },
       "note": "Binary detector trained on EMSCAD; 4-class metrics not applicable."
@@ -153,9 +205,26 @@
     "trained_gemma": {
       "classification": {
         "accuracy": 0.3,
+        "accuracy_wilson95": [
+          0.1078,
+          0.6032
+        ],
         "correct": 3,
         "n": 10,
         "macro_f1": 0.15,
+        "macro_f1_note": "mean over the 4 classes; a class with no support and no predictions contributes 0",
+        "weighted_f1": 0.42,
+        "per_category_accuracy": {
+          "recruiter_impersonation": {
+            "correct": 3,
+            "n": 10,
+            "wilson95": [
+              0.1078,
+              0.6032
+            ]
+          }
+        },
+        "invalid_predictions": 6,
         "per_class": {
           "high_risk_indicators": {
             "precision": null,
@@ -217,22 +286,29 @@
         "high_risk_recall[flagged]": {
           "n": 0,
           "of": 1,
-          "rate": 0.0
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.7935
+          ]
         },
         "hard_negative_false_positive_rate": {
           "n": 0,
           "of": 0,
-          "rate": null
+          "rate": null,
+          "wilson95": null
         },
         "unseen_mechanism_detected": {
           "n": 0,
           "of": 0,
-          "rate": null
+          "rate": null,
+          "wilson95": null
         },
         "flagged_on_gold_negative_or_abstain": {
           "n": 0,
           "of": 0,
-          "rate": null
+          "rate": null,
+          "wilson95": null
         }
       },
       "counterfactual": {
@@ -314,9 +390,26 @@
     "hybrid_trained": {
       "classification": {
         "accuracy": 1.0,
+        "accuracy_wilson95": [
+          0.7225,
+          1.0
+        ],
         "correct": 10,
         "n": 10,
         "macro_f1": 0.75,
+        "macro_f1_note": "mean over the 4 classes; a class with no support and no predictions contributes 0",
+        "weighted_f1": 1.0,
+        "per_category_accuracy": {
+          "recruiter_impersonation": {
+            "correct": 10,
+            "n": 10,
+            "wilson95": [
+              0.7225,
+              1.0
+            ]
+          }
+        },
+        "invalid_predictions": 0,
         "per_class": {
           "high_risk_indicators": {
             "precision": 1.0,
@@ -378,22 +471,29 @@
         "high_risk_recall[flagged]": {
           "n": 1,
           "of": 1,
-          "rate": 1.0
+          "rate": 1.0,
+          "wilson95": [
+            0.2065,
+            1.0
+          ]
         },
         "hard_negative_false_positive_rate": {
           "n": 0,
           "of": 0,
-          "rate": null
+          "rate": null,
+          "wilson95": null
         },
         "unseen_mechanism_detected": {
           "n": 0,
           "of": 0,
-          "rate": null
+          "rate": null,
+          "wilson95": null
         },
         "flagged_on_gold_negative_or_abstain": {
           "n": 0,
           "of": 0,
-          "rate": null
+          "rate": null,
+          "wilson95": null
         }
       },
       "counterfactual": {
@@ -417,9 +517,26 @@
     "base_gemma": {
       "classification": {
         "accuracy": 0.0,
+        "accuracy_wilson95": [
+          0.0,
+          0.2775
+        ],
         "correct": 0,
         "n": 10,
         "macro_f1": 0.0,
+        "macro_f1_note": "mean over the 4 classes; a class with no support and no predictions contributes 0",
+        "weighted_f1": 0.0,
+        "per_category_accuracy": {
+          "recruiter_impersonation": {
+            "correct": 0,
+            "n": 10,
+            "wilson95": [
+              0.0,
+              0.2775
+            ]
+          }
+        },
+        "invalid_predictions": 10,
         "per_class": {
           "high_risk_indicators": {
             "precision": null,
@@ -481,22 +598,29 @@
         "high_risk_recall[flagged]": {
           "n": 0,
           "of": 1,
-          "rate": 0.0
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.7935
+          ]
         },
         "hard_negative_false_positive_rate": {
           "n": 0,
           "of": 0,
-          "rate": null
+          "rate": null,
+          "wilson95": null
         },
         "unseen_mechanism_detected": {
           "n": 0,
           "of": 0,
-          "rate": null
+          "rate": null,
+          "wilson95": null
         },
         "flagged_on_gold_negative_or_abstain": {
           "n": 0,
           "of": 0,
-          "rate": null
+          "rate": null,
+          "wilson95": null
         }
       },
       "counterfactual": {
@@ -545,9 +669,26 @@
     "hybrid_base": {
       "classification": {
         "accuracy": 1.0,
+        "accuracy_wilson95": [
+          0.7225,
+          1.0
+        ],
         "correct": 10,
         "n": 10,
         "macro_f1": 0.75,
+        "macro_f1_note": "mean over the 4 classes; a class with no support and no predictions contributes 0",
+        "weighted_f1": 1.0,
+        "per_category_accuracy": {
+          "recruiter_impersonation": {
+            "correct": 10,
+            "n": 10,
+            "wilson95": [
+              0.7225,
+              1.0
+            ]
+          }
+        },
+        "invalid_predictions": 0,
         "per_class": {
           "high_risk_indicators": {
             "precision": 1.0,
@@ -609,22 +750,29 @@
         "high_risk_recall[flagged]": {
           "n": 1,
           "of": 1,
-          "rate": 1.0
+          "rate": 1.0,
+          "wilson95": [
+            0.2065,
+            1.0
+          ]
         },
         "hard_negative_false_positive_rate": {
           "n": 0,
           "of": 0,
-          "rate": null
+          "rate": null,
+          "wilson95": null
         },
         "unseen_mechanism_detected": {
           "n": 0,
           "of": 0,
-          "rate": null
+          "rate": null,
+          "wilson95": null
         },
         "flagged_on_gold_negative_or_abstain": {
           "n": 0,
           "of": 0,
-          "rate": null
+          "rate": null,
+          "wilson95": null
         }
       },
       "counterfactual": {
