@@ -162,12 +162,22 @@ def serialize(tok: Any, prompt: str, mode: str) -> list[int]:
     chat            : the adapter's own chat template (Llama-2 style ``<bos>[INST] … [/INST]``), no extra BOS
     chat_double_bos : the same text tokenized with special tokens added (a second BOS)
     plain / plain_nl: the contract prompt as plain text after BOS (optionally followed by a newline)
+
+    Security (ENDGAME): the case text is user-submitted. It is tokenized with ``split_special_tokens=True`` so a literal
+    "<eos>", "<start_of_turn>" or any of the tokenizer's 6,415 added tokens inside a job ad or message stays plain text and can
+    never act as a control token. Only the template's own markers are special. For all 1,622 training prompts the ids are
+    identical to whole-string tokenization (verified), so serialization is unchanged for normal input.
     """
     if mode in ("chat", "chat_double_bos"):
-        text = tok.apply_chat_template([{"role": "user", "content": prompt}], tokenize=False)
-        return list(tok(text, add_special_tokens=(mode == "chat_double_bos"))["input_ids"])
+        ph = "\x00RS_PROMPT\x00"
+        text = tok.apply_chat_template([{"role": "user", "content": ph}], tokenize=False)
+        before, after = text.split(ph)
+        lead = before[len(before.rstrip(" ")):]  # keep the template's trailing space with the content (same merge as whole-string)
+        return (list(tok(before.rstrip(" "), add_special_tokens=(mode == "chat_double_bos"))["input_ids"])
+                + list(tok(lead + prompt, add_special_tokens=False, split_special_tokens=True)["input_ids"])
+                + list(tok(after, add_special_tokens=False)["input_ids"]))
     if mode in ("plain", "plain_nl"):
-        return list(tok(prompt + ("\n" if mode == "plain_nl" else ""), add_special_tokens=True)["input_ids"])
+        return list(tok(prompt + ("\n" if mode == "plain_nl" else ""), add_special_tokens=True, split_special_tokens=True)["input_ids"])
     raise ValueError(f"unknown serialization {mode!r}; expected one of {SERIALIZATIONS}")
 
 

@@ -51,6 +51,9 @@ def _preload_model() -> None:
 
 def _recover_interrupted() -> None:
     store().recover_interrupted()
+    days = os.environ.get("RECRUITSHIELD_RETENTION_DAYS")
+    if days:
+        store().purge_older_than(float(days))
 
 
 _store: Store | None = None
@@ -61,6 +64,7 @@ MAX_FIELD = 2_000
 MAX_EVIDENCE_ITEMS = 50
 MAX_EVIDENCE_TEXT = 10_000
 MAX_SALARY_REFS = 50
+MAX_ACTIVE = int(os.environ.get("RECRUITSHIELD_MAX_ACTIVE", "20"))  # pending+running investigations before new ones get 429
 
 
 def _too_large(req: InvestigationRequest) -> str | None:
@@ -123,6 +127,8 @@ def create_investigation(req: InvestigationRequest, background: BackgroundTasks)
         raise HTTPException(413, problem)
     if not (req.job_text.strip() or req.recruiter_message.strip() or req.company_name or req.job_url):
         raise HTTPException(422, "Provide at least a job description, recruiter message, company name or job URL.")
+    if store().active_count() >= MAX_ACTIVE:
+        raise HTTPException(429, "Too many investigations in progress; try again shortly.")
     inv = Investigation(investigation_id=uuid.uuid4().hex[:16], status="pending")
     store().create(inv, req)
     background.add_task(_run, inv.investigation_id, req)

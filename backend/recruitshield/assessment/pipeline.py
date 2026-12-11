@@ -135,7 +135,7 @@ def run_investigation(
         inv.status = "completed"
         step("assessment", "done", inv.risk.category)
     except Exception as exc:  # noqa: BLE001
-        inv.status, inv.error = "failed", f"{type(exc).__name__}: {exc}"
+        inv.status, inv.error = "failed", f"{type(exc).__name__}: {_scrub(str(exc))}"
         step("assessment", "failed", inv.error)
     finally:
         if own_client:

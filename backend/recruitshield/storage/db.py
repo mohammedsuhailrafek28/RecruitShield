@@ -105,6 +105,20 @@ class Store:
                 n += 1
         return n
 
+    def active_count(self) -> int:
+        with self._lock:
+            return int(self._conn.execute("SELECT COUNT(*) FROM investigations WHERE status IN ('pending','running')").fetchone()[0])
+
+    def purge_older_than(self, days: float) -> int:
+        """Delete investigations (requests, results, evidence) older than ``days``. Candidate data is personal data;
+        RECRUITSHIELD_RETENTION_DAYS enables this at server start. Evidence/provider rows cascade."""
+        from datetime import datetime, timedelta, timezone
+
+        cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat(timespec="seconds")  # same format as created_at
+        with self._lock, self._conn:
+            cur = self._conn.execute("DELETE FROM investigations WHERE created_at < ? AND status NOT IN ('pending','running')", (cutoff,))
+            return int(cur.rowcount)
+
     def get(self, investigation_id: str) -> Investigation | None:
         with self._lock:
             row = self._conn.execute("SELECT result_json FROM investigations WHERE investigation_id=?", (investigation_id,)).fetchone()
