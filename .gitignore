@@ -37,3 +37,25 @@ data/scenarios/v2/*
 reports/windows/servers.json
 reports/windows/*.log
 reports/windows/*.err
+# Phase 3D hardening: model weights, archives, keys, local tooling
+*.safetensors
+*.gguf
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.tgz
+*.tar.gz
+adapters/
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+.secrets/
+frontend/.env*.local
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

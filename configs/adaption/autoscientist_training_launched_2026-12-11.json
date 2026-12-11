@@ -1,0 +1,46 @@
+{
+  "_purpose": "Record of the AutoScientist training run as actually launched by Hail on 2026-12-11 (Phase 3D). Values are as reported by Hail from the launch screen. This is a configuration record, not a result: no trained-model metrics exist yet.",
+  "status_at_record_time": "launched (reported by Hail, 2026-12-11 19:19 IST); not monitored or modified from this repository",
+  "run_id": null,
+  "run_id_note": "Not yet recorded. Copy it from the AutoScientist UI and add it here.",
+  "dataset": {
+    "dataset_id": "043ad70a-a9f0-40c9-8d05-c36c559609b6",
+    "name": "recruitshield-final-v2-049031fb",
+    "file": "data/scenarios/v2/dataset_final_train.jsonl",
+    "sha256": "049031fbf8fcd102870ca0489f5c3582c1f0be39b8835b95ae38438c8983bcdf",
+    "rows": 1622,
+    "processing_mode": "raw",
+    "column_mapping": {"prompt": "instruction", "completion": "response"},
+    "upload_evidence": "reports/adaption/phase3c/upload_result.json (status succeeded, row_count 1622, verified true)"
+  },
+  "recipe": {
+    "base_model": "google/gemma-3-4b-pt",
+    "checkpoint_kind": "pretrained (PT), not instruction-tuned (IT)",
+    "training_method": "SFT",
+    "training_type": "lora",
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "n_epochs": 1,
+    "learning_rate": 5e-05,
+    "lora_trainable_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+    "lora_trainable_modules_note": "Seven explicit projection layers (not 'all-linear').",
+    "weight_decay": 0.01,
+    "augmentation_domain_rows": 0,
+    "augmentation_general_rows": 0
+  },
+  "fields_not_restated_at_launch": {
+    "_note": "Hail did not restate these at launch. They are the values in the saved recipe; confirm them against the run page before citing them.",
+    "batch_size": "max",
+    "lora_dropout": 0.0,
+    "lr_scheduler_type": "cosine",
+    "min_lr_ratio": 0.1,
+    "scheduler_num_cycles": 0.5,
+    "warmup_ratio": 0.03,
+    "max_grad_norm": 1.0,
+    "train_on_inputs": false
+  },
+  "differences_from_earlier_records": {
+    "saved_recipe_2026-12-11": "configs/adaption/autoscientist_recipe_2026-12-11.json planned r 32 / alpha 64 / 4 epochs. The launched run used r 16 / alpha 32 / 1 epoch. This file supersedes it as the record of what ran.",
+    "recommend_hyperparams": "reports/adaption/phase3c/recommend_hyperparams.json (Adaption's read-only suggestion) proposed all-linear modules and weight decay 0.0. The launch used seven explicit modules and weight decay 0.01."
+  }
+}

@@ -39,7 +39,7 @@ Load each `demo/cases/*.json` request (paste the fields, or POST it and open the
 - [ ] **Source dependencies:** case 02 shows **3 observations → 1 independent origin** for the vacancy.
 - [ ] **Salary:** case 04 shows the above-range context **and** the note that salary alone never establishes fraud.
 - [ ] **Uncertainty:** case 05 shows the uncertainty text and missing-evidence states.
-- [ ] **Model status:** with no checkpoint, the Adaption-trained channel says **not available**. In mock mode (`RECRUITSHIELD_ADAPTION_MOCK=1`) it says **MOCK, not a trained model**. Never shown as a trained result.
+- [ ] **Model status:** with no checkpoint, the Adaption-trained channel says **not available**. In mock mode (`RECRUITSHIELD_ADAPTION_MODE=mock`) it says **MOCK, not a trained model**. Never shown as a trained result.
 - [ ] **Fictional labelling:** the demo is introduced as fictional examples.
 - [ ] Works at 1280×720 (the recording resolution) and on a laptop browser without console errors.
 - [ ] Polling stops when the investigation completes or fails; failed investigations show the error.

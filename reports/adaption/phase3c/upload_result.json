@@ -1,0 +1,24 @@
+{
+ "sdk_version": "0.21.0",
+ "file": "data/scenarios/v2/dataset_final_train.jsonl",
+ "sha256": "049031fbf8fcd102870ca0489f5c3582c1f0be39b8835b95ae38438c8983bcdf",
+ "rows": 1622,
+ "columns": [
+  "instruction",
+  "response"
+ ],
+ "column_mapping": {
+  "prompt": "instruction",
+  "completion": "response"
+ },
+ "processing_mode": "raw",
+ "dataset_name": "recruitshield-final-v2-049031fb",
+ "api_key_set": true,
+ "dataset_id": "043ad70a-a9f0-40c9-8d05-c36c559609b6",
+ "status": "succeeded",
+ "row_count": 1622,
+ "kind": "uploaded",
+ "configured_column_mapping": null,
+ "error": null,
+ "verified": true
+}
