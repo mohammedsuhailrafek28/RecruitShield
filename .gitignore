@@ -59,3 +59,7 @@ Thumbs.db
 .vscode/
 .idea/
 *.log
+
+# Phase 4 local runtime state
+reports/demo/phase4/*.sqlite3
+models/adaption/*/rs_serialization.json

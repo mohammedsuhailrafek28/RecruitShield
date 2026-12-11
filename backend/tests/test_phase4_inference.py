@@ -1,0 +1,130 @@
+"""Phase 4: text-only Gemma 3 extraction, complete adapter attachment, identical base/trained serving, JSON stop rule.
+
+The heavy tests build a tiny random Gemma 3 (no download) and skip when torch/transformers/peft are not installed."""
+
+import json
+import shutil
+from pathlib import Path
+
+import pytest
+
+from recruitshield.adaption import adapter
+from recruitshield.adaption.inference import _adapter_dir_of, default_serialization, json_object_closed
+
+ROOT = Path(__file__).resolve().parents[2]
+REAL = ROOT / "models" / "adaption" / "38df1a96"
+MODS = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+
+
+def test_json_stop_rule_is_string_aware():
+    assert json_object_closed('{"a": "x}y", "b": {"c": 1}} and then rambling')
+    assert not json_object_closed('{"a": {"b": 1}')
+    assert not json_object_closed("no json here")
+    assert json_object_closed('Sure: {"risk_category": "unresolved"}')
+
+
+def test_zstd_export_is_refused_with_instructions(tmp_path):
+    p = tmp_path / "export.tgz"
+    p.write_bytes(b"\x28\xb5\x2f\xfd" + b"\0" * 16)
+    with pytest.raises(ValueError, match="zstd"):
+        _adapter_dir_of(p)
+    assert adapter.inspect_checkpoint(p)["is_lora_adapter"] is None
+
+
+def test_serialization_default_order(tmp_path, monkeypatch):
+    monkeypatch.delenv("RECRUITSHIELD_ADAPTION_SERIALIZATION", raising=False)
+    assert default_serialization(tmp_path) == "chat"
+    (tmp_path / "rs_serialization.json").write_text(json.dumps({"selected": "plain"}))
+    assert default_serialization(tmp_path) == "plain"
+    monkeypatch.setenv("RECRUITSHIELD_ADAPTION_SERIALIZATION", "chat_double_bos")
+    assert default_serialization(tmp_path) == "chat_double_bos"
+
+
+def _tiny(tmp_path):
+    torch = pytest.importorskip("torch")
+    pytest.importorskip("peft")
+    tr = pytest.importorskip("transformers")
+    if not hasattr(tr, "Gemma3ForConditionalGeneration"):
+        pytest.skip("transformers without Gemma 3")
+    from peft import LoraConfig, get_peft_model
+    from transformers import Gemma3Config, Gemma3ForCausalLM, Gemma3ForConditionalGeneration
+
+    from recruitshield.adaption.inference import text_only_gemma3
+
+    tc = dict(vocab_size=512, hidden_size=64, intermediate_size=128, num_hidden_layers=4, num_attention_heads=2, num_key_value_heads=1,
+              head_dim=32, sliding_window=8, max_position_embeddings=256)
+    vc = dict(hidden_size=32, intermediate_size=64, num_hidden_layers=1, num_attention_heads=2, image_size=28, patch_size=14)
+    torch.manual_seed(0)
+    cfg = Gemma3Config(text_config=tc, vision_config=vc, mm_tokens_per_image=4)
+    cg = Gemma3ForConditionalGeneration(cfg).eval()
+    x = torch.randint(5, 500, (1, 16))
+    with torch.no_grad():
+        ref = cg(input_ids=x).logits
+    txt = text_only_gemma3(cg)
+    ref_model = Gemma3ForCausalLM(cg.config.text_config).eval()
+    ref_model.load_state_dict(txt.state_dict())
+    pm = get_peft_model(ref_model, LoraConfig(r=4, lora_alpha=8, target_modules=MODS, task_type="CAUSAL_LM", init_lora_weights=False))
+    with torch.no_grad():
+        want = pm(input_ids=x).logits
+    d = tmp_path / "adapter"
+    pm.save_pretrained(d)
+    return torch, cfg, txt, x, ref, want, d
+
+
+def test_text_only_extraction_matches_and_adapter_attaches_fully(tmp_path):
+    torch, cfg, txt, x, ref, want, d = _tiny(tmp_path)
+    from peft import PeftModel
+    from transformers import Gemma3ForCausalLM
+
+    from recruitshield.adaption.inference import verify_adapter_loaded
+
+    assert isinstance(txt, Gemma3ForCausalLM)
+    assert txt.lm_head.weight.data_ptr() == txt.model.embed_tokens.weight.data_ptr()
+    with torch.no_grad():
+        assert torch.allclose(txt(input_ids=x).logits, ref, atol=1e-5)
+    m = PeftModel.from_pretrained(txt, str(d), is_trainable=False).eval()
+    chk = verify_adapter_loaded(m, d)
+    assert chk["ok"] and chk["n_missing"] == 0 and chk["lora_modules_attached"] == 4 * 7
+    with torch.no_grad():
+        got = m(input_ids=x).logits
+        with m.disable_adapter():
+            base = m(input_ids=x).logits
+    assert torch.allclose(got, want, atol=1e-5)  # adapter applied exactly as trained
+    assert torch.allclose(base, ref, atol=1e-5)  # disabled adapter == unadapted base model
+    assert (got - base).abs().max() > 1e-3
+
+
+def test_multimodal_layout_would_silently_drop_the_adapter(tmp_path):
+    """Negative control: the reason text_only_gemma3 exists. PEFT only warns; verify_adapter_loaded catches it."""
+    torch, cfg, txt, x, ref, want, d = _tiny(tmp_path)
+    from peft import PeftModel
+    from transformers import Gemma3ForConditionalGeneration
+
+    from recruitshield.adaption.inference import verify_adapter_loaded
+
+    m = PeftModel.from_pretrained(Gemma3ForConditionalGeneration(cfg).eval(), str(d))
+    assert not verify_adapter_loaded(m, d)["ok"]
+
+
+@pytest.mark.skipif(not (REAL / "tokenizer.json").exists(), reason="real adapter export not present (gitignored)")
+def test_real_adapter_tokenizer_serializations():
+    tr = pytest.importorskip("transformers")
+    from recruitshield.adaption.inference import SERIALIZATIONS, serialize, target_ids
+
+    tok = tr.AutoTokenizer.from_pretrained(REAL)
+    got = {m: tok.decode(serialize(tok, "Hello", m)) for m in SERIALIZATIONS}
+    assert got == {"chat": "<bos>[INST] Hello [/INST]", "chat_double_bos": "<bos><bos>[INST] Hello [/INST]", "plain": "<bos>Hello", "plain_nl": "<bos>Hello\n"}
+    assert tok.decode(target_ids(tok, "{}", "chat")) == " {} <eos>"
+    cfg = json.loads((REAL / "adapter_config.json").read_text())
+    assert cfg["r"] == 32 and cfg["lora_alpha"] == 64 and sorted(cfg["target_modules"]) == sorted(MODS)
+
+
+def test_status_reports_real_adapter_honestly(tmp_path, monkeypatch):
+    d = tmp_path / "ckpt"
+    d.mkdir()
+    (d / "adapter_config.json").write_text(json.dumps({"base_model_name_or_path": "x/base", "peft_type": "LORA", "r": 32, "lora_alpha": 64}))
+    (d / "adapter_model.safetensors").write_bytes(b"\0")
+    monkeypatch.setenv("RECRUITSHIELD_ADAPTION_CHECKPOINT", str(d))
+    out = adapter.trained_model_output()
+    assert "r=32" in out.detail and "alpha=64" in out.detail
+    shutil.rmtree(d)

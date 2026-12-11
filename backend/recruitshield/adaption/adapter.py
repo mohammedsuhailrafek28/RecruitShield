@@ -110,6 +110,10 @@ def inspect_checkpoint(path: Path) -> dict[str, Any]:
     names: list[str]
     cfg: dict[str, Any] | None = None
     if path.is_file():
+        with path.open("rb") as fh:
+            if fh.read(4) == b"\x28\xb5\x2f\xfd":
+                return {"files": [], "is_lora_adapter": None, "base_model": None, "peft_type": None,
+                        "error": "zstd-compressed archive (Adaption export format): extract it and point to the folder"}
         with tarfile.open(path, "r:gz") as tf:
             names = tf.getnames()
             member = next((m for m in tf.getmembers() if m.name.endswith("adapter_config.json")), None)
@@ -125,6 +129,8 @@ def inspect_checkpoint(path: Path) -> dict[str, Any]:
         "is_lora_adapter": any(n.endswith("adapter_model.safetensors") for n in names),
         "base_model": (cfg or {}).get("base_model_name_or_path"),
         "peft_type": (cfg or {}).get("peft_type"),
+        "lora_r": (cfg or {}).get("r"),
+        "lora_alpha": (cfg or {}).get("lora_alpha"),
     }
 
 
@@ -132,13 +138,20 @@ def trained_model_output() -> ModelOutput:
     ckpt = os.environ.get("RECRUITSHIELD_ADAPTION_CHECKPOINT")
     if not ckpt:
         return ModelOutput(inference_mode="adaption_trained", available=False,
-                           detail="No Adaption-trained model is available yet (dataset generation in progress; no AutoScientist run authorized).")
+                           detail="The Adaption-trained model is not configured on this server (set RECRUITSHIELD_ADAPTION_CHECKPOINT to the extracted adapter folder).")
     p = Path(ckpt)
     if not p.exists():
         return ModelOutput(inference_mode="adaption_trained", available=False, detail=f"Checkpoint path {p} does not exist.")
     info = inspect_checkpoint(p)
-    return ModelOutput(
-        inference_mode="adaption_trained", available=False,
-        detail=(f"Checkpoint present (base model: {info['base_model'] or 'unknown'}, LoRA: {info['is_lora_adapter']}) but local inference "
-                "is not yet implemented: Adaption does not document a serving path for downloaded checkpoints."),
-    )
+    if not info.get("is_lora_adapter"):
+        return ModelOutput(inference_mode="adaption_trained", available=False, detail=f"Checkpoint at {p.name} is not a usable LoRA adapter: {info.get('error', 'no adapter_model.safetensors')}.")
+    import importlib.util
+
+    missing = [m for m in ("torch", "transformers", "peft") if importlib.util.find_spec(m) is None]
+    base = os.environ.get("RECRUITSHIELD_ADAPTION_BASE_MODEL") or info["base_model"]
+    desc = f"Adaption AutoScientist LoRA (r={info.get('lora_r')}, alpha={info.get('lora_alpha')}) on {base}"
+    if missing:
+        return ModelOutput(inference_mode="adaption_trained", available=False,
+                           detail=f"{desc}: checkpoint present, but inference dependencies are missing ({', '.join(missing)}). Install backend[inference].")
+    return ModelOutput(inference_mode="adaption_trained", available=True,
+                       detail=f"{desc}: checkpoint present and local inference configured. Each investigation reports whether the model actually ran.")

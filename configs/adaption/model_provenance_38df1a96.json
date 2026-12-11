@@ -1,0 +1,133 @@
+{
+  "_purpose": "Provenance of the Adaption-trained model, verified from the downloaded export on 2026-12-11 (Phase 4). Facts only; derived figures are marked.",
+  "model_name": "adaption_gemma_3_4b_pt_recruitshield_final_v2_0_38df1a96",
+  "run_id": null,
+  "run_id_note": "Not in the export. Record with scripts/adaption_run_info.py (read-only) -> reports/adaption/phase4/run_info.json.",
+  "export": {
+    "filename": "adaption_gemma_3_4b_pt_recruitshield_final_v2_0_38df1a96.tgz",
+    "bytes": 225351451,
+    "sha256": "cadca82a64c9389eb00b6fa1a8bed9aad626b8a88e9ce6ab68f7beee939fe860",
+    "format": "zstd-compressed tar (despite the .tgz extension); 10 members, relative paths, no links",
+    "original_location": "C:\\Users\\HAIL\\Downloads (left unchanged)",
+    "extracted_to": "models/adaption/38df1a96/ (gitignored)",
+    "member_sha256": {
+      "README.md": "4bbf0c0fdf1f439dd1480a8ae85d343fda875cdc902a6bd742588c967bb1b6b3",
+      "adapter_config.json": "e8eaa81ea44440add21cb51d2fdf1fc51073ff068426aa2d276e32b3c618ebc1",
+      "adapter_model.safetensors": "074b768462a0d0885112a5bad4997f0147308f3bb8b7ba0206428b985d13c258",
+      "chat_template.jinja": "cad4a1c21dd417990af9bb25f51b064555fdd99841bccc65f5f7abe61773f5e6",
+      "config.json": "baba9081b9697ad4e6ce87a554741b497250b3f38c052cb971673fe7f45f041f",
+      "special_tokens_map.json": "5136a9b1a4a6ed4beef90a45520b0511ee7ab5638b5957ef51c6354007f823e0",
+      "tokenizer.json": "daab2354f8a74e70d70b4d1f804939b68a8c9624dd06cb7858e52dd8970e9726",
+      "tokenizer_config.json": "728ba7ad9036ddb78fe7e8fda6bd45a12b8b37677f27f96d480f6ec5ad5834ac",
+      "trainer_state.json": "79ccbb392b579428f12bd3289e2b2e2a471338057292cbe7e2436b2a7c89f418"
+    }
+  },
+  "evaluation_export": {
+    "filename": "win-rates.png",
+    "bytes": 75023,
+    "sha256": "00abc0f8e9df15be7591bc7dff7303a9eb19e1188a97b26c0f7a02249612a931",
+    "content": "bar chart 'AutoScientist Win Rate — On your dataset': base 2, adapted 98 (rounded). No sample size, judge or method in the file."
+  },
+  "dataset": {
+    "name": "recruitshield-final-v2-049031fb",
+    "dataset_id": "043ad70a-a9f0-40c9-8d05-c36c559609b6",
+    "rows": 1622,
+    "sha256": "049031fbf8fcd102870ca0489f5c3582c1f0be39b8835b95ae38438c8983bcdf",
+    "processing_mode": "raw",
+    "column_mapping": {
+      "prompt": "instruction",
+      "completion": "response"
+    }
+  },
+  "checkpoint_type": "PEFT LoRA adapter (adapter_config.json + adapter_model.safetensors); not merged weights",
+  "adapter_config": {
+    "peft_type": "LORA",
+    "task_type": "CAUSAL_LM",
+    "r": 32,
+    "lora_alpha": 64,
+    "lora_dropout": 0.05,
+    "use_dora": false,
+    "use_rslora": false,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "base_model_name_or_path": "togethercomputer/gemma-3-4b-pt"
+  },
+  "tensor_verification": {
+    "tensors": 476,
+    "dtype": "F32",
+    "lora_A_rank": "32 for all 238 lora_A",
+    "modules": "7 projection types x 34 layers (0-33), 2 tensors each",
+    "all_finite": true,
+    "zero_lora_B": 0,
+    "lora_B_frobenius_norm": "min 0.124, median 0.244, max 0.595 (non-zero: trained)",
+    "header_and_size_consistent": true
+  },
+  "base_model": {
+    "named_in_adapter": "togethercomputer/gemma-3-4b-pt (Hugging Face API returned 401: private or not public)",
+    "served_as": "google/gemma-3-4b-pt (public, gated, licence 'gemma'), text model extracted as Gemma3ForCausalLM",
+    "compatibility_basis": "export config.json is Gemma3ForCausalLM/gemma3_text (34 layers, hidden 2560, 8 heads, 4 KV heads, head_dim 256, vocab 262208); the GPU run compares these fields with the loaded google model and refuses to continue on any mismatch",
+    "checkpoint_kind": "pretrained (PT). Not instruction-tuned; no IT checkpoint is used."
+  },
+  "serialization": {
+    "exported_chat_template": "Llama-2 style '<bos>[INST] {prompt} [/INST] {response} <eos>' (chat_template.jinja)",
+    "sdk_note": "Adaption SDK 0.21.0: raw datasets are encoded with data_format 'chat' by default",
+    "inference_choice": "decided by the training-row probe in scripts/phase4_gpu_run.py (reports/gpu/phase4_serialization_probe.json)"
+  },
+  "trainer_state": {
+    "epochs": 4.0,
+    "global_step": 84,
+    "train_batch_size_per_device": 1,
+    "peak_learning_rate": 0.0001,
+    "final_learning_rate": 1.0033842137309648e-05,
+    "first_train_loss": 0.67138671875,
+    "final_train_loss": 0.002239912748336792,
+    "eval_every_steps": 16,
+    "eval_loss": [
+      {
+        "step": 20,
+        "eval_loss": 0.04031
+      },
+      {
+        "step": 36,
+        "eval_loss": 0.01661
+      },
+      {
+        "step": 52,
+        "eval_loss": 0.00895
+      },
+      {
+        "step": 68,
+        "eval_loss": 0.00724
+      },
+      {
+        "step": 84,
+        "eval_loss": 0.0067
+      }
+    ],
+    "eval_set_size_estimate": "about 7 rows (derived: eval_runtime 0.33 s x 21 samples/s); not stated in the export",
+    "nan_loss_batches": 0,
+    "total_flos": 7.445540475450163e+16,
+    "transformers_version_at_training": "5.13.0 (config.json)"
+  },
+  "hyperparameters_discrepancy": {
+    "recorded_at_launch": "r16, alpha 32, 1 epoch, LR 5e-5, weight decay 0.01 (configs/adaption/autoscientist_training_launched_2026-12-11.json, as reported by the user)",
+    "in_the_exported_artifact": "r32, alpha 64, dropout 0.05, 4 epochs (84 steps), peak LR 1e-4",
+    "explanation": "Adaption SDK 0.21.0 documents that an AutoScientist run is an iterative loop (default 3 iterations) and that best_hyperparams are 'the ones the downloadable artifact was trained with'. The artifact is therefore the best iteration, whose settings differ from the launch inputs. Confirm with run_info.json (best_hyperparams).",
+    "weight_decay_in_artifact": "not recorded in the export"
+  },
+  "platform_reported": {
+    "gain": "97.7% (user-reported; definition not in the export)",
+    "win_rate_rounded": {
+      "base": 2,
+      "adapted": 98
+    },
+    "training_cost_quoted": "zero credits (user-reported)"
+  }
+}

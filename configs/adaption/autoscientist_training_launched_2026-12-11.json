@@ -10,7 +10,10 @@
     "sha256": "049031fbf8fcd102870ca0489f5c3582c1f0be39b8835b95ae38438c8983bcdf",
     "rows": 1622,
     "processing_mode": "raw",
-    "column_mapping": {"prompt": "instruction", "completion": "response"},
+    "column_mapping": {
+      "prompt": "instruction",
+      "completion": "response"
+    },
     "upload_evidence": "reports/adaption/phase3c/upload_result.json (status succeeded, row_count 1622, verified true)"
   },
   "recipe": {
@@ -22,7 +25,15 @@
     "lora_alpha": 32,
     "n_epochs": 1,
     "learning_rate": 5e-05,
-    "lora_trainable_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+    "lora_trainable_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
     "lora_trainable_modules_note": "Seven explicit projection layers (not 'all-linear').",
     "weight_decay": 0.01,
     "augmentation_domain_rows": 0,
@@ -42,5 +53,10 @@
   "differences_from_earlier_records": {
     "saved_recipe_2026-12-11": "configs/adaption/autoscientist_recipe_2026-12-11.json planned r 32 / alpha 64 / 4 epochs. The launched run used r 16 / alpha 32 / 1 epoch. This file supersedes it as the record of what ran.",
     "recommend_hyperparams": "reports/adaption/phase3c/recommend_hyperparams.json (Adaption's read-only suggestion) proposed all-linear modules and weight decay 0.0. The launch used seven explicit modules and weight decay 0.01."
+  },
+  "phase4_correction": {
+    "note": "The downloaded artifact was trained with different hyperparameters than recorded here (r32/alpha64/4 epochs/peak LR 1e-4). AutoScientist iterates and exports its best iteration. See configs/adaption/model_provenance_38df1a96.json. This file remains the record of the launch inputs only.",
+    "model_name": "adaption_gemma_3_4b_pt_recruitshield_final_v2_0_38df1a96",
+    "status": "succeeded (user-reported)"
   }
 }
