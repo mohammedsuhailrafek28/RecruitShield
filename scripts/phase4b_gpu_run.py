@@ -88,6 +88,35 @@ class GpuSampler:
                 "pstates": sorted({s[4] for s in self.samples if len(s) > 4})}
 
 
+def windows_counters() -> dict[str, Any]:
+    """Windows performance counters: dedicated vs SHARED GPU memory (shared = system RAM used by the GPU) and CPU load.
+    This is how the Phase 4 question "was 12.98 GiB reserved real spill?" is answered by measurement. Non-Windows: {}."""
+    if os.name != "nt":
+        return {}
+    paths = [r"\GPU Adapter Memory(*)\Dedicated Usage", r"\GPU Adapter Memory(*)\Shared Usage", r"\Processor(_Total)\% Processor Time"]
+    try:
+        r = subprocess.run(["typeperf", *paths, "-sc", "1"], capture_output=True, text=True, timeout=20)
+        lines = [x for x in r.stdout.splitlines() if x.startswith('"')]
+        head, vals = [h.strip('"') for h in lines[0].split('","')], [v.strip('"') for v in lines[1].split('","')]
+        ded = shr = 0.0
+        cpu = None
+        for h, v in zip(head[1:], vals[1:], strict=False):
+            try:
+                f = float(v)
+            except ValueError:
+                continue
+            if "Dedicated Usage" in h:
+                ded = max(ded, f)
+            elif "Shared Usage" in h:
+                shr = max(shr, f)
+            elif "Processor Time" in h:
+                cpu = f
+        return {"gpu_dedicated_gib": round(ded / 2**30, 3), "gpu_shared_gib": round(shr / 2**30, 3), "cpu_pct": None if cpu is None else round(cpu, 1),
+                "note": "max over GPU adapters; shared = system RAM used by the GPU"}
+    except Exception as exc:  # noqa: BLE001
+        return {"error": f"{type(exc).__name__}: {exc}"}
+
+
 def mem() -> dict[str, float]:
     import torch
 
@@ -96,7 +125,7 @@ def mem() -> dict[str, float]:
     free, total = torch.cuda.mem_get_info()
     return {"allocated_gib": round(torch.cuda.memory_allocated() / 2**30, 3), "reserved_gib": round(torch.cuda.memory_reserved() / 2**30, 3),
             "peak_reserved_gib": round(torch.cuda.max_memory_reserved() / 2**30, 3), "device_free_gib": round(free / 2**30, 3),
-            "device_total_gib": round(total / 2**30, 3)}
+            "device_total_gib": round(total / 2**30, 3), "windows": windows_counters()}
 
 
 def load() -> Any:
@@ -192,7 +221,7 @@ def stage_dev(adv: Any, configs: list[str], categories: list[str] | None = None)
     cases = [c for c in dev_cases() if not categories or c["category"] in categories]
     summary: dict[str, Any] = {"time": now(), "n_cases": len(cases), "categories": categories or "all", "choice_rule": CHOICE_RULE, "configs": {}}
     for cfg in configs:
-        fmt, prefill = (cfg.split("+")[0], cfg.endswith("+prefill"))
+        fmt, prefill, schema = cfg.split("+")[0], "+prefill" in cfg, "+schema" in cfg
         adv.prefill = prefill
         path = OUT / f"dev_{cfg.replace('+', '_')}.jsonl"
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -202,8 +231,9 @@ def stage_dev(adv: Any, configs: list[str], categories: list[str] | None = None)
                 if c["case_id"] in done:
                     continue
                 prompt = prompt_for(c["request"], fmt)
-                r = adv.generate_with_stats(prompt, use_adapter=True)
+                r = adv.generate_schema_guided(prompt, use_adapter=True) if schema else adv.generate_with_stats(prompt, use_adapter=True)
                 rec = {"case_id": c["case_id"], "category": c["category"], "gold": c["gold"]["risk"], "prompt_format": fmt, "prefill": prefill,
+                       "decoding": "schema" if schema else "free", "enum_scores": r.get("enum_scores"),
                        "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(), "output": r["text"], "prompt_tokens": r["prompt_tokens"],
                        "output_tokens": r["output_tokens"], "seconds": r["seconds"], **score_one(c, r["text"], r["output_tokens"])}
                 with path.open("a", encoding="utf-8") as fh:
@@ -255,18 +285,19 @@ def render(s: dict[str, Any]) -> str:
 
 # ---------------------------------------------------------------- frozen subsets (after the dev choice)
 CHOICE_RULE = ("Pre-registered (written before any dev result existed): choose the dev configuration with the most contract-valid outputs; "
-               "ties -> fewer model-driven verdict changes that became wrong; ties -> training_aligned without prefill.")
+               "ties -> fewer model-driven verdict changes that became wrong; ties -> training_aligned with free decoding. "
+               "(Schema-guided decoding was added to the candidate list on 2026-12-12, before any dev result existed.)")
 
 
-def choose_from_dev() -> tuple[str, bool, dict[str, Any]]:
+def choose_from_dev() -> tuple[str, bool, bool, dict[str, Any]]:
     s = json.loads((OUT / "dev_summary.json").read_text(encoding="utf-8"))["configs"]
-    order = sorted(s, key=lambda k: (-s[k]["contract_valid"], s[k]["hybrid_changed_now_wrong"], k != "training_aligned"))
+    order = sorted(s, key=lambda k: (-s[k]["contract_valid"], s[k]["hybrid_changed_now_wrong"], k != "training_aligned", "+schema" in k))
     best = order[0]
-    return best.split("+")[0], best.endswith("+prefill"), {"rule": CHOICE_RULE, "ranking": order, "chosen": best}
+    return best.split("+")[0], "+prefill" in best, "+schema" in best, {"rule": CHOICE_RULE, "ranking": order, "chosen": best}
 
 
-def stage_frozen(adv: Any, categories: list[str], fmt: str, with_base: bool) -> None:
-    print(f"== frozen RECRUIT-BENCH v1 subset {categories} (prompt {fmt}, prefill {adv.prefill}); configuration fixed on dev beforehand")
+def stage_frozen(adv: Any, categories: list[str], fmt: str, with_base: bool, schema: bool = False) -> None:
+    print(f"== frozen RECRUIT-BENCH v1 subset {categories} (prompt {fmt}, prefill {adv.prefill}, schema {schema}); configuration fixed on dev beforehand")
     from recruitshield_ml.bench.evaluate import load_frozen
 
     cases = [c for c in load_frozen() if c["category"] in categories]
@@ -280,21 +311,22 @@ def stage_frozen(adv: Any, categories: list[str], fmt: str, with_base: bool) -> 
         for s, use in systems:
             if c["case_id"] in done[s]:
                 continue
-            r = adv.generate_with_stats(prompt, use_adapter=use)
-            rec = {"case_id": c["case_id"], "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(), "output": r["text"], "prompt_tokens": r["prompt_tokens"],
+            r = adv.generate_schema_guided(prompt, use_adapter=use) if schema else adv.generate_with_stats(prompt, use_adapter=use)
+            rec = {"case_id": c["case_id"], "decoding": "schema" if schema else "free", "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(), "output": r["text"], "prompt_tokens": r["prompt_tokens"],
                    "output_tokens": r["output_tokens"], "seconds": r["seconds"], "serialization": r["serialization"], "system": s, "prompt_format": fmt,
                    "prefill": r["prefill"], "lora_dtype": os.environ.get("RECRUITSHIELD_LORA_DTYPE", "float32")}
             with files[s].open("a", encoding="utf-8") as fh:
                 fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
         print(f"  [{i}/{len(cases)}] {c['case_id']} {c['category']}  elapsed {(time.time() - t0) / 60:.1f} min")
     dump(GPU / "phase4b_frozen_run.json", {"time": now(), "categories": categories, "prompt_format": fmt, "prefill": adv.prefill, "n_cases": len(cases),
-                                           "with_base": with_base, "mem": mem(), "choice": getattr(adv, "_choice", None)})
+                                           "with_base": with_base, "schema": schema, "mem": mem(), "choice": getattr(adv, "_choice", None)})
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("stage", choices=["profile", "dev", "frozen", "all"])
-    ap.add_argument("--configs", default="training_aligned,evidence_lines", help="comma list; append +prefill to a format to test JSON prefill")
+    ap.add_argument("--configs", default="training_aligned,evidence_lines,training_aligned+schema",
+                    help="comma list; append +prefill (JSON prefill) or +schema (schema-guided slot decoding) to a format")
     ap.add_argument("--categories", default="unseen_mechanism,hard_negative,missing_evidence")
     ap.add_argument("--format", default="auto", help="frozen stage: 'auto' applies the pre-registered rule to dev_summary.json")
     ap.add_argument("--dev-categories", default="", help="dev stage: restrict to these categories (comma list) to save time")
@@ -307,12 +339,12 @@ def main(argv: list[str] | None = None) -> int:
     if a.stage in ("dev", "all"):
         stage_dev(adv, a.configs.split(","), [x for x in a.dev_categories.split(",") if x])
     if a.stage == "frozen":
-        fmt, prefill = a.format, a.prefill
+        fmt, prefill, schema = a.format, a.prefill, False
         if fmt == "auto":
-            fmt, prefill, adv._choice = choose_from_dev()
+            fmt, prefill, schema, adv._choice = choose_from_dev()
             print(f"  dev choice: {adv._choice['chosen']} ({adv._choice['rule']})")
         adv.prefill = prefill
-        stage_frozen(adv, a.categories.split(","), fmt, with_base=not a.no_base)
+        stage_frozen(adv, a.categories.split(","), fmt, with_base=not a.no_base, schema=schema)
     return 0
 
 

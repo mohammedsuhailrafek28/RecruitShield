@@ -14,5 +14,10 @@ if (-not $SkipFrozen) {
   if ($LASTEXITCODE -ne 0) { throw "frozen subset failed" }
   Push-Location ml; & ..\.venv\Scripts\python.exe -m recruitshield_ml.model_eval.phase4_score --raw-dir ..\reports\model_eval\raw_phase4b --out-dir ..\reports\model_eval\phase4b\frozen_subset; Pop-Location
 }
+# The demo uses the configuration chosen on DEV (pre-registered rule), never one chosen from frozen results
+$choice = & $Py -c "import json,pathlib;p=pathlib.Path('reports/model_eval/phase4b/dev_summary.json');import sys;sys.path[:0]=['scripts'];from phase4b_gpu_run import choose_from_dev;f,pre,sch,_=choose_from_dev();print(f,int(pre),int(sch))"
+$f, $pre, $sch = $choice.Split(" ")
+$env:RECRUITSHIELD_PROMPT_FORMAT = $f; $env:RECRUITSHIELD_JSON_PREFILL = $pre; $env:RECRUITSHIELD_DECODING = $(if ($sch -eq "1") { "schema" } else { "free" })
+Write-Host "Demo configuration (from dev): prompt=$f prefill=$pre decoding=$env:RECRUITSHIELD_DECODING"
 & $Py scripts\phase4_e2e.py; if ($LASTEXITCODE -ne 0) { throw "e2e failed" }
 Write-Host "Done: reports\gpu\phase4b_*.json, reports\model_eval\phase4b\, reports\demo\phase4b\" -ForegroundColor Green

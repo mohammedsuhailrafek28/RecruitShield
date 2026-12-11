@@ -80,7 +80,7 @@ def main(argv: list[str] | None = None) -> int:
                "trained_model_available": (chan.get("adaption_trained") or {}).get("available"),
                "final_with_trained": (inv.get("risk") or {}).get("category"), "decided_by": (inv.get("risk") or {}).get("decided_by"),
                "model_influence": (inv.get("risk") or {}).get("model_influence"), "expected": case.get("expected"), "error": inv.get("error"),
-               "prompt_format": os.environ.get("RECRUITSHIELD_PROMPT_FORMAT", "training_aligned"),
+               "prompt_format": os.environ.get("RECRUITSHIELD_PROMPT_FORMAT", "training_aligned"), "decoding": os.environ.get("RECRUITSHIELD_DECODING", "free"),
                }
         summary["cases"].append(row)
         print(f"{p.stem[:40]:40s} rules={row['rules_only']} trained={row['trained_model_label']} final={row['final_with_trained']} "

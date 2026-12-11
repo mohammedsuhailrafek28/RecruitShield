@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 import time
 import uuid
 from collections.abc import Callable
@@ -119,7 +120,7 @@ def run_investigation(
                 inv.models.append(ModelOutput(inference_mode=advisor.source, available=False,
                                               detail=f"Model call timed out after {MODEL_TIMEOUT_S:g}s; the rules-based assessment stands."))
             except Exception as exc:  # noqa: BLE001 - model failure must not break the investigation
-                inv.models.append(ModelOutput(inference_mode=advisor.source, available=False, detail=f"Model call failed: {type(exc).__name__}: {exc}"))
+                inv.models.append(ModelOutput(inference_mode=advisor.source, available=False, detail=f"Model call failed: {type(exc).__name__}: {_scrub(str(exc))}"))
             else:
                 inv.models.append(_advice_output(advice))
             step("model", "done", advisor.source)
@@ -181,6 +182,14 @@ def _default_advisor() -> Advisor | None:
 
 MODEL_TIMEOUT_S = float(os.environ.get("RECRUITSHIELD_MODEL_TIMEOUT_S", "120"))
 _MODEL_POOL = ThreadPoolExecutor(max_workers=1, thread_name_prefix="rs-model")  # one generation at a time
+
+
+_PATH = re.compile(r"(?:[A-Za-z]:\\|/)(?:[^\s'\"<>|:]+[\\/])+[^\s'\"<>|:]*")
+
+
+def _scrub(msg: str) -> str:
+    """API responses must not leak local filesystem paths (user names, folder layout) from model/library errors."""
+    return _PATH.sub("<path>", msg)[:300]
 
 
 def _advise_with_timeout(advisor: Advisor, req: InvestigationRequest, summary: str) -> ModelAdvice:

@@ -193,3 +193,89 @@ def test_cancel_prefill_and_lock_on_tiny_model(tmp_path, monkeypatch):
     adv.cancel()  # what the pipeline does when RECRUITSHIELD_MODEL_TIMEOUT_S expires
     t.join(120)
     assert stopped["cancelled"] and stopped["output_tokens"] < 1500
+
+
+def _tiny_advisor(tmp_path):
+    torch = pytest.importorskip("torch")
+    pytest.importorskip("peft")
+    if not (REAL / "tokenizer.json").exists():
+        pytest.skip("real adapter tokenizer not present (gitignored)")
+    from peft import LoraConfig, get_peft_model
+    from transformers import Gemma3Config, Gemma3ForCausalLM, Gemma3ForConditionalGeneration
+
+    from recruitshield.adaption.inference import LocalPeftAdvisor, text_only_gemma3
+
+    tc = dict(vocab_size=262208, hidden_size=32, intermediate_size=64, num_hidden_layers=2, num_attention_heads=2, num_key_value_heads=1,
+              head_dim=16, sliding_window=8, max_position_embeddings=4096, query_pre_attn_scalar=16)
+    vc = dict(hidden_size=32, intermediate_size=64, num_hidden_layers=1, num_attention_heads=2, image_size=28, patch_size=14)
+    torch.manual_seed(1)
+    cg = Gemma3ForConditionalGeneration(Gemma3Config(text_config=tc, vision_config=vc, mm_tokens_per_image=4))
+    cg.save_pretrained(tmp_path / "base")
+    ref = Gemma3ForCausalLM(cg.config.text_config)
+    ref.load_state_dict(text_only_gemma3(cg).state_dict())
+    ad = tmp_path / "adapter"
+    get_peft_model(ref, LoraConfig(r=4, lora_alpha=8, target_modules=MODS, task_type="CAUSAL_LM", init_lora_weights=False)).save_pretrained(ad)
+    for f in ("tokenizer.json", "tokenizer_config.json", "special_tokens_map.json", "chat_template.jinja"):
+        shutil.copy(REAL / f, ad / f)
+    adv = LocalPeftAdvisor(ad, str(tmp_path / "base"), serialization="chat")
+    adv.ensure_loaded()
+    return torch, adv
+
+
+def _script_generate(adv, torch, segments):
+    """Replace model.generate with a script: each call appends the tokens of the next segment (simulates model text)."""
+    queue = list(segments)
+
+    def fake_generate(input_ids, max_new_tokens, **kw):
+        seg = queue.pop(0)
+        new = adv._tok(seg, add_special_tokens=False)["input_ids"][:max_new_tokens]
+        return torch.cat([input_ids, torch.tensor([new], device=input_ids.device)], dim=1)
+
+    adv._model.generate = fake_generate
+    return queue
+
+
+def test_schema_guided_enum_choice_is_the_models_argmax(tmp_path):
+    torch, adv = _tiny_advisor(tmp_path)
+    from recruitshield.adaption import contract
+    from recruitshield.adaption.inference import serialize
+
+    _script_generate(adv, torch, ['"Please pay the joining fee today."] trailing', 'It asks for a fee." more', 'Company unverified." x'])
+    out = adv.generate_schema_guided("Hello case")
+    obj = json.loads(out["text"])
+    assert out["complete"] and contract.validate_output(obj) == []
+    assert list(obj) == ["risk_category", "company_existence", "vacancy_existence", "recruiter_identity", "recruiter_authorization",
+                         "supporting_spans", "explanation", "uncertainty"]
+    assert obj["supporting_spans"] == ["Please pay the joining fee today."] and obj["explanation"] == "It asks for a fee."
+    # brute force: full-sequence log-probabilities of each risk option after the forced prefix
+    ids = serialize(adv._tok, "Hello case", "chat") + adv._tok(' {"risk_category": "', add_special_tokens=False)["input_ids"]
+    best, best_lp = None, None
+    for o in ("high_risk_indicator", "review_required", "no_major_indicators", "unresolved"):
+        c = adv._tok(o + '"', add_special_tokens=False)["input_ids"]
+        with torch.no_grad():
+            lp = torch.log_softmax(adv._model(input_ids=torch.tensor([ids + c])).logits.float(), -1)[0]
+        tot = sum(float(lp[len(ids) + j - 1, t]) for j, t in enumerate(c))
+        assert abs(tot - out["enum_scores"]["risk_category"][o]) < 1e-2
+        if best_lp is None or tot > best_lp:
+            best, best_lp = o, tot
+    assert obj["risk_category"] == best
+
+
+def test_schema_guided_never_repairs_unterminated_free_text(tmp_path):
+    torch, adv = _tiny_advisor(tmp_path)
+    from recruitshield.adaption import contract
+
+    _script_generate(adv, torch, ['"a span that never closes, "another'])
+    out = adv.generate_schema_guided("Hello case")
+    assert not out["complete"]
+    assert contract.extract_json(out["text"]) is None or contract.validate_output(contract.extract_json(out["text"]))
+    assert contract.validate_output(contract.extract_json(out["text"])) != []
+
+
+def test_schema_guided_invalid_span_list_stays_invalid(tmp_path):
+    torch, adv = _tiny_advisor(tmp_path)
+    from recruitshield.adaption import contract
+
+    _script_generate(adv, torch, ['"one" "two"] x', 'Because." x', 'None." x'])  # missing comma between spans: malformed list
+    out = adv.generate_schema_guided("Hello case")
+    assert contract.extract_json(out["text"]) is None  # whole object fails to parse; reported as invalid, not fixed

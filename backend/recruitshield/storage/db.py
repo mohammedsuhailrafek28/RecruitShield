@@ -91,6 +91,20 @@ class Store:
                     [(inv.investigation_id, r.provider, r.status.value, r.detail, r.started_at, r.duration_ms) for r in inv.provider_runs],
                 )
 
+    def recover_interrupted(self) -> int:
+        """Called once at server start. Investigations left pending/running by a previous process can never finish (their
+        background task died with it); mark them failed with an explicit reason so clients stop polling. Requests are kept."""
+        n = 0
+        with self._lock, self._conn:
+            rows = self._conn.execute("SELECT investigation_id, result_json FROM investigations WHERE status IN ('pending','running')").fetchall()
+            for iid, rj in rows:
+                inv = Investigation.model_validate_json(rj) if rj else Investigation(investigation_id=iid)
+                inv.status = "failed"
+                inv.error = "Interrupted: the server restarted before this investigation finished. Please submit it again."
+                self._conn.execute("UPDATE investigations SET status=?, result_json=? WHERE investigation_id=?", (inv.status, inv.model_dump_json(), iid))
+                n += 1
+        return n
+
     def get(self, investigation_id: str) -> Investigation | None:
         with self._lock:
             row = self._conn.execute("SELECT result_json FROM investigations WHERE investigation_id=?", (investigation_id,)).fetchone()

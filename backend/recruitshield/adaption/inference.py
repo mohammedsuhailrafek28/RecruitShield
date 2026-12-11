@@ -21,7 +21,6 @@ import json
 import os
 import re
 import tarfile
-from functools import lru_cache
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -286,6 +285,49 @@ def default_serialization(adapter_dir: Path | None) -> str:
     return "chat"
 
 
+def _end_of_json_string(seg: str) -> int | None:
+    """Index just past the closing quote of a JSON string value whose opening quote was already emitted."""
+    esc = False
+    for i, ch in enumerate(seg):
+        if esc:
+            esc = False
+        elif ch == "\\":
+            esc = True
+        elif ch == '"':
+            return i + 1
+    return None
+
+
+def _end_of_json_list(seg: str) -> int | None:
+    """Index just past the ']' that closes a JSON list whose '[' was already emitted (string-aware)."""
+    in_str = esc = False
+    depth = 0
+    for i, ch in enumerate(seg):
+        if in_str:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+        elif ch == '"':
+            in_str = True
+        elif ch == "[":
+            depth += 1
+        elif ch == "]":
+            if depth == 0:
+                return i + 1
+            depth -= 1
+    return None
+
+
+def decoding_mode() -> str:
+    m = os.environ.get("RECRUITSHIELD_DECODING", "free")
+    if m not in ("free", "schema"):
+        raise ValueError("RECRUITSHIELD_DECODING must be 'free' or 'schema'")
+    return m
+
+
 class LocalPeftAdvisor:
     """Base Gemma 3 4B PT plus the Adaption LoRA adapter (optional deps: torch, transformers, peft[, bitsandbytes]).
 
@@ -427,6 +469,8 @@ class LocalPeftAdvisor:
                 "seconds": round(secs, 3), "adapter": use_adapter, "serialization": self.serialization, "prefill": bool(prefix), "cancelled": cancelled}
 
     def generate(self, prompt: str) -> str:
+        if decoding_mode() == "schema":
+            return str(self.generate_schema_guided(prompt)["text"])
         return str(self.generate_with_stats(prompt)["text"])
 
     def advise(self, req: InvestigationRequest, evidence_summary: str) -> ModelAdvice:
@@ -437,6 +481,93 @@ class LocalPeftAdvisor:
 
     def base_view(self) -> _BaseView:
         return _BaseView(self)
+
+    def generate_schema_guided(self, prompt: str, use_adapter: bool | None = None) -> dict[str, Any]:
+        """Schema-guided slot decoding (opt-in: RECRUITSHIELD_DECODING=schema; a separate, labelled configuration).
+
+        The fixed skeleton of every training completion is forced: the same 8 keys in the same order and JSON separators
+        (all 1,622 training responses share it). Each enum field is filled with the model's own highest-probability VALID value
+        (sequence log-probability over the allowed values). Spans, explanation and uncertainty are generated freely by the model
+        with their own termination rule and budget. Free text is never repaired: if a span list does not parse or a budget runs
+        out, the returned text is invalid and is reported as such. Targets observed Phase 4 failures: invalid status words,
+        malformed span lists, runaway spans, empty output and prompt echo.
+        """
+        import time
+
+        import torch
+
+        self.ensure_loaded()
+        use_adapter = (self.source == "adaption_trained") if use_adapter is None else use_adapter
+        tok, model = self._tok, self._model
+        assert self.serialization is not None
+        ids = serialize(tok, prompt, self.serialization)
+        n_prompt = len(ids)
+        text = ""
+        free_tokens = 0
+        enum_scores: dict[str, dict[str, float]] = {}
+
+        def put(s: str) -> None:
+            nonlocal text
+            ids.extend(tok(s, add_special_tokens=False)["input_ids"])
+            text += s
+
+        def choose(field: str, options: tuple[str, ...]) -> None:
+            cand = [list(tok(o + '"', add_special_tokens=False)["input_ids"]) for o in options]
+            k = max(len(c) for c in cand)
+            pad = tok.pad_token_id if tok.pad_token_id is not None else 0
+            batch = torch.tensor([ids + c + [pad] * (k - len(c)) for c in cand], device=model.device)
+            with torch.inference_mode(), self._ctx(use_adapter):
+                logits = model(input_ids=batch, attention_mask=(batch != -1).long(), logits_to_keep=k + 1).logits.float()
+            lp = torch.log_softmax(logits, dim=-1)  # position j predicts token j+1 of the kept window
+            scores = []
+            for i, c in enumerate(cand):
+                scores.append(sum(float(lp[i, j, t]) for j, t in enumerate(c)))
+            enum_scores[field] = {o: round(sc, 4) for o, sc in zip(options, scores, strict=True)}
+            put(options[max(range(len(options)), key=lambda i: scores[i])] + '"')
+
+        def free(stop: Any, budget: int) -> bool:
+            nonlocal free_tokens
+            from transformers import StoppingCriteria, StoppingCriteriaList
+
+            n0 = len(ids)
+            cancel = self._cancel
+
+            class _S(StoppingCriteria):
+                def __call__(self, input_ids: Any, scores: Any, **kw: Any) -> Any:
+                    return cancel.is_set() or stop(tok.decode(input_ids[0][n0:], skip_special_tokens=True)) is not None
+
+            inp = torch.tensor([ids], device=model.device)
+            with torch.inference_mode(), self._ctx(use_adapter):
+                out = model.generate(input_ids=inp, attention_mask=torch.ones_like(inp), max_new_tokens=budget, do_sample=False,
+                                     stopping_criteria=StoppingCriteriaList([_S()]), pad_token_id=tok.pad_token_id)
+            seg = tok.decode(out[0][n0:], skip_special_tokens=True)
+            free_tokens += int(out.shape[1] - n0)
+            cut = stop(seg)
+            put(seg if cut is None else seg[:cut])  # re-tokenized; text is exactly what the model produced up to the stop point
+            return cut is not None
+
+        with self._lock:
+            self._cancel.clear()
+            t0 = time.perf_counter()
+            complete = True
+            put(' {"risk_category": "')
+            choose("risk_category", ("high_risk_indicator", "review_required", "no_major_indicators", "unresolved"))
+            for d in ("company_existence", "vacancy_existence", "recruiter_identity", "recruiter_authorization"):
+                put(f', "{d}": "')
+                choose(d, ("supported", "contradicted", "conflicting", "unresolved"))
+            put(', "supporting_spans": [')
+            complete &= free(_end_of_json_list, 256)
+            put(', "explanation": "') if complete else None
+            complete = complete and free(_end_of_json_string, 160)
+            if complete:
+                put(', "uncertainty": "')
+                complete = free(_end_of_json_string, 96)
+            if complete:
+                put("}")
+            secs = time.perf_counter() - t0
+        return {"text": text, "prompt_tokens": n_prompt, "output_tokens": free_tokens, "forced_and_enum_tokens": len(ids) - n_prompt - free_tokens,
+                "seconds": round(secs, 3), "adapter": use_adapter, "serialization": self.serialization, "decoding": "schema", "complete": complete,
+                "enum_scores": enum_scores, "cancelled": self._cancel.is_set(), "prefill": False}
 
     def response_nll(self, prompt: str, response: str, mode: str, use_adapter: bool = True) -> float:
         """Mean negative log-likelihood of ``response`` given ``prompt`` under serialization ``mode`` (probe only)."""
@@ -463,6 +594,8 @@ class _BaseView:
         return self._p.generate_with_stats(prompt, use_adapter=False, max_new_tokens=max_new_tokens)
 
     def complete(self, prompt: str) -> str:
+        if decoding_mode() == "schema":
+            return str(self._p.generate_schema_guided(prompt, use_adapter=False)["text"])
         return str(self.generate_with_stats(prompt)["text"])
 
     def cancel(self) -> None:
@@ -487,10 +620,24 @@ def _load_base(base: str, kwargs: dict[str, Any], auto_causal: Any) -> Any:
     return auto_causal.from_pretrained(base, **kwargs)
 
 
-@lru_cache(maxsize=1)
+_ADVISOR_LOCK = __import__("threading").Lock()
+_ADVISOR: list[Any] = []  # [advisor or None] once created
+
+
 def configured_advisor() -> Advisor | None:
-    ckpt = os.environ.get("RECRUITSHIELD_ADAPTION_CHECKPOINT")
-    if not ckpt or not Path(ckpt).exists():
-        return None
-    return LocalPeftAdvisor(Path(ckpt), os.environ.get("RECRUITSHIELD_ADAPTION_BASE_MODEL"),
-                            load_in_4bit=os.environ.get("RECRUITSHIELD_ADAPTION_4BIT") == "1")
+    """One advisor (and so one model in VRAM) per process, even when the first requests arrive concurrently."""
+    with _ADVISOR_LOCK:
+        if not _ADVISOR:
+            ckpt = os.environ.get("RECRUITSHIELD_ADAPTION_CHECKPOINT")
+            _ADVISOR.append(None if not ckpt or not Path(ckpt).exists() else
+                            LocalPeftAdvisor(Path(ckpt), os.environ.get("RECRUITSHIELD_ADAPTION_BASE_MODEL"),
+                                             load_in_4bit=os.environ.get("RECRUITSHIELD_ADAPTION_4BIT") == "1"))
+        return _ADVISOR[0]
+
+
+def _reset_configured_advisor() -> None:  # tests only
+    with _ADVISOR_LOCK:
+        _ADVISOR.clear()
+
+
+configured_advisor.cache_clear = _reset_configured_advisor  # type: ignore[attr-defined]  # keeps the lru_cache-era test API
