@@ -4,6 +4,7 @@
 |---|---|---|
 | `stable-fallback-v0.2` | `78baa23` | Emergency fallback: the last known-good app before any Phase 3A change. Rollback verified (below). |
 | `v0.3.0` | the Phase 3A commit (see `git show v0.3.0`) | Submission candidate: inference timeout, truthful model-channel labels, API contract, demo cases, Windows launch scripts, ingestion pipeline |
+| `v1.0.0-rc1` (to be created by the owner after laptop acceptance) | head of `feat/stitch-release-ui` | Competition release: frontend-stitch, trained-model serving via `scripts/start-release.ps1`, verified Phase 4B results. See `docs/release/OWNER_COMMANDS.md` |
 
 Neither tag has been pushed. Tags are local and travel to other clones only through the git bundle.
 
