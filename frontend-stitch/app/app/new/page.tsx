@@ -74,7 +74,8 @@ function NewInvestigationForm() {
     inFlight.current = true;
     setBusy(true);
     try {
-      const id = await api.start(toRequest(d));
+      if (!demo) throw new ApiError("network", "Public demonstration: select a fictional case.");
+      const id = await api.start(demo.request as unknown as InvestigationRequest);
       router.push(`/app/cases/${id}`);
     } catch (err) {
       setApiError(err instanceof ApiError ? err : new ApiError("network", String(err)));
@@ -89,9 +90,13 @@ function NewInvestigationForm() {
         lede="Give whatever you have. Nothing is mandatory except one starting point; missing information is reported as unresolved, never as fraud."
         aside={demo ? <div className="flex flex-col items-start gap-gutter-xs lg:items-end"><Tag tone="demo">Demonstration case · fictional</Tag><span className={hint}>{demo.title}</span></div> : undefined} />
 
-      <Notice title="Privacy">
-        Submissions are stored by your RecruitShield backend so you can reopen the case. Remove passwords, bank details and ID numbers before pasting.
-        Live lookups are off by default; when on, RecruitShield contacts only public sources and never logs into LinkedIn, Naukri or similar sites.
+      <Notice title="Public demonstration and privacy">
+        This hosted prototype runs bundled fictional cases only.
+        Do not enter personal or confidential information.
+        Fictional investigation data is processed by the Azure backend
+        and Hugging Face ZeroGPU for trained-model inference.
+        Results are temporarily stored. Live external lookups are disabled.
+        Edits to demonstration inputs are not submitted.
       </Notice>
 
       <Section n="01" title="Job listing" lede="The advert as you saw it, and where it was posted.">

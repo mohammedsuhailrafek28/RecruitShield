@@ -11,7 +11,7 @@ Only SDK methods verified against the official ``adaption`` Python package
   client.autoscientist.get(experiment_id)      -> AutoscientistRun(status, best_win_rate, download_available, ...)
   client.autoscientist.with_streaming_response.download(experiment_id) -> .tgz (LoRA: adapter_config.json,
                                                 adapter_model.safetensors, tokenizer.json, trainer_state.json)
-  client.autoscientist.create(dataset_id=..., ...)   # PAID — guarded, never called by the app
+  client.autoscientist.create(dataset_id=..., ...)   # PAID â€” guarded, never called by the app
 
 Inference on a downloaded checkpoint is NOT documented by Adaption (as of
 2026-12-10). The local inference path below is therefore a declared gap, not
@@ -135,6 +135,24 @@ def inspect_checkpoint(path: Path) -> dict[str, Any]:
 
 
 def trained_model_output() -> ModelOutput:
+    if os.environ.get("RECRUITSHIELD_REMOTE_INFERENCE") == "1":
+        import importlib.util
+
+        ready = (
+            bool(os.environ.get("RECRUITSHIELD_REMOTE_API_KEY"))
+            and importlib.util.find_spec("gradio_client") is not None
+        )
+
+        return ModelOutput(
+            inference_mode="adaption_trained",
+            available=ready,
+            detail=(
+                "Hugging Face ZeroGPU remote inference configured. "
+                "Actual availability is verified per investigation."
+                if ready else
+                "Remote inference credentials or dependencies missing."
+            ),
+        )
     ckpt = os.environ.get("RECRUITSHIELD_ADAPTION_CHECKPOINT")
     if not ckpt:
         return ModelOutput(inference_mode="adaption_trained", available=False,

@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import hashlib
+import json
+from pathlib import Path
 import os
 import re
 import secrets
@@ -169,8 +171,28 @@ def _run(investigation_id: str, req: InvestigationRequest) -> None:
     s.update(result)
 
 
+
+def _allowed_demo_request(req: InvestigationRequest) -> bool:
+    submitted = req.model_dump(mode="json")
+    submitted["live_providers"] = False
+    demo_root = Path("/app/demo")
+    if not demo_root.is_dir():
+        demo_root = Path(__file__).resolve().parents[3] / "demo"
+    for path in demo_root.glob("*/*.json"):
+        case = json.loads(path.read_text(encoding="utf-8"))
+        if case.get("fictional") is not True:
+            continue
+        allowed = InvestigationRequest.model_validate(case["request"]).model_dump(mode="json")
+        allowed["live_providers"] = False
+        if submitted == allowed:
+            return True
+    return False
+
+
 @app.post("/api/investigations", status_code=202)
 def create_investigation(req: InvestigationRequest, background: BackgroundTasks, request: Request) -> dict[str, str]:
+    if PUBLIC and not _allowed_demo_request(req):
+        raise HTTPException(422, "Public demonstration: please select an unmodified fictional demo case.")
     if (problem := _too_large(req)) is not None:
         raise HTTPException(413, problem)
     if not (req.job_text.strip() or req.recruiter_message.strip() or req.company_name or req.job_url):

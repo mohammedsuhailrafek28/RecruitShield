@@ -159,7 +159,7 @@ PREFILL_TEXT = ' {"risk_category": "'
 def serialize(tok: Any, prompt: str, mode: str) -> list[int]:
     """Token ids of the generation prefix for one prompt. The same function serves the base and the trained model.
 
-    chat            : the adapter's own chat template (Llama-2 style ``<bos>[INST] … [/INST]``), no extra BOS
+    chat            : the adapter's own chat template (Llama-2 style ``<bos>[INST] â€¦ [/INST]``), no extra BOS
     chat_double_bos : the same text tokenized with special tokens added (a second BOS)
     plain / plain_nl: the contract prompt as plain text after BOS (optionally followed by a newline)
 
@@ -208,10 +208,10 @@ def json_object_closed(text: str) -> bool:
 
 
 def text_only_gemma3(cg: Any) -> Any:
-    """Return Gemma 3's text model as ``Gemma3ForCausalLM`` (module paths ``model.layers.N…``).
+    """Return Gemma 3's text model as ``Gemma3ForCausalLM`` (module paths ``model.layers.Nâ€¦``).
 
     The Adaption adapter was trained on the text-only class (its config.json says Gemma3ForCausalLM, and its LoRA keys
-    are ``base_model.model.model.layers.N…``). The public ``google/gemma-3-4b-pt`` is multimodal, and in transformers 5.x
+    are ``base_model.model.model.layers.Nâ€¦``). The public ``google/gemma-3-4b-pt`` is multimodal, and in transformers 5.x
     its text model sits at ``model.language_model``. Loading the adapter there would leave every LoRA key unmatched.
     This reuses the already loaded (optionally 4-bit) text modules and lm_head: no weights are copied or changed.
     """
@@ -646,6 +646,10 @@ def configured_advisor() -> Advisor | None:
     """One advisor (and so one model in VRAM) per process, even when the first requests arrive concurrently."""
     with _ADVISOR_LOCK:
         if not _ADVISOR:
+            if os.environ.get("RECRUITSHIELD_REMOTE_INFERENCE") == "1":
+                from .remote import RemotePeftAdvisor
+                _ADVISOR.append(RemotePeftAdvisor())
+                return _ADVISOR[0]
             ckpt = os.environ.get("RECRUITSHIELD_ADAPTION_CHECKPOINT")
             _ADVISOR.append(None if not ckpt or not Path(ckpt).exists() else
                             LocalPeftAdvisor(Path(ckpt), os.environ.get("RECRUITSHIELD_ADAPTION_BASE_MODEL"),

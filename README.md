@@ -122,3 +122,16 @@ No paid Adaption job is ever started by this code without explicit authorization
 No experimental result in this repository is invented. Synthetic fixtures use fictional entities on
 reserved `.example` domains and are never reported as dataset results. The system reports indicators and
 evidence; it never declares a real company or recruiter fraudulent.
+
+## Live Competition Prototype
+
+- Live demo: https://using-train-detector-collaboration.trycloudflare.com
+- Model service: https://huggingface.co/spaces/hail28/RecruitShield
+- Infrastructure: Azure, Cloudflare and Hugging Face ZeroGPU
+- Model: Adaption-trained Gemma 3 4B with LoRA
+- Training dataset: 1,622 examples
+
+The hosted demonstration accepts bundled fictional cases only.
+Trained-model inference is subject to free GPU quota.
+The system retains a rules-based fallback when inference is unavailable.
+

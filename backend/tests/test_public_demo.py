@@ -10,7 +10,14 @@ from recruitshield.storage.db import Store
 
 A = {"X-RS-Client": "a" * 32}
 B = {"X-RS-Client": "b" * 32}
-CASE = {"recruiter_message": "Hello, we have an opening that suits your profile.", "live_providers": True}
+import json
+from pathlib import Path
+
+CASE = json.loads(
+    (Path(__file__).resolve().parents[2] / "demo/cases/05_insufficient_evidence.json")
+    .read_text(encoding="utf-8")
+)["request"]
+CASE["live_providers"] = True
 
 
 @pytest.fixture
@@ -60,3 +67,12 @@ def test_default_mode_is_unchanged(tmp_path, monkeypatch) -> None:  # noqa: ANN0
     cid = c.post("/api/investigations", json={"recruiter_message": "Hello there, an opening for you."}).json()["investigation_id"]
     assert c.get(f"/api/investigations/{cid}").status_code == 200
     assert len(c.get("/api/investigations").json()) == 1
+
+
+def test_unapproved_public_case_is_rejected(public):
+    response = public.post(
+        "/api/investigations",
+        json={"recruiter_message": "Unapproved arbitrary input"},
+        headers=A,
+    )
+    assert response.status_code == 422

@@ -137,11 +137,11 @@ def test_training_aligned_prompt_matches_training_rows_and_keeps_submitted_facts
 
     case = json.loads((ROOT / "demo" / "cases" / "01_genuine_company_impersonating_recruiter.json").read_text())
     req = InvestigationRequest.model_validate(case["request"])
-    p = build_prompt(req, "- [official_website/user_reported] company_existence: supports — x", fmt="training_aligned")
+    p = build_prompt(req, "- [official_website/user_reported] company_existence: supports â€” x", fmt="training_aligned")
     assert TRAINING_EVIDENCE_NOTE in p and "(none beyond the case material)" in p
-    assert "/user_reported]" not in p and ": supports —" not in p  # no rules-engine evidence lines
+    assert "/user_reported]" not in p and ": supports â€”" not in p  # no rules-engine evidence lines
     assert "ravi.menon@harlowe-instruments-careers.example" in p and "nobody named Ravi Menon" in p
-    old = build_prompt(req, "- [official_website/user_reported] company_existence: supports — x", fmt="evidence_lines")
+    old = build_prompt(req, "- [official_website/user_reported] company_existence: supports â€” x", fmt="evidence_lines")
     assert "/user_reported]" in old  # the Phase 4 format is still reproducible
 
 
@@ -253,7 +253,7 @@ def test_schema_guided_enum_choice_is_the_models_argmax(tmp_path):
     for o in ("high_risk_indicator", "review_required", "no_major_indicators", "unresolved"):
         c = adv._tok(o + '"', add_special_tokens=False)["input_ids"]
         with torch.no_grad():
-            lp = torch.log_softmax(adv._model(input_ids=torch.tensor([ids + c])).logits.float(), -1)[0]
+            lp = torch.log_softmax(adv._model(input_ids=torch.tensor([ids + c], device=adv._model.device)).logits.float(), -1)[0]
         tot = sum(float(lp[len(ids) + j - 1, t]) for j, t in enumerate(c))
         assert abs(tot - out["enum_scores"]["risk_category"][o]) < 1e-2
         if best_lp is None or tot > best_lp:

@@ -13,6 +13,7 @@ dependencies = [
   "pydantic>=2.7,<3",
   "httpx>=0.27,<1.0",
   "dnspython>=2.6,<3",
+  "gradio-client==2.7.2",
 ]
 
 [project.optional-dependencies]

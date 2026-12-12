@@ -7,6 +7,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
     RECRUITSHIELD_DB=/data/recruitshield.sqlite3 RECRUITSHIELD_BASELINE_DIR=/models/baseline HF_HOME=/data/hf
 RUN useradd --create-home --uid 10001 rs && mkdir -p /data /models && chown rs:rs /data
 WORKDIR /app
+COPY demo /app/demo
 COPY backend/pyproject.toml backend/pyproject.toml
 COPY backend/recruitshield backend/recruitshield
 RUN pip install "./backend[ml]"

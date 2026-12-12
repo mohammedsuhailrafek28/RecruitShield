@@ -164,7 +164,7 @@ def _explain(inv: Investigation) -> list[str]:
                 cites.append(f"[{e.evidence_id}] {e.source_type.value} ({e.stance.value}, authority {g.authority})")
         name = d.dimension.value.replace("_", " ")
         line = f"{name}: {d.status.replace('_', ' ')}"
-        line += (" — " + "; ".join(cites)) if cites else " — no authoritative evidence."
+        line += (" â€” " + "; ".join(cites)) if cites else " â€” no authoritative evidence."
         out.append(line)
     for s in inv.signals:
         where = s.source.value.replace("_", " ")
@@ -206,7 +206,7 @@ def _advise_with_timeout(advisor: Advisor, req: InvestigationRequest, summary: s
 
 
 _CHANNEL_DETAIL = {
-    "adaption_trained": "LoRA adapter loaded from RECRUITSHIELD_ADAPTION_CHECKPOINT (must be an Adaption AutoScientist export; "
+    "adaption_trained": "Adaption-trained LoRA adapter served through the configured local or remote inference provider ("
                         "verify with scripts/verify_checkpoint.py). Advice is applied under evidence constraints (see risk.model_influence).",
     "base_unadapted": "Unadapted base model (NOT Adaption-trained), served under the identical contract for comparison only.",
 }
@@ -227,5 +227,5 @@ def _evidence_summary(inv: Investigation) -> str:
     lines = []
     for e in inv.evidence[:40]:
         dim = e.dimension.value if e.dimension else "context"
-        lines.append(f"- [{e.source_type.value}/{e.verification_status.value}] {dim}: {e.stance.value} — {e.supporting_text[:200]}")
+        lines.append(f"- [{e.source_type.value}/{e.verification_status.value}] {dim}: {e.stance.value} â€” {e.supporting_text[:200]}")
     return "\n".join(lines)

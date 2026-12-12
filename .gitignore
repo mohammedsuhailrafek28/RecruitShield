@@ -63,3 +63,15 @@ Thumbs.db
 # Phase 4 local runtime state
 reports/demo/phase4*/*.sqlite3
 models/adaption/*/rs_serialization.json
+
+# Cloud deployment and submission exclusions
+*.bak
+*.backup
+reports/windows/
+reports/submission/demo/*.mp4
+reports/submission/demo/*.webm
+frontend-stitch/.next/
+frontend-stitch/out/
+frontend-stitch/.env*.local
+
+*.azure-sync
