@@ -1,0 +1,39 @@
+# RecruitShield on one Linux host.
+#   CPU fallback (rules + EMSCAD):          docker compose -f deploy/docker-compose.yml up -d --build
+#   GPU (adds the Adaption-trained LoRA):    docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.gpu.yml up -d --build
+#   + Cloudflare Tunnel (emergency link):    add  --profile tunnel   (needs CLOUDFLARE_TUNNEL_TOKEN in deploy/.env)
+# Only the frontend port is published; the backend is reachable solely on the internal network.
+name: recruitshield
+services:
+  backend:
+    build: { context: .., dockerfile: deploy/backend.Dockerfile, target: cpu }
+    env_file: [{ path: .env, required: false }]
+    environment:
+      RECRUITSHIELD_PUBLIC_DEMO: "${RECRUITSHIELD_PUBLIC_DEMO:-1}"
+      RECRUITSHIELD_TRUST_PROXY: "1"
+      RECRUITSHIELD_CORS: "${PUBLIC_ORIGIN:-http://localhost:8080}"
+    volumes:
+      - rs-data:/data                       # fresh, container-only database (never the owner's laptop DB)
+      - ../models/baseline:/models/baseline:ro
+    expose: ["8000"]
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    deploy: { resources: { limits: { cpus: "2", memory: 3g } } }
+  frontend:
+    build: { context: .., dockerfile: deploy/frontend.Dockerfile, args: { RECRUITSHIELD_API_URL: "http://backend:8000" } }
+    depends_on: [backend]
+    ports: ["${HOST_PORT:-8080}:3000"]
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    deploy: { resources: { limits: { cpus: "1", memory: 1g } } }
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    profiles: [tunnel]
+    command: tunnel --no-autoupdate run
+    environment: { TUNNEL_TOKEN: "${CLOUDFLARE_TUNNEL_TOKEN:-}" }   # public hostname -> http://frontend:3000 (Cloudflare dashboard)
+    depends_on: [frontend]
+    restart: unless-stopped
+volumes:
+  rs-data: {}

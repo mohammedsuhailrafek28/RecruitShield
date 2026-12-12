@@ -8,6 +8,10 @@ before any counting happens. Merging reasons:
   * exact duplicate supporting text (normalized hash)
   * near-duplicate supporting text (5-shingle Jaccard or containment above threshold)
   * explicit dependency edges (``depends_on``)
+  * same controller of live-retrieved sources: the company's website, its careers pages, its own DNS records and its own
+    ATS board (board token = the domain's brand label) are all published by the same organisation, so they count once.
+    RDAP registry data is kept separate (registry-maintained). Only RETRIEVED evidence is grouped this way; user-reported
+    items keep their existing handling.
 
 Search results are *discovery* mechanisms: they are never allowed to form an
 origin of their own and never contribute support weight.
@@ -19,8 +23,8 @@ import re
 from collections import defaultdict
 from urllib.parse import urlsplit
 
-from ..core.schemas import Evidence, OriginGroup, SourceType
-from ..core.text import canonical_url, containment, content_hash, jaccard, shingles, stable_id
+from ..core.schemas import Evidence, OriginGroup, SourceType, VerificationStatus
+from ..core.text import canonical_url, containment, content_hash, jaccard, registrable_domain, shingles, stable_id
 from .authority import authority_for
 
 NEAR_DUP_JACCARD = 0.6
@@ -102,6 +106,29 @@ def upstream_matches_url(upstream: str, url: str | None) -> bool:
     return bool(toks & labels) and bool(toks & ids)
 
 
+_SELF_PUBLISHED = {SourceType.OFFICIAL_WEBSITE, SourceType.OFFICIAL_CAREERS, SourceType.DNS}
+
+
+def controller_key(e: Evidence) -> str | None:
+    """Organisation that controls the content of a live-retrieved source, or None if not attributable."""
+    if e.verification_status != VerificationStatus.RETRIEVED:
+        return None
+    if e.source_type == SourceType.ATS_BOARD:
+        board = str(e.attributes.get("board") or "").strip().lower()
+        return f"org:{board}" if board else None
+    if e.source_type in _SELF_PUBLISHED:
+        up = (e.upstream_source_id or "").strip().lower()
+        dom = None
+        for pre in ("site:", "careers:", "dns:"):
+            if up.startswith(pre):
+                dom = up[len(pre):]
+                break
+        dom = dom or registrable_domain(e.source_url or "")
+        if dom:
+            return f"org:{dom.split('.')[0]}"
+    return None
+
+
 def group_origins(items: list[Evidence], dimension_key: str | None = None) -> list[OriginGroup]:
     """Group evidence (already filtered to one dimension) into independent origins."""
     usable = [e for e in items if e.source_type != SourceType.SEARCH_RESULT]
@@ -139,6 +166,16 @@ def group_origins(items: list[Evidence], dimension_key: str | None = None) -> li
 
     for a, b, kind, sim in duplicate_pairs(usable):
         uf.union(a, b, f"{kind.replace('_', ' ')} (similarity {sim})")
+
+    by_controller: dict[str, str] = {}
+    for e in usable:
+        ctrl = controller_key(e)
+        if ctrl is None:
+            continue
+        if ctrl in by_controller:
+            uf.union(by_controller[ctrl], e.evidence_id, f"same publisher ({ctrl[4:]}): self-published sources count once")
+        else:
+            by_controller[ctrl] = e.evidence_id
 
     groups: dict[str, list[str]] = defaultdict(list)
     for eid in by_id:

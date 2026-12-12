@@ -47,6 +47,12 @@ CREATE TABLE IF NOT EXISTS provider_runs (
   duration_ms INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_evidence_upstream ON evidence(upstream_source_id);
+-- public-demo isolation: which (hashed) browser client created a case. Unused outside public-demo mode.
+CREATE TABLE IF NOT EXISTS case_owners (
+  investigation_id TEXT PRIMARY KEY REFERENCES investigations(investigation_id) ON DELETE CASCADE,
+  client_hash TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_case_owner ON case_owners(client_hash);
 """
 
 
@@ -124,12 +130,27 @@ class Store:
             row = self._conn.execute("SELECT result_json FROM investigations WHERE investigation_id=?", (investigation_id,)).fetchone()
         return Investigation.model_validate_json(row[0]) if row and row[0] else None
 
-    def list(self, limit: int = 20) -> list[dict[str, str]]:
+    def list(self, limit: int = 20, client_hash: str | None = None) -> list[dict[str, str]]:
         with self._lock:
-            rows = self._conn.execute(
-                "SELECT investigation_id, created_at, status FROM investigations ORDER BY created_at DESC LIMIT ?", (limit,)
-            ).fetchall()
+            if client_hash is None:
+                rows = self._conn.execute(
+                    "SELECT investigation_id, created_at, status FROM investigations ORDER BY created_at DESC LIMIT ?", (limit,)
+                ).fetchall()
+            else:
+                rows = self._conn.execute(
+                    "SELECT i.investigation_id, i.created_at, i.status FROM investigations i JOIN case_owners o USING (investigation_id) "
+                    "WHERE o.client_hash=? ORDER BY i.created_at DESC LIMIT ?", (client_hash, limit),
+                ).fetchall()
         return [{"investigation_id": r[0], "created_at": r[1], "status": r[2]} for r in rows]
+
+    def set_owner(self, investigation_id: str, client_hash: str) -> None:
+        with self._lock, self._conn:
+            self._conn.execute("INSERT OR REPLACE INTO case_owners (investigation_id, client_hash) VALUES (?, ?)", (investigation_id, client_hash))
+
+    def owner(self, investigation_id: str) -> str | None:
+        with self._lock:
+            row = self._conn.execute("SELECT client_hash FROM case_owners WHERE investigation_id=?", (investigation_id,)).fetchone()
+        return str(row[0]) if row else None
 
     def evidence_count(self, investigation_id: str) -> int:
         with self._lock:

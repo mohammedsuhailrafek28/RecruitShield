@@ -1,8 +1,24 @@
 import type { Investigation, InvestigationListItem, InvestigationRequest, ModelsStatus } from "./types";
 
-/** Typed API failure. `kind` lets screens explain what happened without leaking server internals. */
+/** Random per-browser key. In the public demo the backend shows each browser only the cases it created.
+ *  Kept in localStorage when available (falls back to a per-tab key); never contains personal data. */
+let memKey = "";
+function clientKey(): string {
+  try {
+    const k = localStorage.getItem("rs-client");
+    if (k && /^[A-Za-z0-9-]{16,64}$/.test(k)) return k;
+    const n = typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 14)}-rs`;
+    localStorage.setItem("rs-client", n);
+    return n;
+  } catch {
+    if (!memKey) memKey = typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 14)}-rs`;
+    return memKey;
+  }
+}
+
 export type ApiErrorKind = "too_large" | "busy" | "not_found" | "invalid" | "server" | "network";
 
+/** Typed API failure. `kind` lets screens explain what happened without leaking server internals. */
 export class ApiError extends Error {
   readonly kind: ApiErrorKind;
   readonly status?: number;
@@ -34,7 +50,7 @@ export const KIND_MESSAGE: Record<ApiErrorKind, string> = {
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let r: Response;
   try {
-    r = await fetch(path, { cache: "no-store", ...init });
+    r = await fetch(path, { cache: "no-store", ...init, headers: { ...(init?.headers as Record<string, string> | undefined), "X-RS-Client": clientKey() } });
   } catch {
     throw new ApiError("network", KIND_MESSAGE.network);
   }

@@ -400,12 +400,20 @@ class LocalPeftAdvisor:
             if 0 < frac < 1:
                 torch.cuda.set_per_process_memory_fraction(frac)
         # one GPU, no silent CPU/disk offload (an offloaded layer makes every token cross PCIe)
-        kwargs: dict[str, Any] = {"device_map": {"": 0} if torch.cuda.is_available() else "auto",
-                                  "dtype": torch.bfloat16 if torch.cuda.is_available() else torch.float32}
+        # Compute dtype: bfloat16 is the evaluated configuration (RTX 5050). GPUs without native bf16 (e.g. T4, sm_75) use
+        # float16 - a separately identified serving configuration, not part of the evaluated results.
+        # RECRUITSHIELD_COMPUTE_DTYPE=auto|bfloat16|float16 (auto: bf16 when supported).
+        want = os.environ.get("RECRUITSHIELD_COMPUTE_DTYPE", "auto")
+        if torch.cuda.is_available():
+            cdt = torch.float16 if want == "float16" or (want == "auto" and not torch.cuda.is_bf16_supported()) else torch.bfloat16
+        else:
+            cdt = torch.float32
+        self.compute_dtype = str(cdt).replace("torch.", "")
+        kwargs: dict[str, Any] = {"device_map": {"": 0} if torch.cuda.is_available() else "auto", "dtype": cdt}
         if self.load_in_4bit:
             from transformers import BitsAndBytesConfig
 
-            kwargs["quantization_config"] = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16)
+            kwargs["quantization_config"] = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=cdt)
         self._tok = AutoTokenizer.from_pretrained(adir if (adir and (adir / "tokenizer.json").exists()) else base)
         model = _load_base(base, kwargs, AutoModelForCausalLM)
         if adir:

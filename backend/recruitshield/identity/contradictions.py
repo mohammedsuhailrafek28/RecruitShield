@@ -5,10 +5,50 @@ from __future__ import annotations
 from ..core.schemas import Claim, Contradiction, DimensionAssessment, Evidence, Stance
 from ..core.text import normalize_text
 
+# A "location" field often mixes geography ("Austin, TX") with the workplace arrangement ("In-Office", "Remote", "Hybrid").
+# They are different facts: "Austin, TX" and "In-Office" do not contradict each other. Geography is compared only with
+# geography; arrangement only with arrangement, and only an explicit remote-versus-onsite clash counts.
+_ARRANGEMENT_PHRASES: list[tuple[str, str]] = [
+    ("work from home", "remote"), ("fully remote", "remote"), ("remote first", "remote"), ("remote", "remote"), ("wfh", "remote"),
+    ("anywhere", "remote"), ("distributed", "remote"),
+    ("work from office", "onsite"), ("in office", "onsite"), ("office based", "onsite"), ("on site", "onsite"), ("onsite", "onsite"),
+    ("in person", "onsite"), ("wfo", "onsite"),
+    ("hybrid", "hybrid"), ("flexible", "hybrid"),
+]
+_GEO_STOP = {"the", "a", "an", "and", "of", "for", "in", "at", "team", "senior", "junior", "office", "offices", "location", "locations",
+             "based", "or", "multiple", "various", "any", "hq", "headquarters", "city", "area", "metro", "greater"}
+# country/region-only words: a country alone is not comparable with a city ("USA" vs "Austin, TX" is not a contradiction)
+_BROAD = {"usa", "us", "united", "states", "america", "uk", "kingdom", "india", "canada", "germany", "europe", "emea", "apac", "amer",
+          "americas", "north", "south", "east", "west", "global", "worldwide", "international"}
+_ALIASES = {"bangalore": "bengaluru", "bombay": "mumbai", "madras": "chennai", "gurgaon": "gurugram", "nyc": "new york",
+            "sf": "san francisco", "texas": "tx", "california": "ca", "washington": "wa"}
 
-def _tokens(s: str) -> set[str]:
-    stop = {"the", "a", "an", "and", "of", "for", "in", "at", "remote", "india", "team", "senior", "junior"}
-    return {t for t in normalize_text(s).split() if t not in stop and len(t) > 1}
+
+def split_location(s: str) -> tuple[set[str], set[str]]:
+    """Return (geography tokens, arrangement labels) for a free-text location string."""
+    text = f" {normalize_text(s)} "
+    arrangement: set[str] = set()
+    for phrase, label in _ARRANGEMENT_PHRASES:
+        if f" {phrase} " in text:
+            arrangement.add(label)
+            text = text.replace(f" {phrase} ", " ")
+    geo: set[str] = set()
+    for t in text.split():
+        t = _ALIASES.get(t, t)
+        geo.update(x for x in t.split() if x not in _GEO_STOP and len(x) > 1)
+    return geo, arrangement
+
+
+def location_conflict(claimed: str, source: str) -> str | None:
+    """'location_mismatch', 'work_arrangement_mismatch' or None. Conservative: only clear, comparable disagreements."""
+    cg, ca = split_location(claimed)
+    sg, sa = split_location(source)
+    c_specific, s_specific = cg - _BROAD, sg - _BROAD
+    if c_specific and s_specific and not (cg & sg):
+        return "location_mismatch"
+    if {"remote", "onsite"} <= (ca | sa) and ca and sa and ca.isdisjoint(sa) and "hybrid" not in (ca | sa):
+        return "work_arrangement_mismatch"
+    return None
 
 
 def detect(claims: list[Claim], evidence: list[Evidence], identity: list[DimensionAssessment]) -> list[Contradiction]:
@@ -41,11 +81,13 @@ def detect(claims: list[Claim], evidence: list[Evidence], identity: list[Dimensi
                 )
             )
         if claimed_loc and attrs.get("location") and e.stance == Stance.SUPPORTS:
-            if not (_tokens(claimed_loc) & _tokens(str(attrs["location"]))):
+            kind = location_conflict(claimed_loc, str(attrs["location"]))
+            if kind:
+                what = "location" if kind == "location_mismatch" else "work arrangement"
                 out.append(
                     Contradiction(
-                        kind="location_mismatch",
-                        description=f"Claimed location '{claimed_loc}' differs from source location '{attrs['location']}'.",
+                        kind=kind,
+                        description=f"Claimed {what} '{claimed_loc}' differs from the source's '{attrs['location']}'.",
                         evidence_ids=[e.evidence_id],
                         dimension=e.dimension,
                     )

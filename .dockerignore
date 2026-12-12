@@ -1,0 +1,21 @@
+# Never ship local data, the owner's investigation database, secrets or model weights inside images.
+# Models are mounted (docker compose) or downloaded at start-up (Hugging Face Space).
+.git
+**/node_modules
+**/.next
+**/__pycache__
+**/*.pyc
+.venv
+venv
+data
+models
+checkpoints
+reports/windows
+**/.env
+**/.env.*
+!deploy/.env.example
+legacy
+frontend
+*.sqlite3
+*.db
+bundles

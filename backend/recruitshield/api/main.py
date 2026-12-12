@@ -2,12 +2,18 @@
 
 from __future__ import annotations
 
+import hashlib
 import os
+import re
+import secrets
+import threading
+import time
 import uuid
+from collections import defaultdict, deque
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from fastapi import BackgroundTasks, FastAPI, HTTPException
+from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 from .. import __version__
@@ -26,7 +32,49 @@ async def _lifespan(_app: FastAPI) -> AsyncIterator[None]:
     yield
 
 
-app = FastAPI(title="RecruitShield API", version=__version__, lifespan=_lifespan)
+# ---- public-demo mode (RECRUITSHIELD_PUBLIC_DEMO=1): for an internet-facing prototype. Off by default; local use unchanged.
+#  * each browser sends a random client key (X-RS-Client); a case is visible only to the client that created it
+#    (other clients get 404, so existence is not revealed); the case list shows only the caller's cases
+#  * live web lookups are forced off (SSRF surface) unless RECRUITSHIELD_PUBLIC_ALLOW_LIVE=1
+#  * per-client and per-IP rate limits, a lower concurrency cap, short retention, no interactive API docs
+PUBLIC = os.environ.get("RECRUITSHIELD_PUBLIC_DEMO") == "1"
+PUBLIC_ALLOW_LIVE = os.environ.get("RECRUITSHIELD_PUBLIC_ALLOW_LIVE") == "1"
+TRUST_PROXY = os.environ.get("RECRUITSHIELD_TRUST_PROXY") == "1"
+RATE_PER_CLIENT = int(os.environ.get("RECRUITSHIELD_RATE_PER_CLIENT_HOUR", "12"))
+RATE_PER_IP = int(os.environ.get("RECRUITSHIELD_RATE_PER_IP_HOUR", "30"))
+_SALT = os.environ.get("RECRUITSHIELD_CLIENT_SALT") or secrets.token_hex(16)
+_CLIENT_RE = re.compile(r"^[A-Za-z0-9-]{16,64}$")
+_hits: dict[str, deque[float]] = defaultdict(deque)
+_hits_lock = threading.Lock()
+
+
+def _client_hash(request: Request) -> str | None:
+    raw = request.headers.get("x-rs-client", "")
+    return hashlib.sha256(f"{_SALT}:{raw}".encode()).hexdigest()[:32] if _CLIENT_RE.match(raw) else None
+
+
+def _client_ip(request: Request) -> str:
+    if TRUST_PROXY:
+        fwd = request.headers.get("cf-connecting-ip") or request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+        if fwd:
+            return fwd
+    return request.client.host if request.client else "unknown"
+
+
+def _rate_ok(key: str, limit: int, window: float = 3600.0) -> bool:
+    now = time.monotonic()
+    with _hits_lock:
+        q = _hits[key]
+        while q and now - q[0] > window:
+            q.popleft()
+        if len(q) >= limit:
+            return False
+        q.append(now)
+        return True
+
+
+app = FastAPI(title="RecruitShield API", version=__version__, lifespan=_lifespan,
+              docs_url=None if PUBLIC else "/docs", redoc_url=None if PUBLIC else "/redoc", openapi_url=None if PUBLIC else "/openapi.json")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=os.environ.get("RECRUITSHIELD_CORS", "http://localhost:3000,http://127.0.0.1:3000").split(","),
@@ -64,7 +112,7 @@ MAX_FIELD = 2_000
 MAX_EVIDENCE_ITEMS = 50
 MAX_EVIDENCE_TEXT = 10_000
 MAX_SALARY_REFS = 50
-MAX_ACTIVE = int(os.environ.get("RECRUITSHIELD_MAX_ACTIVE", "20"))  # pending+running investigations before new ones get 429
+MAX_ACTIVE = int(os.environ.get("RECRUITSHIELD_MAX_ACTIVE", "4" if PUBLIC else "20"))  # pending+running investigations before new ones get 429
 
 
 def _too_large(req: InvestigationRequest) -> str | None:
@@ -122,21 +170,36 @@ def _run(investigation_id: str, req: InvestigationRequest) -> None:
 
 
 @app.post("/api/investigations", status_code=202)
-def create_investigation(req: InvestigationRequest, background: BackgroundTasks) -> dict[str, str]:
+def create_investigation(req: InvestigationRequest, background: BackgroundTasks, request: Request) -> dict[str, str]:
     if (problem := _too_large(req)) is not None:
         raise HTTPException(413, problem)
     if not (req.job_text.strip() or req.recruiter_message.strip() or req.company_name or req.job_url):
         raise HTTPException(422, "Provide at least a job description, recruiter message, company name or job URL.")
+    client = None
+    if PUBLIC:
+        client = _client_hash(request)
+        if client is None:
+            raise HTTPException(400, "Missing client key (reload the page).")
+        if not (_rate_ok(f"c:{client}", RATE_PER_CLIENT) and _rate_ok(f"ip:{_client_ip(request)}", RATE_PER_IP)):
+            raise HTTPException(429, "Demo rate limit reached; try again later.")
+        if not PUBLIC_ALLOW_LIVE:
+            req.live_providers = False
+        days = os.environ.get("RECRUITSHIELD_RETENTION_DAYS", "1")
+        store().purge_older_than(float(days))
     if store().active_count() >= MAX_ACTIVE:
         raise HTTPException(429, "Too many investigations in progress; try again shortly.")
     inv = Investigation(investigation_id=uuid.uuid4().hex[:16], status="pending")
     store().create(inv, req)
+    if client is not None:
+        store().set_owner(inv.investigation_id, client)
     background.add_task(_run, inv.investigation_id, req)
     return {"investigation_id": inv.investigation_id, "status": "pending"}
 
 
 @app.get("/api/investigations/{investigation_id}", response_model=Investigation)
-def get_investigation(investigation_id: str) -> Investigation:
+def get_investigation(investigation_id: str, request: Request) -> Investigation:
+    if PUBLIC and store().owner(investigation_id) != _client_hash(request):
+        raise HTTPException(404, "Not found")  # another client's case: indistinguishable from a missing one
     inv = store().get(investigation_id)
     if inv is None:
         raise HTTPException(404, "Not found")
@@ -144,5 +207,8 @@ def get_investigation(investigation_id: str) -> Investigation:
 
 
 @app.get("/api/investigations")
-def list_investigations() -> list[dict[str, str]]:
+def list_investigations(request: Request) -> list[dict[str, str]]:
+    if PUBLIC:
+        client = _client_hash(request)
+        return store().list(client_hash=client) if client else []
     return store().list()

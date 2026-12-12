@@ -3,7 +3,9 @@
 #   powershell -ExecutionPolicy Bypass -File scripts\start-release.ps1              # trained model, preloaded
 #   powershell -ExecutionPolicy Bypass -File scripts\start-release.ps1 -SelfTest    # + one live investigation as a check
 #   powershell -ExecutionPolicy Bypass -File scripts\start-release.ps1 -RulesOnly   # KNIGHTFALL C: no GPU / no model
-#   options: -BackendPort 8000 -FrontendPort 3100 -Checkpoint <dir> -ModelTimeoutS 240 -RequireModel -Rebuild
+#   powershell -ExecutionPolicy Bypass -File scripts\start-release.ps1 -PublicDemo  # before exposing it (Cloudflare Tunnel):
+#        separate fresh database (never your own cases), per-browser case isolation, no live lookups, rate limits
+#   options: -BackendPort 8000 -FrontendPort 3100 -Checkpoint <dir> -ModelTimeoutS 240 -RequireModel -Rebuild -PublicDemo
 #
 # Stop with: powershell -ExecutionPolicy Bypass -File scripts\stop-release.ps1
 #
@@ -22,7 +24,8 @@ param(
     [switch]$RulesOnly,
     [switch]$RequireModel,
     [switch]$SelfTest,
-    [switch]$Rebuild
+    [switch]$Rebuild,
+    [switch]$PublicDemo
 )
 $ErrorActionPreference = "Stop"
 $Root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
@@ -118,6 +121,14 @@ if ($mode -eq "trained") {
     foreach ($v in @("RECRUITSHIELD_ADAPTION_CHECKPOINT", "RECRUITSHIELD_ADAPTION_PRELOAD")) { Remove-Item "Env:$v" -ErrorAction SilentlyContinue }
 }
 Remove-Item Env:RECRUITSHIELD_ADAPTION_MODE -ErrorAction SilentlyContinue   # never the mock adapter in a release run
+if ($PublicDemo) {
+    $env:RECRUITSHIELD_PUBLIC_DEMO = "1"; $env:RECRUITSHIELD_TRUST_PROXY = "1"; $env:RECRUITSHIELD_RETENTION_DAYS = "1"
+    $env:RECRUITSHIELD_DB = Join-Path $StateDir "public-demo.sqlite3"   # NOT data\recruitshield.sqlite3 (your own investigations)
+    if (-not $env:RECRUITSHIELD_CLIENT_SALT) { $env:RECRUITSHIELD_CLIENT_SALT = [guid]::NewGuid().ToString("N") }
+    Ok "public-demo mode: separate database $($env:RECRUITSHIELD_DB); live lookups off; per-browser isolation"
+} else {
+    foreach ($v in @("RECRUITSHIELD_PUBLIC_DEMO", "RECRUITSHIELD_TRUST_PROXY")) { Remove-Item "Env:$v" -ErrorAction SilentlyContinue }
+}
 $env:RECRUITSHIELD_CORS = "http://localhost:$FrontendPort,http://127.0.0.1:$FrontendPort,http://localhost:3000,http://127.0.0.1:3000"
 
 # ---- 4. frontend build (the API address is fixed into the production build) ------------------------------------
@@ -196,9 +207,10 @@ if ($mode -eq "trained") {
 if ($SelfTest) {
     $case = Get-Content (Join-Path $Root "demo\cases\06_model_contribution_pending.json") -Raw | ConvertFrom-Json
     Write-Host "Self-test: running fictional demo case 06 through the live API (trained model: up to $ModelTimeoutS s)..."
-    $r = Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:$BackendPort/api/investigations" -ContentType "application/json" -Body ($case.request | ConvertTo-Json -Depth 10)
+    $hdr = @{ "X-RS-Client" = "selftest-" + [guid]::NewGuid().ToString("N") }   # required in public-demo mode, harmless otherwise
+    $r = Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:$BackendPort/api/investigations" -ContentType "application/json" -Headers $hdr -Body ($case.request | ConvertTo-Json -Depth 10)
     $id = $r.investigation_id; $t0 = Get-Date
-    do { Start-Sleep -Seconds 3; $inv = Invoke-RestMethod "http://127.0.0.1:$BackendPort/api/investigations/$id" } while ($inv.status -in @("pending", "running") -and ((Get-Date) - $t0).TotalSeconds -lt ($ModelTimeoutS + 60))
+    do { Start-Sleep -Seconds 3; $inv = Invoke-RestMethod -Headers $hdr "http://127.0.0.1:$BackendPort/api/investigations/$id" } while ($inv.status -in @("pending", "running") -and ((Get-Date) - $t0).TotalSeconds -lt ($ModelTimeoutS + 60))
     $trained = @($inv.models | Where-Object { $_.inference_mode -eq "adaption_trained" }) | Select-Object -First 1
     Write-Host ("  status={0}  risk={1}  decided_by={2}  trained_ran={3}  ({4:N0} s)" -f $inv.status, $inv.risk.category, $inv.risk.decided_by, [bool]($trained -and $trained.available), ((Get-Date) - $t0).TotalSeconds)
     if ($trained -and $trained.detail) { Write-Host "  trained channel: $($trained.detail)" }
