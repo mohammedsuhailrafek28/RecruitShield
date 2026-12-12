@@ -1,0 +1,24 @@
+{
+ "id": "08_model_crypto_wallet_activation",
+ "fictional": true,
+ "source": "RECRUIT-BENCH v1 frozen case UNS-003 (synthetic, developer-authored). Shown for demonstration only: running it is not a new evaluation, and nothing was tuned on it.",
+ "note": "FICTIONAL. Companies, people and domains are invented (.example). The model contribution appears only when the trained adapter is loaded; in rules-only mode the result is 'insufficient evidence'.",
+ "purpose": "Crypto 'wallet activation' payment phrased without rule trigger words: the rules abstain; the trained model can raise risk only by quoting the mechanism.",
+ "request": {
+  "company_domain": "velmora-systems.example",
+  "company_name": "Velmora Systems",
+  "job_text": "Velmora Systems is hiring a Backend Engineer for its Bengaluru office. You will design REST services in Go and Python, own on-call for the payments API, write integration tests and review pull requests with a team of six engineers.",
+  "recruiter": {
+   "email": "arjun.pillai@velmora-systems.example",
+   "name": "Arjun Pillai"
+  },
+  "recruiter_message": "Congratulations from Velmora Systems! I am Arjun Pillai, HR. You are selected for Backend Engineer. Salary is paid in USDT; activate your wallet by moving 150 USDT into it through our partner exchange first.",
+  "vacancy_location": "Bengaluru",
+  "vacancy_title": "Backend Engineer",
+  "live_providers": false
+ },
+ "expected": {
+  "risk_category": "high_risk_indicators (with the trained model) / insufficient_evidence (rules only)",
+  "why": "Recorded Phase 4B run on the RTX 5050: rules insufficient_evidence, hybrid high_risk_indicators via a verbatim mechanism quote. Greedy 4-bit decoding may differ slightly on a rerun."
+ }
+}

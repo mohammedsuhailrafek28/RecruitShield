@@ -1,5 +1,5 @@
 {
-  "time": "2026-12-12T01:08:28+0530",
+  "time": "2026-12-12T05:46:59+0530",
   "results": {
     "B_model_load_failure": {
       "ok": true,
@@ -13,14 +13,14 @@
         "detail": "Model call failed: ModuleNotFoundError: No module named 'torch'",
         "warnings": []
       },
-      "seconds": 2.36
+      "seconds": 2.26
     },
     "C_rules_only_mode": {
       "ok": true,
       "status_detail": "The Adaption-trained model is not configured on this server (set RECRUITSHIELD_ADAPTION_CHECKPOINT to the extracted adapter folder).",
       "decided_by": "rules",
       "category": "review_required",
-      "seconds": 0.18
+      "seconds": 0.16
     },
     "D_short_live_case": {
       "ok": true,
@@ -109,7 +109,7 @@
           ]
         }
       ],
-      "seconds": 0.18
+      "seconds": 0.17
     },
     "F_release_tags": {
       "ok": true,

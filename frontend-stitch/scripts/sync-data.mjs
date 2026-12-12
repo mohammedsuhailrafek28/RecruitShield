@@ -20,14 +20,15 @@ function read(p) {
 }
 const src = (p, value) => (value == null ? null : { source: p, value });
 
-// ---- demo cases (inputs)
-const demoDir = join(ROOT, "demo", "cases");
-const demo = existsSync(demoDir)
-  ? readdirSync(demoDir).filter((f) => f.endsWith(".json")).sort().map((f) => {
-      const c = JSON.parse(readFileSync(join(demoDir, f), "utf8"));
-      return { id: f.replace(/\.json$/, ""), title: c.purpose ?? f, description: c.note ?? "", fictional: c.fictional ?? true, expected: c.expected ?? null, request: c.request };
+// ---- demo cases (inputs). demo/cases: the six mechanism cases. demo/model_cases: frozen-benchmark cases where only the
+// trained model's grounded quote can raise risk (shown for demonstration; running one is not an evaluation).
+const readDemo = (dir, kind) => existsSync(dir)
+  ? readdirSync(dir).filter((f) => f.endsWith(".json")).sort().map((f) => {
+      const c = JSON.parse(readFileSync(join(dir, f), "utf8"));
+      return { id: f.replace(/\.json$/, ""), kind, title: c.purpose ?? f, description: c.note ?? "", source: c.source ?? null, fictional: c.fictional ?? true, expected: c.expected ?? null, request: c.request };
     })
   : [];
+const demo = [...readDemo(join(ROOT, "demo", "cases"), "mechanism"), ...readDemo(join(ROOT, "demo", "model_cases"), "model")];
 writeFileSync(join(OUT, "demo-cases.json"), JSON.stringify(demo, null, 2));
 
 // ---- recorded e2e runs (genuine, historical)

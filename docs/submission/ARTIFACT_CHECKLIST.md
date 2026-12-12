@@ -1,28 +1,31 @@
-# Submission artifact checklist
+# Submission artifact checklist (final release, 2026-12-12)
 
 | # | Artifact | Location | Status |
 |---|---|---|---|
-| 1 | Source code at a tagged commit | `v0.3.0` (or `v0.3.1-integrated`) | ready (`v0.3.0`) |
-| 2 | README with setup and startup | `README.md`, `docs/release/RELEASE.md` | ready |
-| 3 | Write-up | `docs/submission/SUBMISSION_DRAFT.md` | draft; fill trained-model section after evaluation |
-| 4 | Demo video (3–5 min) | `docs/submission/DEMO_RECORDING_OUTLINE.md` | to record |
-| 5 | Adaption evidence: dataset ids, enhancement job, AutoScientist run id, credits used | `configs/adaption/model_provenance_38df1a96.json`, `reports/adaption/` | dataset ids recorded; model name recorded; **run id: record with `scripts/adaption_run_info.py`** |
-| 6 | Trained model artifact (LoRA adapter) + verification | `models/adaption/38df1a96/` (gitignored), `reports/gpu/phase4_load.json` | **done**: 476/476 tensors attached, architecture match |
-| 7 | Trained-model evaluation (frozen RECRUIT-BENCH, identical contract, base vs adapter) | `reports/model_eval/` | **partial** (10/132, labelled); Phase 4B subsets pending the GPU run |
-| 8 | Dataset documentation and audits | `docs/status/PHASE2C_STATUS.md`, `PHASE2D_STATUS.md`, `reports/adaption/` | ready |
-| 9 | Baselines and grouped-vs-random diagnostic | `reports/emscad/` | ready |
-| 10 | Benchmark (frozen) and its results | `benchmark/recruit_bench_v1/`, `reports/recruit_bench_v1/` | ready |
-| 11 | Security notes | `docs/adr/`, `SUBMISSION_DRAFT.md` §9 | ready |
-| 12 | Limitations stated | `SUBMISSION_DRAFT.md` §10 | ready |
-| 13 | Test evidence | `scripts\check.ps1` output; test counts in `docs/status/PHASE3A_STATUS.md` | ready |
-| 14 | Windows run evidence | `reports\gpu\` from your machine | **done** for Phase 4 (env, load, probe, smoke, 10 cases, e2e demo); Phase 4B pending |
-| 15 | Contingency checks | `scripts/knightfall_check.py` → `reports/knightfall/check.json`; frontend gate | **PASS** (B, C, D, E, F, H; frontend F2–F8) |
-| 16 | Security review | `docs/security/ENDGAME_SECURITY_REVIEW.md` | done |
-| 17 | Novelty-to-evidence matrix | `docs/research/NOVELTY_EVIDENCE_MATRIX.md` | done |
+| 1 | Source code at the release commit | branch `feat/stitch-release-ui` (tag after laptop acceptance: see `docs/release/OWNER_COMMANDS.md`) | ready; tag pending owner review |
+| 2 | README, setup and startup | `README.md`, `docs/release/WINDOWS_STARTUP.md`, `docs/release/RELEASE.md` | ready |
+| 3 | Write-up | `docs/submission/SUBMISSION_DRAFT.md` (final) | ready |
+| 4 | Pitch, project description, architecture, Adaption integration, judge Q&A | `docs/submission/PITCH.md`, `PROJECT_DESCRIPTION.md`, `ARCHITECTURE.md`, `ADAPTION_INTEGRATION.md`, `JUDGE_QA.md` | ready |
+| 5 | Demo video (about 4 min) | script: `docs/submission/DEMO_NARRATION.md` | **to record on the laptop** after checklist A–C |
+| 6 | Adaption evidence: dataset ids, enhancement job, model name, credits | `configs/adaption/model_provenance_38df1a96.json`, `reports/adaption/` | ready; **AutoScientist run id still unrecorded** (run `scripts/adaption_run_info.py` on the laptop; read-only, no credits) |
+| 7 | Trained adapter + load verification | `models/adaption/38df1a96/` (gitignored, on the laptop); 476/476 tensors | done |
+| 8 | Trained-model evaluation | `reports/model_eval/phase4b/frozen_subset/`, `docs/status/PHASE4B_RESULTS.md` | **done on a 50/132 subset** (labelled partial, synthetic); verified reproducible by `scripts/verify_phase4b.py` |
+| 9 | Dataset documentation and audits | `docs/status/PHASE2C_STATUS.md`, `PHASE2D_STATUS.md`, `reports/adaption/` | ready |
+| 10 | Baselines and grouped-vs-random diagnostic | `reports/emscad/` | ready |
+| 11 | Frozen benchmark and results | `benchmark/recruit_bench_v1/` (sha256 `93504857…`), `reports/recruit_bench_v1/` | ready |
+| 12 | Security notes and review | `docs/adr/`, `docs/security/ENDGAME_SECURITY_REVIEW.md` | ready |
+| 13 | Limitations | `SUBMISSION_DRAFT.md` §10, `JUDGE_QA.md` | ready |
+| 14 | Test evidence | backend 190 passed / 13 skipped; frontend 13/13; frontend gate F2–F8 PASS; axe 0 violations | ready (cloud). Laptop: checklist A6 |
+| 15 | Windows run evidence | `reports/gpu/`, `reports/demo/phase4/`, `reports/demo/phase4b/` | ready; release-script run pending (checklist A) |
+| 16 | Frontend acceptance | `docs/frontend/VISUAL_ACCEPTANCE.md`, `reports/frontend/visual/` | cloud: done. Laptop: checklist B–C |
+| 17 | Contingency checks (KNIGHTFALL) | `scripts/knightfall_check.py`, `scripts/start-release.ps1 -RulesOnly`, original `frontend/` | ready; checklist D on the laptop |
+| 18 | Novelty-to-evidence matrix | `docs/research/NOVELTY_EVIDENCE_MATRIX.md` | updated with the Phase 4B results |
+| 19 | Example investigation report (PDF) | export from the Report tab during checklist C10 | **to export on the laptop** |
 
 Before submitting:
-- [ ] `git status` clean
-- [ ] `git tag` shows the submitted tag
-- [ ] every PENDING item is either done or still labelled pending
+
+- [ ] `docs/release/LAPTOP_ACCEPTANCE_CHECKLIST.md` signed off
+- [ ] `git status` clean on the release branch; release tag created (owner command)
+- [ ] every result is labelled as a 50-case synthetic frozen subset, not real-world accuracy
 - [ ] no mock or rules output is called "trained"
-- [ ] no secrets in any committed file (`git grep -I -n "hf_\|sk-\|ADAPTION_API_KEY="`)
+- [ ] no secrets in any committed file (`git grep -I -n -E "hf_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|ADAPTION_API_KEY="`)

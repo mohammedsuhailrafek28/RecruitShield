@@ -11,7 +11,7 @@ export default function DemoPage() {
   return (
     <>
       <PageHeader eyebrow="Demonstration mode" title="Demonstration cases"
-        lede="Six fictional cases that exercise each mechanism. Running one submits it to the live backend, so the result is genuine for this machine at this moment. Recorded runs from the RTX 5050 are shown separately and labelled as recorded." />
+        lede="Six fictional cases that exercise each mechanism, plus two frozen-benchmark cases where only the trained model can raise risk. Running one submits it to the live backend, so the result is genuine for this machine at this moment. Recorded runs from the RTX 5050 are shown separately and labelled as recorded." />
       <Notice title="All companies, people and domains in these cases are fictional">
         Live results depend on what is configured here (rules always; baseline and trained model when available). A recorded result is historical evidence, not live output.
       </Notice>
@@ -19,9 +19,10 @@ export default function DemoPage() {
         {demoCases.map((d) => {
           const recs = recorded.map((r) => ({ phase: r.phase, note: r.note, c: r.cases.find((c: Rec) => c.case === d.id) })).filter((x) => x.c);
           return (
-            <Panel key={d.id} title={d.id.replace(/^\d+_/, "").replace(/_/g, " ")} meta={<Tag tone="demo">Demo · fictional</Tag>}>
+            <Panel key={d.id} title={d.id.replace(/^\d+_/, "").replace(/_/g, " ")} meta={<Tag tone="demo">{d.kind === "model" ? "Model contribution · fictional" : "Demo · fictional"}</Tag>}>
               <div className="flex flex-col gap-gutter-md">
                 <p className="font-body text-body-md">{d.title}</p>
+                {d.source && <p className="font-body text-body-sm text-light-on-surface-variant">{d.source}</p>}
                 {d.expected && <p className="font-body text-body-sm text-light-on-surface-variant">Designed outcome: <span className="font-mono">{String((d.expected as { risk_category?: string }).risk_category ?? "")}</span>. {String((d.expected as { why?: string }).why ?? "")}</p>}
                 <Link href={`/app/new?demo=${d.id}`} className={`${btn.primary} self-start`}>Load into a live investigation</Link>
                 {recs.length > 0 && (

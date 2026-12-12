@@ -1,0 +1,622 @@
+{
+  "investigation_id": "a4d2b52dc8074eef",
+  "created_at": "2026-12-11T16:58:23+00:00",
+  "status": "completed",
+  "progress": [
+    {
+      "step": "claims",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T16:58:23+00:00"
+    },
+    {
+      "step": "claims",
+      "state": "done",
+      "detail": "7 claims, 0 content signals",
+      "at": "2026-12-11T16:58:23+00:00"
+    },
+    {
+      "step": "provider:user_reported_evidence",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T16:58:23+00:00"
+    },
+    {
+      "step": "provider:user_reported_evidence",
+      "state": "success",
+      "detail": "3 user-reported item(s); not independently fetched.",
+      "at": "2026-12-11T16:58:23+00:00"
+    },
+    {
+      "step": "provider:public_salary_reference",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T16:58:23+00:00"
+    },
+    {
+      "step": "provider:public_salary_reference",
+      "state": "not_configured",
+      "detail": "No public salary data source is bundled; supply references (with source URLs) to enable comparison.",
+      "at": "2026-12-11T16:58:23+00:00"
+    },
+    {
+      "step": "provider:job_posting_url",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T16:58:23+00:00"
+    },
+    {
+      "step": "provider:job_posting_url",
+      "state": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "at": "2026-12-11T16:58:23+00:00"
+    },
+    {
+      "step": "provider:official_website",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T16:58:23+00:00"
+    },
+    {
+      "step": "provider:official_website",
+      "state": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "at": "2026-12-11T16:58:23+00:00"
+    },
+    {
+      "step": "provider:official_careers_page",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T16:58:23+00:00"
+    },
+    {
+      "step": "provider:official_careers_page",
+      "state": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "at": "2026-12-11T16:58:23+00:00"
+    },
+    {
+      "step": "provider:greenhouse_board",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T16:58:23+00:00"
+    },
+    {
+      "step": "provider:greenhouse_board",
+      "state": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "at": "2026-12-11T16:58:23+00:00"
+    },
+    {
+      "step": "provider:lever_postings",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T16:58:23+00:00"
+    },
+    {
+      "step": "provider:lever_postings",
+      "state": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "at": "2026-12-11T16:58:23+00:00"
+    },
+    {
+      "step": "provider:rdap",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T16:58:23+00:00"
+    },
+    {
+      "step": "provider:rdap",
+      "state": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "at": "2026-12-11T16:58:23+00:00"
+    },
+    {
+      "step": "provider:dns",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T16:58:23+00:00"
+    },
+    {
+      "step": "provider:dns",
+      "state": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "at": "2026-12-11T16:58:23+00:00"
+    },
+    {
+      "step": "provider:web_search",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T16:58:23+00:00"
+    },
+    {
+      "step": "provider:web_search",
+      "state": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "at": "2026-12-11T16:58:23+00:00"
+    },
+    {
+      "step": "provider:linkedin",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T16:58:23+00:00"
+    },
+    {
+      "step": "provider:linkedin",
+      "state": "access_restricted",
+      "detail": "LinkedIn prohibits automated access without an authorized partner API; RecruitShield does not scrape it, log in, or bypass CAPTCHAs. Check the profile/posting manually and add what you observe as user-reported evidence.",
+      "at": "2026-12-11T16:58:23+00:00"
+    },
+    {
+      "step": "provider:naukri",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T16:58:23+00:00"
+    },
+    {
+      "step": "provider:naukri",
+      "state": "access_restricted",
+      "detail": "Naukri prohibits automated access without an authorized partner API; RecruitShield does not scrape it, log in, or bypass CAPTCHAs. Check the profile/posting manually and add what you observe as user-reported evidence.",
+      "at": "2026-12-11T16:58:23+00:00"
+    },
+    {
+      "step": "fusion",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T16:58:23+00:00"
+    },
+    {
+      "step": "fusion",
+      "state": "done",
+      "detail": "",
+      "at": "2026-12-11T16:58:23+00:00"
+    },
+    {
+      "step": "model",
+      "state": "running",
+      "detail": "adaption_trained",
+      "at": "2026-12-11T16:58:23+00:00"
+    },
+    {
+      "step": "model",
+      "state": "done",
+      "detail": "adaption_trained",
+      "at": "2026-12-11T17:02:25+00:00"
+    },
+    {
+      "step": "assessment",
+      "state": "done",
+      "detail": "review_required",
+      "at": "2026-12-11T17:02:25+00:00"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "clm_b3938ba879e5",
+      "dimension": "company_existence",
+      "kind": "company_name",
+      "value": "Harlowe Instruments",
+      "source": "user_submission",
+      "span": {
+        "start": 0,
+        "end": 19,
+        "text": "Harlowe Instruments"
+      }
+    },
+    {
+      "claim_id": "clm_b5fc46f05633",
+      "dimension": "company_existence",
+      "kind": "company_domain",
+      "value": "harlowe-instruments.example",
+      "source": "user_submission",
+      "span": null
+    },
+    {
+      "claim_id": "clm_2aedbd1eb1e6",
+      "dimension": "vacancy_existence",
+      "kind": "vacancy_title",
+      "value": "QA Engineer",
+      "source": "user_submission",
+      "span": {
+        "start": 32,
+        "end": 43,
+        "text": "QA Engineer"
+      }
+    },
+    {
+      "claim_id": "clm_4bbba8ce89be",
+      "dimension": "vacancy_existence",
+      "kind": "vacancy_location",
+      "value": "Pune",
+      "source": "user_submission",
+      "span": {
+        "start": 47,
+        "end": 51,
+        "text": "Pune"
+      }
+    },
+    {
+      "claim_id": "clm_7237ebe36e7f",
+      "dimension": "recruiter_identity",
+      "kind": "recruiter_name",
+      "value": "Ravi Menon",
+      "source": "recruiter_message",
+      "span": {
+        "start": 12,
+        "end": 22,
+        "text": "Ravi Menon"
+      }
+    },
+    {
+      "claim_id": "clm_df7116fcfe1a",
+      "dimension": "recruiter_identity",
+      "kind": "recruiter_email",
+      "value": "ravi.menon@harlowe-instruments-careers.example",
+      "source": "recruiter_message",
+      "span": null
+    },
+    {
+      "claim_id": "clm_4c4f80124390",
+      "dimension": "recruiter_authorization",
+      "kind": "claimed_authorization",
+      "value": "Recruiter claims to recruit for QA Engineer at Harlowe Instruments",
+      "source": "recruiter_message",
+      "span": null
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev_c253f027bfca",
+      "claim_id": "clm_b3938ba879e5",
+      "dimension": "company_existence",
+      "stance": "supports",
+      "source_url": "https://harlowe-instruments.example/about",
+      "source_type": "official_website",
+      "provider": "user_reported_evidence",
+      "upstream_source_id": null,
+      "retrieval_timestamp": "2026-12-11T16:58:23+00:00",
+      "supporting_text": "Harlowe Instruments designs precision measurement equipment and has offices in Pune and Lyon.",
+      "verification_status": "user_reported",
+      "depends_on": [],
+      "entity_match_confidence": null,
+      "attributes": {}
+    },
+    {
+      "evidence_id": "ev_9b74924cd875",
+      "claim_id": "clm_2aedbd1eb1e6",
+      "dimension": "vacancy_existence",
+      "stance": "supports",
+      "source_url": "https://harlowe-instruments.example/careers/qa-engineer-pune",
+      "source_type": "official_careers_page",
+      "provider": "user_reported_evidence",
+      "upstream_source_id": null,
+      "retrieval_timestamp": "2026-12-11T16:58:23+00:00",
+      "supporting_text": "QA Engineer, Pune. Join our firmware quality team.",
+      "verification_status": "user_reported",
+      "depends_on": [],
+      "entity_match_confidence": null,
+      "attributes": {}
+    },
+    {
+      "evidence_id": "ev_2551d414dd7f",
+      "claim_id": "clm_7237ebe36e7f",
+      "dimension": "recruiter_identity",
+      "stance": "contradicts",
+      "source_url": "https://harlowe-instruments.example/contact",
+      "source_type": "company_confirmation",
+      "provider": "user_reported_evidence",
+      "upstream_source_id": null,
+      "retrieval_timestamp": "2026-12-11T16:58:23+00:00",
+      "supporting_text": "Reply from hr@harlowe-instruments.example: nobody named Ravi Menon works in our recruitment team, and we only email candidates from harlowe-instruments.example.",
+      "verification_status": "user_reported",
+      "depends_on": [],
+      "entity_match_confidence": null,
+      "attributes": {}
+    },
+    {
+      "evidence_id": "ev_91bc76281b99",
+      "claim_id": "clm_7237ebe36e7f",
+      "dimension": "recruiter_identity",
+      "stance": "contradicts",
+      "source_url": null,
+      "source_type": "recruiter_message",
+      "provider": "derived_analysis",
+      "upstream_source_id": "derived:lookalike:harlowe-instruments-careers.example",
+      "retrieval_timestamp": "2026-12-11T16:58:23+00:00",
+      "supporting_text": "Recruiter domain harlowe-instruments-careers.example resembles but differs from the company domain harlowe-instruments.example (possible look-alike domain).",
+      "verification_status": "derived",
+      "depends_on": [],
+      "entity_match_confidence": null,
+      "attributes": {
+        "authority": 0.6,
+        "domain": "harlowe-instruments-careers.example",
+        "contradiction_kind": "lookalike_domain"
+      }
+    }
+  ],
+  "provider_runs": [
+    {
+      "provider": "user_reported_evidence",
+      "status": "success",
+      "detail": "3 user-reported item(s); not independently fetched.",
+      "started_at": "2026-12-11T16:58:23+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [
+        "ev_c253f027bfca",
+        "ev_9b74924cd875",
+        "ev_2551d414dd7f"
+      ],
+      "requests": []
+    },
+    {
+      "provider": "public_salary_reference",
+      "status": "not_configured",
+      "detail": "No public salary data source is bundled; supply references (with source URLs) to enable comparison.",
+      "started_at": "2026-12-11T16:58:23+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "job_posting_url",
+      "status": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "started_at": "2026-12-11T16:58:23+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "official_website",
+      "status": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "started_at": "2026-12-11T16:58:23+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "official_careers_page",
+      "status": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "started_at": "2026-12-11T16:58:23+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "greenhouse_board",
+      "status": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "started_at": "2026-12-11T16:58:23+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "lever_postings",
+      "status": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "started_at": "2026-12-11T16:58:23+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "rdap",
+      "status": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "started_at": "2026-12-11T16:58:23+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "dns",
+      "status": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "started_at": "2026-12-11T16:58:23+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "web_search",
+      "status": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "started_at": "2026-12-11T16:58:23+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "linkedin",
+      "status": "access_restricted",
+      "detail": "LinkedIn prohibits automated access without an authorized partner API; RecruitShield does not scrape it, log in, or bypass CAPTCHAs. Check the profile/posting manually and add what you observe as user-reported evidence.",
+      "started_at": "2026-12-11T16:58:23+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "naukri",
+      "status": "access_restricted",
+      "detail": "Naukri prohibits automated access without an authorized partner API; RecruitShield does not scrape it, log in, or bypass CAPTCHAs. Check the profile/posting manually and add what you observe as user-reported evidence.",
+      "started_at": "2026-12-11T16:58:23+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    }
+  ],
+  "signals": [],
+  "identity": [
+    {
+      "dimension": "company_existence",
+      "status": "weakly_supported",
+      "support_weight": 0.54,
+      "contradiction_weight": 0.0,
+      "independent_supporting_origins": 1,
+      "independent_contradicting_origins": 0,
+      "raw_observations": 1,
+      "origin_groups": [
+        {
+          "origin_id": "org_658642c0e9e0",
+          "evidence_ids": [
+            "ev_c253f027bfca"
+          ],
+          "reasons": [
+            "single observation"
+          ],
+          "authority": 0.54
+        }
+      ],
+      "rationale": []
+    },
+    {
+      "dimension": "vacancy_existence",
+      "status": "weakly_supported",
+      "support_weight": 0.57,
+      "contradiction_weight": 0.0,
+      "independent_supporting_origins": 1,
+      "independent_contradicting_origins": 0,
+      "raw_observations": 1,
+      "origin_groups": [
+        {
+          "origin_id": "org_4ed0ff39b4e6",
+          "evidence_ids": [
+            "ev_9b74924cd875"
+          ],
+          "reasons": [
+            "single observation"
+          ],
+          "authority": 0.57
+        }
+      ],
+      "rationale": []
+    },
+    {
+      "dimension": "recruiter_identity",
+      "status": "contradicted",
+      "support_weight": 0.0,
+      "contradiction_weight": 0.828,
+      "independent_supporting_origins": 0,
+      "independent_contradicting_origins": 2,
+      "raw_observations": 2,
+      "origin_groups": [
+        {
+          "origin_id": "org_a3a949a619d0",
+          "evidence_ids": [
+            "ev_2551d414dd7f"
+          ],
+          "reasons": [
+            "single observation"
+          ],
+          "authority": 0.57
+        },
+        {
+          "origin_id": "org_f1434d91cb73",
+          "evidence_ids": [
+            "ev_91bc76281b99"
+          ],
+          "reasons": [
+            "single observation"
+          ],
+          "authority": 0.6
+        }
+      ],
+      "rationale": [
+        "Company and vacancy evidence are not transferred to this dimension."
+      ]
+    },
+    {
+      "dimension": "recruiter_authorization",
+      "status": "insufficient_evidence",
+      "support_weight": 0.0,
+      "contradiction_weight": 0.0,
+      "independent_supporting_origins": 0,
+      "independent_contradicting_origins": 0,
+      "raw_observations": 0,
+      "origin_groups": [],
+      "rationale": [
+        "Company and vacancy evidence are not transferred to this dimension.",
+        "Missing evidence is treated as unknown, not as support or contradiction."
+      ]
+    }
+  ],
+  "contradictions": [
+    {
+      "kind": "lookalike_domain",
+      "description": "Recruiter domain harlowe-instruments-careers.example resembles but differs from the company domain harlowe-instruments.example (possible look-alike domain).",
+      "evidence_ids": [
+        "ev_91bc76281b99"
+      ],
+      "dimension": "recruiter_identity"
+    }
+  ],
+  "salary": null,
+  "models": [
+    {
+      "inference_mode": "rules",
+      "available": true,
+      "label": null,
+      "score": null,
+      "detail": "Deterministic rules and evidence fusion (0 content signal(s)). Decides the risk category.",
+      "warnings": []
+    },
+    {
+      "inference_mode": "baseline_ml",
+      "available": false,
+      "label": null,
+      "score": null,
+      "detail": "No baseline artifact found. Acquire EMSCAD and run `python -m recruitshield_ml.emscad.run_all` to train it.",
+      "warnings": []
+    },
+    {
+      "inference_mode": "adaption_trained",
+      "available": true,
+      "label": "high_risk_indicator",
+      "score": null,
+      "detail": "LoRA adapter loaded from RECRUITSHIELD_ADAPTION_CHECKPOINT (must be an Adaption AutoScientist export; verify with scripts/verify_checkpoint.py). Advice is applied under evidence constraints (see risk.model_influence).",
+      "warnings": [
+        "Output deviates from the inference contract: bad_status:company_existence; bad_status:vacancy_existence; bad_status:recruiter_identity"
+      ]
+    }
+  ],
+  "risk": {
+    "category": "review_required",
+    "abstained": false,
+    "evidence_coverage": 0.75,
+    "uncertainty": "Moderate: specific inconsistencies were observed and need human verification.",
+    "rationale": [
+      "recruiter identity: contradicted",
+      "Contradiction: Recruiter domain harlowe-instruments-careers.example resembles but differs from the company domain harlowe-instruments.example (possible look-alike domain)."
+    ],
+    "decided_by": "rules",
+    "rules_category": "review_required",
+    "model_influence": [
+      "adaption_trained: 4 cited span(s) not found in the material were discarded (E1).",
+      "adaption_trained: high-risk judgement without a grounded, mechanism-bearing span — not applied (E1/E6).",
+      "adaption_trained: consulted; final category unchanged."
+    ]
+  },
+  "explanations": [
+    "company existence: weakly supported — [ev_c253f027bfca] official_website (supports, authority 0.54)",
+    "vacancy existence: weakly supported — [ev_9b74924cd875] official_careers_page (supports, authority 0.57)",
+    "recruiter identity: contradicted — [ev_2551d414dd7f] company_confirmation (contradicts, authority 0.57); [ev_91bc76281b99] recruiter_message (contradicts, authority 0.6)",
+    "recruiter authorization: insufficient evidence — no authoritative evidence."
+  ],
+  "recommended_steps": [
+    "Look up the recruiter on the company's official channels; contact the company's HR using details you find yourself, not those in the message.",
+    "Ask the company (via an independently obtained contact) to confirm this recruiter or agency is authorized for this specific vacancy."
+  ],
+  "limitations": [
+    "RecruitShield reports indicators and evidence; it does not determine that any real company or recruiter is fraudulent.",
+    "Company domains are supplied by the user; the system does not independently establish which domain is official.",
+    "LinkedIn and Naukri are not accessed automatically (platform terms); their evidence must be entered manually.",
+    "User-reported evidence is not independently fetched and is down-weighted.",
+    "Domain/near-duplicate heuristics can miss paraphrased syndication or merge unrelated boilerplate.",
+    "Authority weights are documented design priors, not calibrated probabilities.",
+    "Live lookups were disabled: only submitted material and user-reported evidence were assessed."
+  ],
+  "error": null
+}

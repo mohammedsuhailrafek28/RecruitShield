@@ -1,7 +1,9 @@
-# RecruitShield — submission draft (AI BuildFest 2026, Track 01, PS01)
+# RecruitShield: submission write-up (AI BuildFest 2026, Track 01, PS01)
 
-> DRAFT. Every number below comes from a committed report (paths given). The Adaption-trained model **exists and has run on
-> the RTX 5050** (Phase 4). Its benchmark results are **PARTIAL** (10 of 132 frozen cases, one category); see section 8.
+> FINAL (2026-12-12). Every number below comes from a committed report (paths given). The Adaption-trained model was
+> evaluated on the RTX 5050 (Phase 4B) on a **selected 50-case subset of the frozen, synthetic, developer-authored
+> RECRUIT-BENCH v1** (unseen mechanisms, hard negatives, missing evidence). These are **not real-world accuracy**; see section 8.
+> Companion documents: `PITCH.md`, `PROJECT_DESCRIPTION.md`, `ARCHITECTURE.md`, `ADAPTION_INTEGRATION.md`, `DEMO_NARRATION.md`, `JUDGE_QA.md`.
 
 ## 1. Problem
 
@@ -16,7 +18,7 @@ often read as fraud, or as legitimacy.
 - **Backend** (FastAPI, SQLite):
   - an investigation pipeline: claim extraction, provider lookups (opt-in and SSRF-hardened), evidence fusion, identity decomposition, contradiction detection, salary context, risk assessment with abstention, and evidence-constrained model fusion;
   - API contract in `contracts/openapi_v1.json`.
-- **Frontend** (Next.js 16, React 19): one investigation page showing risk, the four dimensions, evidence, contradictions, source dependencies, salary and model status.
+- **Frontend** (`frontend-stitch/`, Next.js 16, React 19, built from the Google Stitch design): landing page with a Three.js kinetic atrium; analyst workspace; evidence, relationship explorer, decision comparison and printable report per case; case archive; demonstration cases; research page compiled from committed reports; system status. 0 axe-core WCAG 2.1 AA violations on 12 routes (`docs/frontend/VISUAL_ACCEPTANCE.md`). The original `frontend/` stays as the fallback.
 - **Model channels:**
   - rules: decide the category;
   - EMSCAD baseline: a separate, context-only channel;
@@ -74,12 +76,21 @@ The same model A on a random split reaches test PR-AUC 0.950 and F1 0.915. That 
 - RECRUIT-BENCH v1: 132 fictional, developer-authored cases, frozen (sha256 93504857…) before any score was inspected; separate from training data and never used for generation.
 - Rules engine v0.1: 110/132 (83.3 %), and **0 of 20 on unseen mechanisms**. Post-hoc v0.3: 111/132. The post-hoc result is reported as such, not as held-out performance.
 - **Trained-model evaluation:** the base model and the trained adapter are served from one loaded copy of the weights (adapter on or off), with identical prompt, 4-bit NF4 quantization and greedy decoding. Invalid outputs count as wrong and stay in every denominator.
-  - **Phase 4 (RTX 5050, first prompt format), PARTIAL: 10/132 cases, all recruiter impersonation.** Rules-only 10/10; hybrid 10/10; trained model alone 3/10 (valid JSON 3/10); base 0/10 (empty or prompt echo). Accuracy 95% CI for 10/10 is [0.72, 1.0], so this subset cannot separate the systems (`reports/model_eval/phase4b/partial_10_original/`).
-  - **Diagnosis:** the first prompt put rules-engine evidence lines into the input, and none of the 1,622 training rows had that format. The model copied them into its quotes. A training-aligned prompt and optional schema-guided decoding are implemented. **Their effect is pending the next GPU run**, using a configuration chosen on development cases only.
-  - **Live demo (genuine inference):**
-    - Case 06 escalated from "insufficient evidence" to "high-risk indicators" on a grounded quote ("The amount is adjusted in your first salary, so just keep the receipt and send a photo to me.").
-    - Case 01: a model claim of a money request not present in the case was **blocked** by the guard.
-- Unseen mechanisms: rules 0/20, EMSCAD 1/20; **trained model: not yet measured**.
+  - **Phase 4 (first prompt format), historical:** 10 impersonation cases; the trained model alone produced only 3/10 valid outputs because the prompt format differed from training (`reports/model_eval/phase4b/partial_10_original/`).
+  - **Phase 4B (training-aligned prompt, chosen on development cases by a pre-registered rule), frozen subset 50/132:**
+
+    | Metric | Rules only | EMSCAD | Base Gemma | Trained (alone) | **Hybrid (deployed)** |
+    |---|---|---|---|---|---|
+    | Correct risk category | 30/50 [0.46, 0.72] | n/a | 0/50 | 49/50 [0.90, 1.00] | **43/50 [0.74, 0.93]** |
+    | Unseen mechanisms flagged | 0/20 | 1/20 | 0/20 | 19/20 | **13/20 [0.43, 0.82]** |
+    | Legitimate hard negatives escalated | 0/20 | 0/20 | 0/20 | 0/20 | **0/20** |
+    | Abstention on missing evidence | 10/10 | n/a | 0/10 | 10/10 | 10/10 |
+    | Valid structured output | n/a | n/a | 0/50 | 50/50 | n/a |
+
+    - Model-driven verdict changes: 13, all correct (13 / 0). Paired exact McNemar test, hybrid vs rules: p = 0.0002; trained vs base: p < 0.0001.
+    - The safeguard declined 6 of the trained model's 19 unseen-mechanism catches because the quotes were not verbatim or not mechanism-bearing. Only 34/139 model quotes are verbatim.
+    - Source: `reports/model_eval/phase4b/frozen_subset/`, `docs/status/PHASE4B_RESULTS.md`. Reproducible model-free: `python scripts/verify_phase4b.py` re-scores the recorded outputs (sha256-checked) with 0 differences.
+  - **Live demo:** in Phase 4, case 06 escalated on a grounded quote, and case 01's invented money request was blocked by the guard. In Phase 4B, case 06 did not escalate: its quoted spans carried no mechanism, so E6 correctly refused. Frozen cases UNS-001 and UNS-003 (escalated in the recorded run) are provided as demonstration cases 07 and 08.
 - Demo cases (`demo/cases/`) are separate, fictional, and illustrative only.
 
 ## 9. Security safeguards
@@ -96,18 +107,18 @@ The same model A on a random split reaches test PR-AUC 0.950 and F1 0.915. That 
 ## 10. Limitations
 
 - **Trained model:**
-  - Structured-output validity was 6/16 under the first prompt.
-  - Generation ran at about 3.4–3.9 tokens/s on the RTX 5050 (memory spill suspected; profiling pending).
-  - No representative benchmark result yet.
-  - The base checkpoint named in the adapter (`togethercomputer/gemma-3-4b-pt`) is not public. We serve `google/gemma-3-4b-pt` after an exact architecture match, but weight-level equivalence is not proven.
+  - Quote fidelity: only 34/139 quotes are verbatim, so the safeguard declined 6 correct catches.
+  - Speed: about 50 s per case (3.2 tokens/s, unmerged FP32 LoRA, GPU utilisation median 9%).
+  - Base checkpoint: the one named in the adapter (`togethercomputer/gemma-3-4b-pt`) is not public. We serve `google/gemma-3-4b-pt` after an exact architecture match; weight-level equivalence is not proven.
+- **Evaluation:** 82 of 132 frozen cases (including the counterfactual pairs) are not model-evaluated. The 50-case subset was chosen to separate the systems. There is no real-world measurement.
 - **Data:** V2 is synthetic and template-based; the policy is conservative (registry-only company existence; networking profiles never count).
 - **Benchmark:** synthetic and developer-authored.
 - **Scope:** the rules fail on unseen mechanisms, and the EMSCAD baseline sees only posting text.
-- **Not executed:** the Phase 4B GPU run (prompt comparison, unseen and hard-negative frozen subsets) and the full 132-case model benchmark.
 
 ## 11. Reproduction
 
 See `docs/release/RELEASE.md` (environment, hashes, startup) and `docs/ops/ENHANCEMENT_INGESTION_RUNBOOK.md`.
 
-- **Commands:** `scripts\setup.cmd` → `scripts\start.cmd`; tests via `scripts\check.ps1`; demo via `python demo/run_demo.py`.
+- **Release startup (trained model + release UI):** `scripts\start-release.ps1 -SelfTest`; see `docs/release/WINDOWS_STARTUP.md`. Fallback: `scripts\setup.cmd` → `scripts\start.cmd` (original UI).
+- **Results verification:** `python scripts/verify_phase4b.py` (CPU only). Tests: `scripts\check.ps1`.
 - **Data rebuild:** `python -m recruitshield_ml.scenarios.generate && python -m recruitshield_ml.scenarios.audit_v2`, which is deterministic (same sha256).

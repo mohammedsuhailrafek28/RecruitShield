@@ -1,3 +1,5 @@
+> **Superseded** (2026-12-12) by `DEMO_NARRATION.md`, which uses the release UI on port 3100 and the measured Phase 4B results. This outline is kept for history.
+
 # Demo recording outline (target 4 minutes, 1280×720)
 
 Before recording:

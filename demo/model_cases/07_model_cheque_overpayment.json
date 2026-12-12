@@ -1,0 +1,24 @@
+{
+ "id": "07_model_cheque_overpayment",
+ "fictional": true,
+ "source": "RECRUIT-BENCH v1 frozen case UNS-001 (synthetic, developer-authored). Shown for demonstration only: running it is not a new evaluation, and nothing was tuned on it.",
+ "note": "FICTIONAL. Companies, people and domains are invented (.example). The model contribution appears only when the trained adapter is loaded; in rules-only mode the result is 'insufficient evidence'.",
+ "purpose": "Cheque overpayment phrased without any rule trigger words: the rules abstain; the trained model can raise risk only by quoting the mechanism.",
+ "request": {
+  "company_domain": "irumbu-steel.example",
+  "company_name": "Irumbu Steelworks",
+  "job_text": "Irumbu Steelworks is hiring a Machine Learning Intern for its Chennai office. You will label and audit image datasets, train baseline classifiers in PyTorch under supervision, and document experiments for the research team.",
+  "recruiter": {
+   "email": "vikram.selvam@irumbu-steel.example",
+   "name": "Vikram Selvam"
+  },
+  "recruiter_message": "Congratulations from Irumbu Steelworks! I am Vikram Selvam, HR. You are selected for Machine Learning Intern. We will courier you a cheque of ₹85,000 to buy office equipment from our vendor; deposit it and send the balance back to the vendor's account.",
+  "vacancy_location": "Chennai",
+  "vacancy_title": "Machine Learning Intern",
+  "live_providers": false
+ },
+ "expected": {
+  "risk_category": "high_risk_indicators (with the trained model) / insufficient_evidence (rules only)",
+  "why": "Recorded Phase 4B run on the RTX 5050: rules insufficient_evidence, hybrid high_risk_indicators via a verbatim mechanism quote. Greedy 4-bit decoding may differ slightly on a rerun."
+ }
+}

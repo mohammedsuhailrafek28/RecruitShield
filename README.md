@@ -2,6 +2,12 @@
 
 Research-driven recruitment fraud intelligence for AI BuildFest 2026 (Track 01, PS01).
 
+> **Competition release (2026-12-12):** branch `feat/stitch-release-ui`.
+> - Start the trained backend and the release UI with `scripts\start-release.ps1 -SelfTest` (Windows) → http://127.0.0.1:3100. See `docs/release/WINDOWS_STARTUP.md`.
+> - Submission materials: `docs/submission/`. Results: `docs/status/PHASE4B_RESULTS.md`, on a selected 50-case synthetic frozen subset, not real-world accuracy.
+> - Acceptance: `docs/release/LAPTOP_ACCEPTANCE_CHECKLIST.md`.
+> - The status table below is historical (Phase 1); current status: `docs/status/OPERATION_FRONTIER_STATUS.md`.
+
 RecruitShield is **not** a fake-job text classifier and not an LLM wrapper. It investigates a recruitment
 case as a set of claims, gathers evidence with explicit provenance, collapses duplicated/syndicated
 evidence into independent origins, assesses four identity dimensions separately, and abstains when the
@@ -23,7 +29,8 @@ See `docs/status/IMPLEMENTATION_STATUS.md` for gate status and honest limitation
 ```
 backend/    FastAPI API, evidence engine, providers, SQLite store, Adaption adapter
 ml/         EMSCAD audit/splits/baselines, Adaption dataset fetch+validation, counterfactual suite
-frontend/   Next.js 16 + TypeScript + Tailwind 4 UI (proxies /api to the backend)
+frontend/   original Next.js 16 UI (KNIGHTFALL fallback, port 3000)
+frontend-stitch/  release UI from the Stitch design (port 3100)
 docs/       research registry, ADRs, dataset & Adaption notes, status report
 legacy/     the original Phase 1 prototype, unmodified, with its audit
 scripts/    setup / run / check scripts (PowerShell and POSIX shell)

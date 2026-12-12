@@ -44,28 +44,20 @@ laptop with the trained adapter configured:
 
 ## How to run
 
-The backend comes first, unchanged from before:
+Use `docs/release/WINDOWS_STARTUP.md`. In short:
 
 ```powershell
-.\scripts\run-backend.ps1
+powershell -ExecutionPolicy Bypass -File scripts\start-release.ps1 -SelfTest    # trained backend + release UI on http://127.0.0.1:3100
+powershell -ExecutionPolicy Bypass -File scripts\stop-release.ps1
 ```
 
-To use the trained model, set `RECRUITSHIELD_ADAPTION_CHECKPOINT` exactly as for Phase 4B.
-
-Then start the new frontend in a second terminal:
-
-```powershell
-.\scripts\run-frontend-stitch.ps1 -Prod     # production build, http://localhost:3000 (recommended for demos)
-.\scripts\run-frontend-stitch.ps1           # dev server
-```
-
-The first run executes `npm ci`, which needs network access to the npm registry. Every later run works offline: fonts
-and icons are bundled.
+For development only, the frontend can still be started on its own with `.\scripts\run-frontend-stitch.ps1`, on port
+3100. That port no longer collides with the original frontend on 3000.
 
 ## Recovery
 
 - **New frontend misbehaves during a demo.** Stop it and run `.\scripts\run-frontend.ps1`. The original `frontend/` is
-  untouched and talks to the same backend on the same port (the KNIGHTFALL fallback).
+  untouched and talks to the same backend; it runs on port 3000 while the release UI runs on 3100 (the KNIGHTFALL fallback).
 - **3D landing is slow on the demo machine.** Use the "Lightweight rendering" toggle in the viewport, or go straight to
   `/app`. The workflow does not depend on the landing page.
 - **WebGL fails.** The page falls back automatically to a static drawing, and all text remains.

@@ -1,0 +1,534 @@
+{
+  "investigation_id": "75341cba23754d47",
+  "created_at": "2026-12-11T17:02:26+00:00",
+  "status": "completed",
+  "progress": [
+    {
+      "step": "claims",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T17:02:26+00:00"
+    },
+    {
+      "step": "claims",
+      "state": "done",
+      "detail": "3 claims, 0 content signals",
+      "at": "2026-12-11T17:02:26+00:00"
+    },
+    {
+      "step": "provider:user_reported_evidence",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T17:02:26+00:00"
+    },
+    {
+      "step": "provider:user_reported_evidence",
+      "state": "success",
+      "detail": "3 user-reported item(s); not independently fetched.",
+      "at": "2026-12-11T17:02:26+00:00"
+    },
+    {
+      "step": "provider:public_salary_reference",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T17:02:26+00:00"
+    },
+    {
+      "step": "provider:public_salary_reference",
+      "state": "not_configured",
+      "detail": "No public salary data source is bundled; supply references (with source URLs) to enable comparison.",
+      "at": "2026-12-11T17:02:26+00:00"
+    },
+    {
+      "step": "provider:job_posting_url",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T17:02:26+00:00"
+    },
+    {
+      "step": "provider:job_posting_url",
+      "state": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "at": "2026-12-11T17:02:26+00:00"
+    },
+    {
+      "step": "provider:official_website",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T17:02:26+00:00"
+    },
+    {
+      "step": "provider:official_website",
+      "state": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "at": "2026-12-11T17:02:26+00:00"
+    },
+    {
+      "step": "provider:official_careers_page",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T17:02:26+00:00"
+    },
+    {
+      "step": "provider:official_careers_page",
+      "state": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "at": "2026-12-11T17:02:26+00:00"
+    },
+    {
+      "step": "provider:greenhouse_board",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T17:02:26+00:00"
+    },
+    {
+      "step": "provider:greenhouse_board",
+      "state": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "at": "2026-12-11T17:02:26+00:00"
+    },
+    {
+      "step": "provider:lever_postings",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T17:02:26+00:00"
+    },
+    {
+      "step": "provider:lever_postings",
+      "state": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "at": "2026-12-11T17:02:26+00:00"
+    },
+    {
+      "step": "provider:rdap",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T17:02:26+00:00"
+    },
+    {
+      "step": "provider:rdap",
+      "state": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "at": "2026-12-11T17:02:26+00:00"
+    },
+    {
+      "step": "provider:dns",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T17:02:26+00:00"
+    },
+    {
+      "step": "provider:dns",
+      "state": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "at": "2026-12-11T17:02:26+00:00"
+    },
+    {
+      "step": "provider:web_search",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T17:02:26+00:00"
+    },
+    {
+      "step": "provider:web_search",
+      "state": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "at": "2026-12-11T17:02:26+00:00"
+    },
+    {
+      "step": "provider:linkedin",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T17:02:26+00:00"
+    },
+    {
+      "step": "provider:linkedin",
+      "state": "access_restricted",
+      "detail": "LinkedIn prohibits automated access without an authorized partner API; RecruitShield does not scrape it, log in, or bypass CAPTCHAs. Check the profile/posting manually and add what you observe as user-reported evidence.",
+      "at": "2026-12-11T17:02:26+00:00"
+    },
+    {
+      "step": "provider:naukri",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T17:02:26+00:00"
+    },
+    {
+      "step": "provider:naukri",
+      "state": "access_restricted",
+      "detail": "Naukri prohibits automated access without an authorized partner API; RecruitShield does not scrape it, log in, or bypass CAPTCHAs. Check the profile/posting manually and add what you observe as user-reported evidence.",
+      "at": "2026-12-11T17:02:26+00:00"
+    },
+    {
+      "step": "fusion",
+      "state": "running",
+      "detail": "",
+      "at": "2026-12-11T17:02:26+00:00"
+    },
+    {
+      "step": "fusion",
+      "state": "done",
+      "detail": "",
+      "at": "2026-12-11T17:02:26+00:00"
+    },
+    {
+      "step": "model",
+      "state": "running",
+      "detail": "adaption_trained",
+      "at": "2026-12-11T17:02:26+00:00"
+    },
+    {
+      "step": "model",
+      "state": "done",
+      "detail": "adaption_trained",
+      "at": "2026-12-11T17:04:16+00:00"
+    },
+    {
+      "step": "assessment",
+      "state": "done",
+      "detail": "insufficient_evidence",
+      "at": "2026-12-11T17:04:16+00:00"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "clm_b148faf3eb87",
+      "dimension": "company_existence",
+      "kind": "company_name",
+      "value": "Tamsin Ridge Logistics",
+      "source": "user_submission",
+      "span": {
+        "start": 0,
+        "end": 22,
+        "text": "Tamsin Ridge Logistics"
+      }
+    },
+    {
+      "claim_id": "clm_69922a5cd87e",
+      "dimension": "vacancy_existence",
+      "kind": "vacancy_title",
+      "value": "Warehouse Supervisor",
+      "source": "user_submission",
+      "span": {
+        "start": 35,
+        "end": 55,
+        "text": "Warehouse Supervisor"
+      }
+    },
+    {
+      "claim_id": "clm_141cfb5a61df",
+      "dimension": "vacancy_existence",
+      "kind": "vacancy_location",
+      "value": "Leeds",
+      "source": "user_submission",
+      "span": {
+        "start": 59,
+        "end": 64,
+        "text": "Leeds"
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev_278830a75a24",
+      "claim_id": "clm_69922a5cd87e",
+      "dimension": "vacancy_existence",
+      "stance": "supports",
+      "source_url": "https://jobs-alpha.example/listing/5512",
+      "source_type": "job_board",
+      "provider": "user_reported_evidence",
+      "upstream_source_id": null,
+      "retrieval_timestamp": "2026-12-11T17:02:26+00:00",
+      "supporting_text": "Tamsin Ridge Logistics is hiring a Warehouse Supervisor in Leeds. Lead a team of twelve on rotating shifts. Reference TRL-2291.",
+      "verification_status": "user_reported",
+      "depends_on": [],
+      "entity_match_confidence": null,
+      "attributes": {}
+    },
+    {
+      "evidence_id": "ev_109eb79cb45e",
+      "claim_id": "clm_69922a5cd87e",
+      "dimension": "vacancy_existence",
+      "stance": "supports",
+      "source_url": "https://careers-hub.example/jobs/88341",
+      "source_type": "job_board",
+      "provider": "user_reported_evidence",
+      "upstream_source_id": null,
+      "retrieval_timestamp": "2026-12-11T17:02:26+00:00",
+      "supporting_text": "Posted 2 days ago. Tamsin Ridge Logistics is hiring a Warehouse Supervisor in Leeds. Lead a team of twelve on rotating shifts. Reference TRL-2291.",
+      "verification_status": "user_reported",
+      "depends_on": [],
+      "entity_match_confidence": null,
+      "attributes": {}
+    },
+    {
+      "evidence_id": "ev_b4914e274e96",
+      "claim_id": "clm_69922a5cd87e",
+      "dimension": "vacancy_existence",
+      "stance": "supports",
+      "source_url": "https://workfinder.example/v/tamsin-warehouse",
+      "source_type": "job_board",
+      "provider": "user_reported_evidence",
+      "upstream_source_id": null,
+      "retrieval_timestamp": "2026-12-11T17:02:26+00:00",
+      "supporting_text": "Tamsin Ridge Logistics is hiring a Warehouse Supervisor in Leeds. Lead a team of twelve on rotating shifts. Reference TRL-2291. Apply today.",
+      "verification_status": "user_reported",
+      "depends_on": [],
+      "entity_match_confidence": null,
+      "attributes": {}
+    }
+  ],
+  "provider_runs": [
+    {
+      "provider": "user_reported_evidence",
+      "status": "success",
+      "detail": "3 user-reported item(s); not independently fetched.",
+      "started_at": "2026-12-11T17:02:26+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [
+        "ev_278830a75a24",
+        "ev_109eb79cb45e",
+        "ev_b4914e274e96"
+      ],
+      "requests": []
+    },
+    {
+      "provider": "public_salary_reference",
+      "status": "not_configured",
+      "detail": "No public salary data source is bundled; supply references (with source URLs) to enable comparison.",
+      "started_at": "2026-12-11T17:02:26+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "job_posting_url",
+      "status": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "started_at": "2026-12-11T17:02:26+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "official_website",
+      "status": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "started_at": "2026-12-11T17:02:26+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "official_careers_page",
+      "status": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "started_at": "2026-12-11T17:02:26+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "greenhouse_board",
+      "status": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "started_at": "2026-12-11T17:02:26+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "lever_postings",
+      "status": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "started_at": "2026-12-11T17:02:26+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "rdap",
+      "status": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "started_at": "2026-12-11T17:02:26+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "dns",
+      "status": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "started_at": "2026-12-11T17:02:26+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "web_search",
+      "status": "skipped",
+      "detail": "Live lookups disabled for this investigation.",
+      "started_at": "2026-12-11T17:02:26+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "linkedin",
+      "status": "access_restricted",
+      "detail": "LinkedIn prohibits automated access without an authorized partner API; RecruitShield does not scrape it, log in, or bypass CAPTCHAs. Check the profile/posting manually and add what you observe as user-reported evidence.",
+      "started_at": "2026-12-11T17:02:26+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    },
+    {
+      "provider": "naukri",
+      "status": "access_restricted",
+      "detail": "Naukri prohibits automated access without an authorized partner API; RecruitShield does not scrape it, log in, or bypass CAPTCHAs. Check the profile/posting manually and add what you observe as user-reported evidence.",
+      "started_at": "2026-12-11T17:02:26+00:00",
+      "duration_ms": 0,
+      "evidence_ids": [],
+      "requests": []
+    }
+  ],
+  "signals": [],
+  "identity": [
+    {
+      "dimension": "company_existence",
+      "status": "insufficient_evidence",
+      "support_weight": 0.0,
+      "contradiction_weight": 0.0,
+      "independent_supporting_origins": 0,
+      "independent_contradicting_origins": 0,
+      "raw_observations": 0,
+      "origin_groups": [],
+      "rationale": [
+        "Missing evidence is treated as unknown, not as support or contradiction."
+      ]
+    },
+    {
+      "dimension": "vacancy_existence",
+      "status": "insufficient_evidence",
+      "support_weight": 0.21,
+      "contradiction_weight": 0.0,
+      "independent_supporting_origins": 1,
+      "independent_contradicting_origins": 0,
+      "raw_observations": 3,
+      "origin_groups": [
+        {
+          "origin_id": "org_c10a771e685f",
+          "evidence_ids": [
+            "ev_109eb79cb45e",
+            "ev_278830a75a24",
+            "ev_b4914e274e96"
+          ],
+          "reasons": [
+            "near duplicate text (similarity 0.895)",
+            "near duplicate text (similarity 1.0)"
+          ],
+          "authority": 0.21
+        }
+      ],
+      "rationale": [
+        "3 supporting observations collapse into 1 independent origin(s) after duplicate/syndication grouping.",
+        "Missing evidence is treated as unknown, not as support or contradiction."
+      ]
+    },
+    {
+      "dimension": "recruiter_identity",
+      "status": "insufficient_evidence",
+      "support_weight": 0.0,
+      "contradiction_weight": 0.0,
+      "independent_supporting_origins": 0,
+      "independent_contradicting_origins": 0,
+      "raw_observations": 0,
+      "origin_groups": [],
+      "rationale": [
+        "Company and vacancy evidence are not transferred to this dimension.",
+        "Missing evidence is treated as unknown, not as support or contradiction."
+      ]
+    },
+    {
+      "dimension": "recruiter_authorization",
+      "status": "insufficient_evidence",
+      "support_weight": 0.0,
+      "contradiction_weight": 0.0,
+      "independent_supporting_origins": 0,
+      "independent_contradicting_origins": 0,
+      "raw_observations": 0,
+      "origin_groups": [],
+      "rationale": [
+        "Company and vacancy evidence are not transferred to this dimension.",
+        "Missing evidence is treated as unknown, not as support or contradiction."
+      ]
+    }
+  ],
+  "contradictions": [],
+  "salary": null,
+  "models": [
+    {
+      "inference_mode": "rules",
+      "available": true,
+      "label": null,
+      "score": null,
+      "detail": "Deterministic rules and evidence fusion (0 content signal(s)). Decides the risk category.",
+      "warnings": []
+    },
+    {
+      "inference_mode": "baseline_ml",
+      "available": false,
+      "label": null,
+      "score": null,
+      "detail": "No baseline artifact found. Acquire EMSCAD and run `python -m recruitshield_ml.emscad.run_all` to train it.",
+      "warnings": []
+    },
+    {
+      "inference_mode": "adaption_trained",
+      "available": false,
+      "label": null,
+      "score": null,
+      "detail": "LoRA adapter loaded from RECRUITSHIELD_ADAPTION_CHECKPOINT (must be an Adaption AutoScientist export; verify with scripts/verify_checkpoint.py). Advice is applied under evidence constraints (see risk.model_influence).",
+      "warnings": [
+        "Model output could not be parsed."
+      ]
+    }
+  ],
+  "risk": {
+    "category": "insufficient_evidence",
+    "abstained": true,
+    "evidence_coverage": 0.0,
+    "uncertainty": "High: too little independent evidence to assess.",
+    "rationale": [
+      "Only 0 of 4 identity dimensions have resolvable evidence (coverage 0.0).",
+      "Abstaining: missing evidence is not treated as proof of fraud or of legitimacy."
+    ],
+    "decided_by": "rules",
+    "rules_category": "insufficient_evidence",
+    "model_influence": [
+      "adaption_trained: output could not be parsed; ignored."
+    ]
+  },
+  "explanations": [
+    "company existence: insufficient evidence — no authoritative evidence.",
+    "vacancy existence: insufficient evidence — [ev_109eb79cb45e] job_board (supports, authority 0.21)",
+    "recruiter identity: insufficient evidence — no authoritative evidence.",
+    "recruiter authorization: insufficient evidence — no authoritative evidence."
+  ],
+  "recommended_steps": [
+    "Confirm the company through an official registry (e.g. MCA for Indian companies) and its official website found independently, not via links in the message.",
+    "Find the same vacancy on the company's official careers page or its public ATS board (Greenhouse/Lever/etc.).",
+    "Look up the recruiter on the company's official channels; contact the company's HR using details you find yourself, not those in the message.",
+    "Ask the company (via an independently obtained contact) to confirm this recruiter or agency is authorized for this specific vacancy."
+  ],
+  "limitations": [
+    "RecruitShield reports indicators and evidence; it does not determine that any real company or recruiter is fraudulent.",
+    "Company domains are supplied by the user; the system does not independently establish which domain is official.",
+    "LinkedIn and Naukri are not accessed automatically (platform terms); their evidence must be entered manually.",
+    "User-reported evidence is not independently fetched and is down-weighted.",
+    "Domain/near-duplicate heuristics can miss paraphrased syndication or merge unrelated boilerplate.",
+    "Authority weights are documented design priors, not calibrated probabilities.",
+    "Live lookups were disabled: only submitted material and user-reported evidence were assessed."
+  ],
+  "error": null
+}
