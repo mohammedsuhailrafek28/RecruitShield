@@ -45,17 +45,36 @@ with sync_playwright() as p:
     res["checks"]["page_height_vh"] = round(doc_h / vh, 2); res["checks"]["narrative_height_vh"] = round(narrative_h / vh, 2)
     res["checks"]["canvas_present"] = page.locator("canvas").count()
     res["checks"]["webgl_fallback_shown"] = page.get_by_text("static drawing").count() > 0
-    arts = page.locator("article")
-    for i in range(arts.count()):
-        arts.nth(i).scroll_into_view_if_needed()
-        page.evaluate("(i)=>{const a=document.querySelectorAll('article')[i]; scrollTo(0, a.getBoundingClientRect().top + scrollY - innerHeight*0.25)}", i)
-        page.wait_for_timeout(2200)  # engine eases ~1 s; SwiftShader frames are slow
-        canvas_top = page.evaluate("document.querySelector('canvas') ? Math.round(document.querySelector('canvas').getBoundingClientRect().top) : null")
-        res["checks"].setdefault("canvas_top_px_per_chapter", []).append(canvas_top)
-        labels = page.evaluate("[...document.querySelectorAll('canvas ~ div span')].map(s=>s.textContent)")
-        res["checks"].setdefault("labels_per_chapter", []).append(labels)
-        res["checks"].setdefault("renderer_per_chapter", []).append(page.evaluate("(()=>{const c=document.querySelector('canvas');return c?{calls:+c.dataset.drawCalls,triangles:+c.dataset.triangles}:null})()"))
-        shot(page, f"landing_ch{i + 1}")
+    # ---- narrative synchronisation: scroll each chapter to the reading line, forward then reverse, and compare
+    # the article under the reading line, aria-current, the chapter rail, the scene's displayed progress and the callouts
+    expected_labels = [["10-level limestone atrium"], ["Company existence · supported"], ["3 routes, 1 upstream source"],
+                       ["Contradiction: the bridge does not reach"], ["Rules · trained model · evidence safeguard"], ["The path that holds up"]]
+    n_art = page.locator("article").count()
+    sync = []
+    order = list(range(n_art)) + list(range(n_art - 2, -1, -1))
+    for step, i in enumerate(order):
+        # put the article's heading block on the reading line (50% of the viewport)
+        page.evaluate("(i)=>{const a=document.querySelectorAll('article')[i]; const r=a.getBoundingClientRect(); scrollTo(0, scrollY + r.top + r.height/2 - innerHeight*0.5)}", i)
+        page.wait_for_timeout(2600)  # engine easing; SwiftShader frames are slow
+        st = page.evaluate("""()=>{const arts=[...document.querySelectorAll('article')]; const mid=innerHeight*0.5;
+          const under=arts.findIndex(a=>{const r=a.getBoundingClientRect(); return r.top<=mid && mid<r.bottom});
+          const cur=arts.findIndex(a=>a.getAttribute('aria-current')==='step');
+          const rail=[...document.querySelectorAll('ol li')].findIndex(li=>li.textContent.includes('·'));
+          const c=document.querySelector('canvas'); const sp=c? +c.dataset.sceneProgress : null;
+          const labels=[...document.querySelectorAll('[data-callout]')].map(e=>e.dataset.callout);
+          return {under,cur,rail,scene:sp,labels, calls:c?+c.dataset.drawCalls:null, tris:c?+c.dataset.triangles:null}}""")
+        st["chapter"] = i
+        st["direction"] = "forward" if step < n_art else "reverse"
+        st["ok"] = (st["under"] == i and st["cur"] == i and st["rail"] == i and st["scene"] is not None and abs(st["scene"] - i) < 0.02
+                    and all(l in st["labels"] for l in expected_labels[i]))
+        sync.append(st)
+        if step < n_art:
+            res["checks"].setdefault("canvas_top_px_per_chapter", []).append(page.evaluate("Math.round(document.querySelector('canvas').getBoundingClientRect().top)"))
+            res["checks"].setdefault("renderer_per_chapter", []).append({"calls": st["calls"], "triangles": st["tris"]})
+            res["checks"].setdefault("labels_per_chapter", []).append(st["labels"])
+            shot(page, f"landing_ch{i + 1}")
+    res["checks"]["sync"] = sync
+    res["checks"]["sync_all_ok"] = all(s["ok"] for s in sync)
     page.evaluate("scrollTo(0, document.body.scrollHeight)"); page.wait_for_timeout(800); shot(page, "landing_end")
     page.goto(BASE + "/", wait_until="networkidle"); shot(page, "landing_full", full=True)
     ctx.close()

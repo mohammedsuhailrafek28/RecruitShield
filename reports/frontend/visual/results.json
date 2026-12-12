@@ -1,7 +1,7 @@
 {
   "base": "http://127.0.0.1:3100",
   "pages": {
-    "landing_load_s": 0.98
+    "landing_load_s": 1.07
   },
   "checks": {
     "chapter_headlines": [
@@ -12,8 +12,8 @@
       "Follow the evidence. Question the assumptions.",
       "Find the path that holds up."
     ],
-    "page_height_vh": 6.14,
-    "narrative_height_vh": 4.74,
+    "page_height_vh": 6.31,
+    "narrative_height_vh": 4.09,
     "canvas_present": 1,
     "webgl_fallback_shown": false,
     "canvas_top_px_per_chapter": [
@@ -22,7 +22,33 @@
       56,
       56,
       56,
-      56
+      52
+    ],
+    "renderer_per_chapter": [
+      {
+        "calls": 303,
+        "triangles": 129984
+      },
+      {
+        "calls": 300,
+        "triangles": 129948
+      },
+      {
+        "calls": 274,
+        "triangles": 128808
+      },
+      {
+        "calls": 231,
+        "triangles": 127464
+      },
+      {
+        "calls": 179,
+        "triangles": 124356
+      },
+      {
+        "calls": 303,
+        "triangles": 129984
+      }
     ],
     "labels_per_chapter": [
       [
@@ -52,36 +78,182 @@
         "Still unresolved"
       ]
     ],
-    "renderer_per_chapter": [
+    "sync": [
       {
-        "calls": 281,
-        "triangles": 123876
+        "under": 0,
+        "cur": 0,
+        "rail": 0,
+        "scene": 0,
+        "labels": [
+          "10-level limestone atrium",
+          "Nine kinetic stair assemblies"
+        ],
+        "calls": 303,
+        "tris": 129984,
+        "chapter": 0,
+        "direction": "forward",
+        "ok": true
       },
       {
-        "calls": 281,
-        "triangles": 123876
+        "under": 1,
+        "cur": 1,
+        "rail": 1,
+        "scene": 1,
+        "labels": [
+          "Company existence \u00b7 supported",
+          "Vacancy existence \u00b7 supported",
+          "Recruiter identity \u00b7 unresolved",
+          "Authorization \u00b7 not reached"
+        ],
+        "calls": 300,
+        "tris": 129948,
+        "chapter": 1,
+        "direction": "forward",
+        "ok": true
       },
       {
-        "calls": 263,
-        "triangles": 123660
+        "under": 2,
+        "cur": 2,
+        "rail": 2,
+        "scene": 2,
+        "labels": [
+          "3 routes, 1 upstream source",
+          "Copies count once"
+        ],
+        "calls": 274,
+        "tris": 128808,
+        "chapter": 2,
+        "direction": "forward",
+        "ok": true
       },
       {
-        "calls": 251,
-        "triangles": 122964
+        "under": 3,
+        "cur": 3,
+        "rail": 3,
+        "scene": 3,
+        "labels": [
+          "Contradiction: the bridge does not reach",
+          "Recruiter identity \u00b7 contradicted"
+        ],
+        "calls": 231,
+        "tris": 127464,
+        "chapter": 3,
+        "direction": "forward",
+        "ok": true
       },
       {
-        "calls": 203,
-        "triangles": 121284
+        "under": 4,
+        "cur": 4,
+        "rail": 4,
+        "scene": 4,
+        "labels": [
+          "Rules \u00b7 trained model \u00b7 evidence safeguard",
+          "Only grounded quotes can raise risk"
+        ],
+        "calls": 179,
+        "tris": 124356,
+        "chapter": 4,
+        "direction": "forward",
+        "ok": true
       },
       {
-        "calls": 281,
-        "triangles": 123876
+        "under": 5,
+        "cur": 5,
+        "rail": 5,
+        "scene": 5,
+        "labels": [
+          "The path that holds up",
+          "Still unresolved"
+        ],
+        "calls": 303,
+        "tris": 129984,
+        "chapter": 5,
+        "direction": "forward",
+        "ok": true
+      },
+      {
+        "under": 4,
+        "cur": 4,
+        "rail": 4,
+        "scene": 4,
+        "labels": [
+          "Rules \u00b7 trained model \u00b7 evidence safeguard",
+          "Only grounded quotes can raise risk"
+        ],
+        "calls": 179,
+        "tris": 124356,
+        "chapter": 4,
+        "direction": "reverse",
+        "ok": true
+      },
+      {
+        "under": 3,
+        "cur": 3,
+        "rail": 3,
+        "scene": 3,
+        "labels": [
+          "Contradiction: the bridge does not reach",
+          "Recruiter identity \u00b7 contradicted"
+        ],
+        "calls": 231,
+        "tris": 127464,
+        "chapter": 3,
+        "direction": "reverse",
+        "ok": true
+      },
+      {
+        "under": 2,
+        "cur": 2,
+        "rail": 2,
+        "scene": 2,
+        "labels": [
+          "3 routes, 1 upstream source",
+          "Copies count once"
+        ],
+        "calls": 274,
+        "tris": 128808,
+        "chapter": 2,
+        "direction": "reverse",
+        "ok": true
+      },
+      {
+        "under": 1,
+        "cur": 1,
+        "rail": 1,
+        "scene": 1,
+        "labels": [
+          "Company existence \u00b7 supported",
+          "Vacancy existence \u00b7 supported",
+          "Recruiter identity \u00b7 unresolved",
+          "Authorization \u00b7 not reached"
+        ],
+        "calls": 300,
+        "tris": 129948,
+        "chapter": 1,
+        "direction": "reverse",
+        "ok": true
+      },
+      {
+        "under": 0,
+        "cur": 0,
+        "rail": 0,
+        "scene": 0,
+        "labels": [
+          "10-level limestone atrium",
+          "Nine kinetic stair assemblies"
+        ],
+        "calls": 303,
+        "tris": 129984,
+        "chapter": 0,
+        "direction": "reverse",
+        "ok": true
       }
     ],
+    "sync_all_ok": true,
     "mobile_canvas_count": 0,
     "mobile_horizontal_overflow": false,
-    "case_url": "http://127.0.0.1:3100/app/cases/fbe7b619873a4ded",
-    "archive_rows": 6,
+    "case_url": "http://127.0.0.1:3100/app/cases/96327066bdee4972",
+    "archive_rows": 9,
     "mobile_app_horizontal_overflow": false
   },
   "console_errors": [

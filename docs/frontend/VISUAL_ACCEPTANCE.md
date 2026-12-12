@@ -62,3 +62,20 @@ size), `results.json` and `axe.json`.
 - **Manual accessibility.** Automated checks only. A screen-reader pass and a full keyboard walkthrough have not been
   done.
 - **Lighthouse.** Not run.
+
+## Visual polish pass (2026-12-12)
+
+Same method: headless Chrome with SwiftShader, production build, real backend.
+
+| Check | Result |
+|---|---|
+| Narrative synchronisation, forward and reverse (11 positions) | **11/11**: article under the reading line = `aria-current` = rail = scene progress (exact) = expected callouts. Before the fix the scene trailed by up to one chapter |
+| Landing length | narrative 4.09 vh; page 6.31 vh |
+| Sticky viewport | canvas top 56 px in chapters 1–5, 52 px in chapter 6 |
+| Renderer load | 179–303 draw calls, 124k–130k triangles |
+| Mobile 390 px | no canvas, no horizontal overflow; showcase screenshots load when scrolled into view |
+| Console | 0 page errors, 0 failed requests; 1 intentional 404 (the unknown-case check) |
+| axe-core WCAG 2.0/2.1 A+AA | **0 violations on all 12 routes**. The first attempt dimmed inactive chapters with opacity, which failed contrast; now only the large headings are dimmed |
+| Showcase | three unedited screenshots of demonstration case 01 (fictional company; rules-only run), labelled as such |
+
+**Still not verified:** frame rate on real hardware; the polish on the owner's GPU (checklist B).

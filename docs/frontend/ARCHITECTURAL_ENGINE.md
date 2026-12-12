@@ -75,8 +75,8 @@ scrolling back reverses the scene exactly.
   settles, the GPU is idle.
 - **Instancing.** Treads, risers, balusters, rails, slabs, arches, piers, columns and wall flights are all drawn as
   `InstancedMesh`, with one shared unit box geometry.
-- **Measured** (headless Chrome with SwiftShader software rendering, 1440 × 900): about 203–281 draw calls per frame,
-  shadow pass included, and about 121k–124k triangles. These are counts from `renderer.info`, **not frame rates**. No
+- **Measured** (headless Chrome with SwiftShader software rendering, 1440 × 900): about 179–303 draw calls per frame,
+  shadow pass included, and about 124k–130k triangles (after the visual polish pass; previously 203–281 and 121k–124k). These are counts from `renderer.info`, **not frame rates**. No
   frame rate has been measured on real hardware; see VISUAL_ACCEPTANCE.md.
 - **Device pixel ratio.** Capped at 1.6, or at 1 in lightweight mode. Lightweight mode also turns off shadows and
   antialiasing. A toggle is shown in the viewport.
@@ -109,3 +109,71 @@ The six headlines and their text are ordinary HTML in every mode, so the narrati
   carried more by C's swing and colour than by the length of the gap.
 - Assemblies only rotate. The `dy` (vertical shift) channel exists in the engine but every chapter sets it to 0, because
   vertical shifts broke storey-band separation in the tests.
+
+## Visual polish pass (2026-12-12)
+
+### Narrative synchronisation (P0)
+
+Defects found:
+
+1. **Progress mapping.** The old mapping was "article index + fraction scrolled". It moved the scene toward chapter N+1
+   while chapter N was being read, and `round()` switched the rail and labels halfway through the text.
+2. **Frame-based easing.** On slow frames the scene trailed the text by up to a whole chapter.
+3. **Stale camera for annotations.** They were projected with the previous frame's camera matrix.
+
+Fixes:
+
+- **One progress function** (`lib/landing/progress.ts`, `narrativeProgress`) drives the text column (`aria-current`),
+  the chapter rail, the scene and the annotations. A chapter is **held** while its article is under the reading line
+  (50% of the viewport). The scene moves only within ±12% of the viewport around each boundary.
+- **Easing** is time-based (τ = 0.28 s), and very slow frames snap to the target.
+- **Annotations** use `camera.updateMatrixWorld()` before projection.
+
+Tests: `tests/progress.test.ts` checks every 1 px across the narrative that the active chapter equals the article under
+the reading line, both directions, with no hysteresis.
+
+Browser: `scripts/visual-check.py` scrolls through chapters 1→6→1. At all 11 positions it checks that the article
+under the line, `aria-current`, the rail, the scene's displayed progress (`canvas.dataset.sceneProgress`, exact) and the
+expected callouts agree: 11/11.
+
+### Rendering (P1)
+
+These were added without external assets or extra passes:
+
+- **Procedural limestone.** Value-noise fbm in world space modulates colour and roughness. There is faint sedimentary
+  bedding, and object-space noise on the moving flights so the grain does not swim.
+- **Ambient-occlusion equivalent in the stone shader.** It darkens under each gallery slab, at floor contact and where
+  floors meet the walls.
+- **Lighting and depth.** A procedural `RoomEnvironment` PMREM (intensity 0.16) gives soft bronze and stone
+  reflections. A warmer, lower raking key light has a normal-biased shadow. A cool fill and atmospheric fog add depth,
+  with a soft frame vignette in CSS.
+- **Materials and edges.** Bronze is refined (metalness 0.85, roughness 0.34). Dark stair nosings give crisp edges on
+  the kinetic and wall flights.
+- **Chapter moods.** Each chapter has its own lighting mood (exposure and key colour), and the evidence chamber gets a
+  warm glow when it opens.
+
+### Architectural diversity (P1)
+
+All of these stay at |x|, |z| ≥ 8.45 m, outside the swept void:
+
+- arches vary by storey: grand recessed bays (wider, with recess panels), standard bays, and narrow arcades;
+- balconies vary: solid parapets on some storeys, paired balusters on one, single balusters elsewhere;
+- a deeper edge beam with a projecting lip every third storey;
+- column capitals and bases on every storey;
+- a corner dais with plinths on alternate storeys;
+- a visible bronze spine, which stops below the chamber.
+
+The kinetic mechanism and its clearance tests are unchanged.
+
+### Camera, layout and callouts (P1)
+
+- **Camera.** Every chapter camera was re-framed. Chapter 5 now looks up into the chamber, and chapter 6 is closer with
+  less fog.
+- **Layout.** The narrative is 4.09 viewport heights (was 4.74); the whole page is 6.31 (was 6.14, including the larger
+  product showcase).
+  - Middle chapters are shorter. The last chapter is full height so the 3D panel stays pinned while it is read.
+  - A fine index line marks the active chapter. Inactive headings are dimmed while keeping WCAG AA contrast.
+- **Callouts.** Fine elbow leader lines, ringed anchor points, refined mono labels with a tone-coloured status line,
+  vertical de-overlap per side, a safe frame, and a fade during transitions.
+- **Graphics settings.** The rendering toggle moved into a discreet popover: full or lightweight quality, with a note
+  on reduced motion.

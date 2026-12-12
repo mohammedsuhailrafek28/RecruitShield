@@ -26,6 +26,7 @@ const PATHS: Record<string, string> = {
   close: "M6 6l12 12M18 6L6 18",
   school: "M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5",
   upload: "M12 16V4M7 9l5-5 5 5M4 20h16",
+  tune: "M4 7h9M17 7h3M15 5v4M4 17h3M11 17h9M9 15v4M4 12h16",
 };
 
 export function Icon({ name, className = "h-[18px] w-[18px]", label }: { name: keyof typeof PATHS | string; className?: string; label?: string }) {

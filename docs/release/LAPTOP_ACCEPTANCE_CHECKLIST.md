@@ -26,10 +26,11 @@ Use Chrome or Edge, window maximised, zoom 100%.
 | B1 | Architectural rendering | A limestone atrium: ten galleries with arches and balustrades, wall stairs, bronze rails; north and west walls built; open (cut-away) toward you; no black or blank canvas |
 | B2 | Actual moving staircases | While you scroll, the nine central flights **rotate** about the bronze spine. They are not static pictures |
 | B3 | Scroll choreography | Six chapters, each with its own headline and scene: (1) spiral; (2) four flights turn to four directions, two teal, two amber; (3) three upper flights align into one straight line, amber; (4) the top flight turns burgundy, swings away and the small bridge retracts; (5) camera looks up into the bronze evidence chamber; (6) the lower four align north in teal. Scrolling back reverses it exactly |
+| B3b | Narrative synchronisation | At every chapter, the highlighted rail entry, the dark (active) heading on the left and the scene state are the same chapter. Check while scrolling slowly forward, then back up. The scene settles within about half a second |
 | B4 | Camera framing | No wall or slab comes between camera and stairs; no clipping through geometry; labels sit on their flights and stay on screen |
 | B5 | Sticky viewport | The 3D panel stays fixed while the text column scrolls; it releases after chapter 6. The whole page is short (about 6 screens) |
 | B6 | Smoothness (record) | Subjective: smooth / acceptable / stutters. Optional: Chrome DevTools → Performance → record a scroll, and note the FPS shown. This is the first real-hardware measurement; quote it only if recorded |
-| B7 | Lightweight toggle | The bottom-right toggle switches modes without errors |
+| B7 | Graphics settings | The small bottom-right control opens Graphics; switching Full ↔ Lightweight works without errors |
 | B8 | Fallbacks | Narrow the window below 1024 px: the canvas is replaced by a static drawing and text chapters |
 
 ## C. Application
